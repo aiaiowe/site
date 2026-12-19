@@ -1,0 +1,7 @@
+<nav class="trustnav" aria-label="Trust center">
+  {{- $cur := .RelPermalink }}
+  {{- with site.GetPage "/trust" }}<a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $cur }} aria-current="page"{{ end }}>Overview</a>{{ end }}
+  {{- range (site.GetPage "/trust").RegularPages.ByWeight }}
+  <a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $cur }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>
+  {{- end }}
+</nav>

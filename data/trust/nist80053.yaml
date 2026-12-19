@@ -1,0 +1,347 @@
+# NIST SP 800-53 Rev. 5 controls in the SP 800-53B Low and Moderate
+# baselines, from usnistgov/oscal-content (rev5 baseline profiles).
+# Control list generated from those profiles; statuses, evidence and notes
+# set by hand. Edit statuses here directly.
+framework: NIST SP 800-53B (Rev. 5) Low and Moderate baselines
+groups:
+  - id: ac
+    title: "AC: Access Control"
+    controls:
+      - {id: "AC-1", title: "Policy and Procedures", baseline: L, status: gap}
+      - {id: "AC-2", title: "Account Management", baseline: L, status: partial, ev: [EV-03], note: "Signing identities are named and published; no wider account process."}
+      - {id: "AC-2(1)", title: "Automated System Account Management", baseline: M, status: gap}
+      - {id: "AC-2(2)", title: "Automated Temporary and Emergency Account Management", baseline: M, status: gap}
+      - {id: "AC-2(3)", title: "Disable Accounts", baseline: M, status: gap}
+      - {id: "AC-2(4)", title: "Automated Audit Actions", baseline: M, status: gap}
+      - {id: "AC-2(5)", title: "Inactivity Logout", baseline: M, status: gap}
+      - {id: "AC-2(13)", title: "Disable Accounts for High-risk Individuals", baseline: M, status: gap}
+      - {id: "AC-3", title: "Access Enforcement", baseline: L, status: partial, ev: [EV-01, EV-13]}
+      - {id: "AC-4", title: "Information Flow Enforcement", baseline: M, status: gap}
+      - {id: "AC-5", title: "Separation of Duties", baseline: M, status: partial, ev: [EV-02], note: "Agents cannot accept their own work; all human duties sit with one person."}
+      - {id: "AC-6", title: "Least Privilege", baseline: M, status: partial, ev: [EV-15]}
+      - {id: "AC-6(1)", title: "Authorize Access to Security Functions", baseline: M, status: gap}
+      - {id: "AC-6(2)", title: "Non-privileged Access for Nonsecurity Functions", baseline: M, status: gap}
+      - {id: "AC-6(5)", title: "Privileged Accounts", baseline: M, status: gap}
+      - {id: "AC-6(7)", title: "Review of User Privileges", baseline: M, status: gap}
+      - {id: "AC-6(9)", title: "Log Use of Privileged Functions", baseline: M, status: gap}
+      - {id: "AC-6(10)", title: "Prohibit Non-privileged Users from Executing Privileged Functions", baseline: M, status: gap}
+      - {id: "AC-7", title: "Unsuccessful Logon Attempts", baseline: L, status: gap}
+      - {id: "AC-8", title: "System Use Notification", baseline: L, status: gap}
+      - {id: "AC-11", title: "Device Lock", baseline: M, status: gap}
+      - {id: "AC-11(1)", title: "Pattern-hiding Displays", baseline: M, status: gap}
+      - {id: "AC-12", title: "Session Termination", baseline: M, status: gap}
+      - {id: "AC-14", title: "Permitted Actions Without Identification or Authentication", baseline: L, status: gap}
+      - {id: "AC-17", title: "Remote Access", baseline: L, status: gap}
+      - {id: "AC-17(1)", title: "Monitoring and Control", baseline: M, status: gap}
+      - {id: "AC-17(2)", title: "Protection of Confidentiality and Integrity Using Encryption", baseline: M, status: gap}
+      - {id: "AC-17(3)", title: "Managed Access Control Points", baseline: M, status: gap}
+      - {id: "AC-17(4)", title: "Privileged Commands and Access", baseline: M, status: gap}
+      - {id: "AC-18", title: "Wireless Access", baseline: L, status: gap}
+      - {id: "AC-18(1)", title: "Authentication and Encryption", baseline: M, status: gap}
+      - {id: "AC-18(3)", title: "Disable Wireless Networking", baseline: M, status: gap}
+      - {id: "AC-19", title: "Access Control for Mobile Devices", baseline: L, status: gap}
+      - {id: "AC-19(5)", title: "Full Device or Container-based Encryption", baseline: M, status: gap}
+      - {id: "AC-20", title: "Use of External Systems", baseline: L, status: gap}
+      - {id: "AC-20(1)", title: "Limits on Authorized Use", baseline: M, status: gap}
+      - {id: "AC-20(2)", title: "Portable Storage Devices — Restricted Use", baseline: M, status: gap}
+      - {id: "AC-21", title: "Information Sharing", baseline: M, status: gap}
+      - {id: "AC-22", title: "Publicly Accessible Content", baseline: L, status: gap}
+  - id: at
+    title: "AT: Awareness and Training"
+    controls:
+      - {id: "AT-1", title: "Policy and Procedures", baseline: L, status: gap}
+      - {id: "AT-2", title: "Literacy Training and Awareness", baseline: L, status: gap}
+      - {id: "AT-2(2)", title: "Insider Threat", baseline: L, status: gap}
+      - {id: "AT-2(3)", title: "Social Engineering and Mining", baseline: M, status: gap}
+      - {id: "AT-3", title: "Role-based Training", baseline: L, status: gap}
+      - {id: "AT-4", title: "Training Records", baseline: L, status: gap}
+  - id: au
+    title: "AU: Audit and Accountability"
+    controls:
+      - {id: "AU-1", title: "Policy and Procedures", baseline: L, status: gap}
+      - {id: "AU-2", title: "Event Logging", baseline: L, status: partial, ev: [EV-11], note: "Product logs every hook decision; our own infrastructure logging is not defined."}
+      - {id: "AU-3", title: "Content of Audit Records", baseline: L, status: partial, ev: [EV-11]}
+      - {id: "AU-3(1)", title: "Additional Audit Information", baseline: M, status: gap}
+      - {id: "AU-4", title: "Audit Log Storage Capacity", baseline: L, status: gap}
+      - {id: "AU-5", title: "Response to Audit Logging Process Failures", baseline: L, status: gap}
+      - {id: "AU-6", title: "Audit Record Review, Analysis, and Reporting", baseline: L, status: partial, ev: [EV-12]}
+      - {id: "AU-6(1)", title: "Automated Process Integration", baseline: M, status: gap}
+      - {id: "AU-6(3)", title: "Correlate Audit Record Repositories", baseline: M, status: gap}
+      - {id: "AU-7", title: "Audit Record Reduction and Report Generation", baseline: M, status: gap}
+      - {id: "AU-7(1)", title: "Automatic Processing", baseline: M, status: gap}
+      - {id: "AU-8", title: "Time Stamps", baseline: L, status: gap}
+      - {id: "AU-9", title: "Protection of Audit Information", baseline: L, status: partial, ev: [EV-11, EV-14], note: "Tail truncation not yet detectable (threat T14)."}
+      - {id: "AU-9(4)", title: "Access by Subset of Privileged Users", baseline: M, status: gap}
+      - {id: "AU-11", title: "Audit Record Retention", baseline: L, status: gap}
+      - {id: "AU-12", title: "Audit Record Generation", baseline: L, status: partial, ev: [EV-11]}
+  - id: ca
+    title: "CA: Assessment, Authorization, and Monitoring"
+    controls:
+      - {id: "CA-1", title: "Policy and Procedures", baseline: L, status: gap}
+      - {id: "CA-2", title: "Control Assessments", baseline: L, status: planned, note: "External pen test and cryptography review are gates before the first external customer."}
+      - {id: "CA-2(1)", title: "Independent Assessors", baseline: M, status: gap}
+      - {id: "CA-3", title: "Information Exchange", baseline: L, status: gap}
+      - {id: "CA-5", title: "Plan of Action and Milestones", baseline: L, status: partial, ev: [EV-04], note: "Open risks are tracked in the threat model, not a formal POA&M."}
+      - {id: "CA-6", title: "Authorization", baseline: L, status: gap}
+      - {id: "CA-7", title: "Continuous Monitoring", baseline: L, status: partial, ev: [EV-03, EV-09]}
+      - {id: "CA-7(1)", title: "Independent Assessment", baseline: M, status: gap}
+      - {id: "CA-7(4)", title: "Risk Monitoring", baseline: L, status: gap}
+      - {id: "CA-9", title: "Internal System Connections", baseline: L, status: gap}
+  - id: cm
+    title: "CM: Configuration Management"
+    controls:
+      - {id: "CM-1", title: "Policy and Procedures", baseline: L, status: gap}
+      - {id: "CM-2", title: "Baseline Configuration", baseline: L, status: partial, ev: [EV-06]}
+      - {id: "CM-2(2)", title: "Automation Support for Accuracy and Currency", baseline: M, status: gap}
+      - {id: "CM-2(3)", title: "Retention of Previous Configurations", baseline: M, status: gap}
+      - {id: "CM-2(7)", title: "Configure Systems and Components for High-risk Areas", baseline: M, status: gap}
+      - {id: "CM-3", title: "Configuration Change Control", baseline: M, status: evidenced, ev: [EV-01]}
+      - {id: "CM-3(2)", title: "Testing, Validation, and Documentation of Changes", baseline: M, status: gap}
+      - {id: "CM-3(4)", title: "Security and Privacy Representatives", baseline: M, status: gap}
+      - {id: "CM-4", title: "Impact Analyses", baseline: L, status: partial, ev: [EV-04, EV-09]}
+      - {id: "CM-4(2)", title: "Verification of Controls", baseline: M, status: gap}
+      - {id: "CM-5", title: "Access Restrictions for Change", baseline: L, status: evidenced, ev: [EV-01, EV-02]}
+      - {id: "CM-6", title: "Configuration Settings", baseline: L, status: partial, ev: [EV-06]}
+      - {id: "CM-7", title: "Least Functionality", baseline: L, status: partial, ev: [EV-08, EV-14]}
+      - {id: "CM-7(1)", title: "Periodic Review", baseline: M, status: gap}
+      - {id: "CM-7(2)", title: "Prevent Program Execution", baseline: M, status: gap}
+      - {id: "CM-7(5)", title: "Authorized Software — Allow-by-exception", baseline: M, status: gap}
+      - {id: "CM-8", title: "System Component Inventory", baseline: L, status: partial, ev: [EV-04], note: "Product assets only."}
+      - {id: "CM-8(1)", title: "Updates During Installation and Removal", baseline: M, status: gap}
+      - {id: "CM-8(3)", title: "Automated Unauthorized Component Detection", baseline: M, status: gap}
+      - {id: "CM-9", title: "Configuration Management Plan", baseline: M, status: gap}
+      - {id: "CM-10", title: "Software Usage Restrictions", baseline: L, status: gap}
+      - {id: "CM-11", title: "User-installed Software", baseline: L, status: gap}
+      - {id: "CM-12", title: "Information Location", baseline: M, status: gap}
+      - {id: "CM-12(1)", title: "Automated Tools to Support Information Location", baseline: M, status: gap}
+  - id: cp
+    title: "CP: Contingency Planning"
+    controls:
+      - {id: "CP-1", title: "Policy and Procedures", baseline: L, status: gap}
+      - {id: "CP-2", title: "Contingency Plan", baseline: L, status: gap}
+      - {id: "CP-2(1)", title: "Coordinate with Related Plans", baseline: M, status: gap}
+      - {id: "CP-2(3)", title: "Resume Mission and Business Functions", baseline: M, status: gap}
+      - {id: "CP-2(8)", title: "Identify Critical Assets", baseline: M, status: gap}
+      - {id: "CP-3", title: "Contingency Training", baseline: L, status: gap}
+      - {id: "CP-4", title: "Contingency Plan Testing", baseline: L, status: gap}
+      - {id: "CP-4(1)", title: "Coordinate with Related Plans", baseline: M, status: gap}
+      - {id: "CP-6", title: "Alternate Storage Site", baseline: M, status: gap}
+      - {id: "CP-6(1)", title: "Separation from Primary Site", baseline: M, status: gap}
+      - {id: "CP-6(3)", title: "Accessibility", baseline: M, status: gap}
+      - {id: "CP-7", title: "Alternate Processing Site", baseline: M, status: gap}
+      - {id: "CP-7(1)", title: "Separation from Primary Site", baseline: M, status: gap}
+      - {id: "CP-7(2)", title: "Accessibility", baseline: M, status: gap}
+      - {id: "CP-7(3)", title: "Priority of Service", baseline: M, status: gap}
+      - {id: "CP-8", title: "Telecommunications Services", baseline: M, status: gap}
+      - {id: "CP-8(1)", title: "Priority of Service Provisions", baseline: M, status: gap}
+      - {id: "CP-8(2)", title: "Single Points of Failure", baseline: M, status: gap}
+      - {id: "CP-9", title: "System Backup", baseline: L, status: gap}
+      - {id: "CP-9(1)", title: "Testing for Reliability and Integrity", baseline: M, status: gap}
+      - {id: "CP-9(8)", title: "Cryptographic Protection", baseline: M, status: gap}
+      - {id: "CP-10", title: "System Recovery and Reconstitution", baseline: L, status: gap}
+      - {id: "CP-10(2)", title: "Transaction Recovery", baseline: M, status: gap}
+  - id: ia
+    title: "IA: Identification and Authentication"
+    controls:
+      - {id: "IA-1", title: "Policy and Procedures", baseline: L, status: gap}
+      - {id: "IA-2", title: "Identification and Authentication (Organizational Users)", baseline: L, status: partial, ev: [EV-02]}
+      - {id: "IA-2(1)", title: "Multi-factor Authentication to Privileged Accounts", baseline: L, status: claimed, note: "Two-factor required organisation-wide on GitHub; evidence to publish."}
+      - {id: "IA-2(2)", title: "Multi-factor Authentication to Non-privileged Accounts", baseline: L, status: claimed, note: "Two-factor required organisation-wide on GitHub; evidence to publish."}
+      - {id: "IA-2(8)", title: "Access to Accounts — Replay Resistant", baseline: L, status: gap}
+      - {id: "IA-2(12)", title: "Acceptance of PIV Credentials", baseline: L, status: gap}
+      - {id: "IA-3", title: "Device Identification and Authentication", baseline: M, status: gap}
+      - {id: "IA-4", title: "Identifier Management", baseline: L, status: partial, ev: [EV-03]}
+      - {id: "IA-4(4)", title: "Identify User Status", baseline: M, status: gap}
+      - {id: "IA-5", title: "Authenticator Management", baseline: L, status: partial, ev: [EV-02, EV-17]}
+      - {id: "IA-5(1)", title: "Password-based Authentication", baseline: L, status: gap}
+      - {id: "IA-5(2)", title: "Public Key-based Authentication", baseline: M, status: gap}
+      - {id: "IA-5(6)", title: "Protection of Authenticators", baseline: M, status: gap}
+      - {id: "IA-6", title: "Authentication Feedback", baseline: L, status: gap}
+      - {id: "IA-7", title: "Cryptographic Module Authentication", baseline: L, status: gap}
+      - {id: "IA-8", title: "Identification and Authentication (Non-organizational Users)", baseline: L, status: gap}
+      - {id: "IA-8(1)", title: "Acceptance of PIV Credentials from Other Agencies", baseline: L, status: gap}
+      - {id: "IA-8(2)", title: "Acceptance of External Authenticators", baseline: L, status: gap}
+      - {id: "IA-8(4)", title: "Use of Defined Profiles", baseline: L, status: gap}
+      - {id: "IA-11", title: "Re-authentication", baseline: L, status: gap}
+      - {id: "IA-12", title: "Identity Proofing", baseline: M, status: gap}
+      - {id: "IA-12(2)", title: "Identity Evidence", baseline: M, status: gap}
+      - {id: "IA-12(3)", title: "Identity Evidence Validation and Verification", baseline: M, status: gap}
+      - {id: "IA-12(5)", title: "Address Confirmation", baseline: M, status: gap}
+  - id: ir
+    title: "IR: Incident Response"
+    controls:
+      - {id: "IR-1", title: "Policy and Procedures", baseline: L, status: gap}
+      - {id: "IR-2", title: "Incident Response Training", baseline: L, status: gap}
+      - {id: "IR-3", title: "Incident Response Testing", baseline: M, status: gap}
+      - {id: "IR-3(2)", title: "Coordination with Related Plans", baseline: M, status: gap}
+      - {id: "IR-4", title: "Incident Handling", baseline: L, status: gap}
+      - {id: "IR-4(1)", title: "Automated Incident Handling Processes", baseline: M, status: gap}
+      - {id: "IR-5", title: "Incident Monitoring", baseline: L, status: gap}
+      - {id: "IR-6", title: "Incident Reporting", baseline: L, status: partial, ev: [EV-05]}
+      - {id: "IR-6(1)", title: "Automated Reporting", baseline: M, status: gap}
+      - {id: "IR-6(3)", title: "Supply Chain Coordination", baseline: M, status: gap}
+      - {id: "IR-7", title: "Incident Response Assistance", baseline: L, status: gap}
+      - {id: "IR-7(1)", title: "Automation Support for Availability of Information and Support", baseline: M, status: gap}
+      - {id: "IR-8", title: "Incident Response Plan", baseline: L, status: gap}
+  - id: ma
+    title: "MA: Maintenance"
+    controls:
+      - {id: "MA-1", title: "Policy and Procedures", baseline: L, status: gap}
+      - {id: "MA-2", title: "Controlled Maintenance", baseline: L, status: gap}
+      - {id: "MA-3", title: "Maintenance Tools", baseline: M, status: gap}
+      - {id: "MA-3(1)", title: "Inspect Tools", baseline: M, status: gap}
+      - {id: "MA-3(2)", title: "Inspect Media", baseline: M, status: gap}
+      - {id: "MA-3(3)", title: "Prevent Unauthorized Removal", baseline: M, status: gap}
+      - {id: "MA-4", title: "Nonlocal Maintenance", baseline: L, status: gap}
+      - {id: "MA-5", title: "Maintenance Personnel", baseline: L, status: gap}
+      - {id: "MA-6", title: "Timely Maintenance", baseline: M, status: gap}
+  - id: mp
+    title: "MP: Media Protection"
+    controls:
+      - {id: "MP-1", title: "Policy and Procedures", baseline: L, status: gap}
+      - {id: "MP-2", title: "Media Access", baseline: L, status: gap}
+      - {id: "MP-3", title: "Media Marking", baseline: M, status: gap}
+      - {id: "MP-4", title: "Media Storage", baseline: M, status: gap}
+      - {id: "MP-5", title: "Media Transport", baseline: M, status: gap}
+      - {id: "MP-6", title: "Media Sanitization", baseline: L, status: gap}
+      - {id: "MP-7", title: "Media Use", baseline: L, status: gap}
+  - id: pe
+    title: "PE: Physical and Environmental Protection"
+    controls:
+      - {id: "PE-1", title: "Policy and Procedures", baseline: L, status: na, note: "No premises. Hosting providers' physical controls are inherited."}
+      - {id: "PE-2", title: "Physical Access Authorizations", baseline: L, status: na, note: "No premises. Hosting providers' physical controls are inherited."}
+      - {id: "PE-3", title: "Physical Access Control", baseline: L, status: na, note: "No premises. Hosting providers' physical controls are inherited."}
+      - {id: "PE-4", title: "Access Control for Transmission", baseline: M, status: na, note: "No premises. Hosting providers' physical controls are inherited."}
+      - {id: "PE-5", title: "Access Control for Output Devices", baseline: M, status: na, note: "No premises. Hosting providers' physical controls are inherited."}
+      - {id: "PE-6", title: "Monitoring Physical Access", baseline: L, status: na, note: "No premises. Hosting providers' physical controls are inherited."}
+      - {id: "PE-6(1)", title: "Intrusion Alarms and Surveillance Equipment", baseline: M, status: na, note: "No premises. Hosting providers' physical controls are inherited."}
+      - {id: "PE-8", title: "Visitor Access Records", baseline: L, status: na, note: "No premises. Hosting providers' physical controls are inherited."}
+      - {id: "PE-9", title: "Power Equipment and Cabling", baseline: M, status: na, note: "No premises. Hosting providers' physical controls are inherited."}
+      - {id: "PE-10", title: "Emergency Shutoff", baseline: M, status: na, note: "No premises. Hosting providers' physical controls are inherited."}
+      - {id: "PE-11", title: "Emergency Power", baseline: M, status: na, note: "No premises. Hosting providers' physical controls are inherited."}
+      - {id: "PE-12", title: "Emergency Lighting", baseline: L, status: na, note: "No premises. Hosting providers' physical controls are inherited."}
+      - {id: "PE-13", title: "Fire Protection", baseline: L, status: na, note: "No premises. Hosting providers' physical controls are inherited."}
+      - {id: "PE-13(1)", title: "Detection Systems — Automatic Activation and Notification", baseline: M, status: na, note: "No premises. Hosting providers' physical controls are inherited."}
+      - {id: "PE-14", title: "Environmental Controls", baseline: L, status: na, note: "No premises. Hosting providers' physical controls are inherited."}
+      - {id: "PE-15", title: "Water Damage Protection", baseline: L, status: na, note: "No premises. Hosting providers' physical controls are inherited."}
+      - {id: "PE-16", title: "Delivery and Removal", baseline: L, status: na, note: "No premises. Hosting providers' physical controls are inherited."}
+      - {id: "PE-17", title: "Alternate Work Site", baseline: M, status: na, note: "No premises. Hosting providers' physical controls are inherited."}
+  - id: pl
+    title: "PL: Planning"
+    controls:
+      - {id: "PL-1", title: "Policy and Procedures", baseline: L, status: gap}
+      - {id: "PL-2", title: "System Security and Privacy Plans", baseline: L, status: partial, ev: [EV-04], note: "Threat model stands in for a system security plan."}
+      - {id: "PL-4", title: "Rules of Behavior", baseline: L, status: gap}
+      - {id: "PL-4(1)", title: "Social Media and External Site/Application Usage Restrictions", baseline: L, status: gap}
+      - {id: "PL-8", title: "Security and Privacy Architectures", baseline: M, status: evidenced, ev: [EV-04, EV-10]}
+      - {id: "PL-10", title: "Baseline Selection", baseline: L, status: partial, note: "This page selects the Low and Moderate baselines."}
+      - {id: "PL-11", title: "Baseline Tailoring", baseline: L, status: gap}
+  - id: ps
+    title: "PS: Personnel Security"
+    controls:
+      - {id: "PS-1", title: "Policy and Procedures", baseline: L, status: gap}
+      - {id: "PS-2", title: "Position Risk Designation", baseline: L, status: gap}
+      - {id: "PS-3", title: "Personnel Screening", baseline: L, status: na, note: "No staff yet. Revisit at first hire."}
+      - {id: "PS-4", title: "Personnel Termination", baseline: L, status: na, note: "No staff yet. Revisit at first hire."}
+      - {id: "PS-5", title: "Personnel Transfer", baseline: L, status: na, note: "No staff yet. Revisit at first hire."}
+      - {id: "PS-6", title: "Access Agreements", baseline: L, status: gap}
+      - {id: "PS-7", title: "External Personnel Security", baseline: L, status: na, note: "No staff yet. Revisit at first hire."}
+      - {id: "PS-8", title: "Personnel Sanctions", baseline: L, status: na, note: "No staff yet. Revisit at first hire."}
+      - {id: "PS-9", title: "Position Descriptions", baseline: L, status: gap}
+  - id: ra
+    title: "RA: Risk Assessment"
+    controls:
+      - {id: "RA-1", title: "Policy and Procedures", baseline: L, status: gap}
+      - {id: "RA-2", title: "Security Categorization", baseline: L, status: gap}
+      - {id: "RA-3", title: "Risk Assessment", baseline: L, status: partial, ev: [EV-04]}
+      - {id: "RA-3(1)", title: "Supply Chain Risk Assessment", baseline: L, status: gap}
+      - {id: "RA-5", title: "Vulnerability Monitoring and Scanning", baseline: L, status: partial, ev: [EV-05], note: "Secret scanning and dependency alerts are not yet enabled."}
+      - {id: "RA-5(2)", title: "Update Vulnerabilities to Be Scanned", baseline: L, status: gap}
+      - {id: "RA-5(5)", title: "Privileged Access", baseline: M, status: gap}
+      - {id: "RA-5(11)", title: "Public Disclosure Program", baseline: L, status: evidenced, ev: [EV-05]}
+      - {id: "RA-7", title: "Risk Response", baseline: L, status: gap}
+      - {id: "RA-9", title: "Criticality Analysis", baseline: M, status: gap}
+  - id: sa
+    title: "SA: System and Services Acquisition"
+    controls:
+      - {id: "SA-1", title: "Policy and Procedures", baseline: L, status: gap}
+      - {id: "SA-2", title: "Allocation of Resources", baseline: L, status: gap}
+      - {id: "SA-3", title: "System Development Life Cycle", baseline: L, status: evidenced, ev: [EV-01, EV-04, EV-09]}
+      - {id: "SA-4", title: "Acquisition Process", baseline: L, status: gap}
+      - {id: "SA-4(1)", title: "Functional Properties of Controls", baseline: M, status: gap}
+      - {id: "SA-4(2)", title: "Design and Implementation Information for Controls", baseline: M, status: gap}
+      - {id: "SA-4(9)", title: "Functions, Ports, Protocols, and Services in Use", baseline: M, status: gap}
+      - {id: "SA-4(10)", title: "Use of Approved PIV Products", baseline: L, status: gap}
+      - {id: "SA-5", title: "System Documentation", baseline: L, status: partial, ev: [EV-01]}
+      - {id: "SA-8", title: "Security and Privacy Engineering Principles", baseline: L, status: evidenced, ev: [EV-04, EV-10]}
+      - {id: "SA-9", title: "External System Services", baseline: L, status: gap, note: "No supplier register yet."}
+      - {id: "SA-9(2)", title: "Identification of Functions, Ports, Protocols, and Services", baseline: M, status: gap}
+      - {id: "SA-10", title: "Developer Configuration Management", baseline: M, status: evidenced, ev: [EV-01, EV-06]}
+      - {id: "SA-11", title: "Developer Testing and Evaluation", baseline: M, status: partial, ev: [EV-09]}
+      - {id: "SA-15", title: "Development Process, Standards, and Tools", baseline: M, status: partial, ev: [EV-06]}
+      - {id: "SA-15(3)", title: "Criticality Analysis", baseline: M, status: gap}
+      - {id: "SA-22", title: "Unsupported System Components", baseline: L, status: partial, ev: [EV-06, EV-08], note: "CI refuses an unsupported Go release."}
+  - id: sc
+    title: "SC: System and Communications Protection"
+    controls:
+      - {id: "SC-1", title: "Policy and Procedures", baseline: L, status: gap}
+      - {id: "SC-2", title: "Separation of System and User Functionality", baseline: M, status: gap}
+      - {id: "SC-4", title: "Information in Shared System Resources", baseline: M, status: gap}
+      - {id: "SC-5", title: "Denial-of-service Protection", baseline: L, status: gap}
+      - {id: "SC-7", title: "Boundary Protection", baseline: L, status: partial, ev: [EV-04], note: "Sensor listens on loopback only; port squatting (T3) is open."}
+      - {id: "SC-7(3)", title: "Access Points", baseline: M, status: gap}
+      - {id: "SC-7(4)", title: "External Telecommunications Services", baseline: M, status: gap}
+      - {id: "SC-7(5)", title: "Deny by Default — Allow by Exception", baseline: M, status: gap}
+      - {id: "SC-7(7)", title: "Split Tunneling for Remote Devices", baseline: M, status: gap}
+      - {id: "SC-7(8)", title: "Route Traffic to Authenticated Proxy Servers", baseline: M, status: gap}
+      - {id: "SC-8", title: "Transmission Confidentiality and Integrity", baseline: M, status: partial, ev: [EV-12]}
+      - {id: "SC-8(1)", title: "Cryptographic Protection", baseline: M, status: gap}
+      - {id: "SC-10", title: "Network Disconnect", baseline: M, status: gap}
+      - {id: "SC-12", title: "Cryptographic Key Establishment and Management", baseline: L, status: partial, ev: [EV-02, EV-17]}
+      - {id: "SC-13", title: "Cryptographic Protection", baseline: L, status: partial, ev: [EV-02, EV-07]}
+      - {id: "SC-15", title: "Collaborative Computing Devices and Applications", baseline: L, status: gap}
+      - {id: "SC-17", title: "Public Key Infrastructure Certificates", baseline: M, status: gap}
+      - {id: "SC-18", title: "Mobile Code", baseline: M, status: gap}
+      - {id: "SC-20", title: "Secure Name/Address Resolution Service (Authoritative Source)", baseline: L, status: gap}
+      - {id: "SC-21", title: "Secure Name/Address Resolution Service (Recursive or Caching Resolver)", baseline: L, status: gap}
+      - {id: "SC-22", title: "Architecture and Provisioning for Name/Address Resolution Service", baseline: L, status: gap}
+      - {id: "SC-23", title: "Session Authenticity", baseline: M, status: gap}
+      - {id: "SC-28", title: "Protection of Information at Rest", baseline: M, status: planned, note: "Evidence log is plaintext on disk today (T15); 2-of-3 key split planned."}
+      - {id: "SC-28(1)", title: "Cryptographic Protection", baseline: M, status: gap}
+      - {id: "SC-39", title: "Process Isolation", baseline: L, status: gap}
+  - id: si
+    title: "SI: System and Information Integrity"
+    controls:
+      - {id: "SI-1", title: "Policy and Procedures", baseline: L, status: gap}
+      - {id: "SI-2", title: "Flaw Remediation", baseline: L, status: partial, ev: [EV-06]}
+      - {id: "SI-2(2)", title: "Automated Flaw Remediation Status", baseline: M, status: gap}
+      - {id: "SI-3", title: "Malicious Code Protection", baseline: L, status: assess}
+      - {id: "SI-4", title: "System Monitoring", baseline: L, status: partial, ev: [EV-12], note: "This is what the product does for customers; our own estate is not monitored yet."}
+      - {id: "SI-4(2)", title: "Automated Tools and Mechanisms for Real-time Analysis", baseline: M, status: gap}
+      - {id: "SI-4(4)", title: "Inbound and Outbound Communications Traffic", baseline: M, status: gap}
+      - {id: "SI-4(5)", title: "System-generated Alerts", baseline: M, status: gap}
+      - {id: "SI-5", title: "Security Alerts, Advisories, and Directives", baseline: L, status: gap}
+      - {id: "SI-7", title: "Software, Firmware, and Information Integrity", baseline: M, status: evidenced, ev: [EV-01, EV-07, EV-14]}
+      - {id: "SI-7(1)", title: "Integrity Checks", baseline: M, status: evidenced, ev: [EV-03, EV-14]}
+      - {id: "SI-7(7)", title: "Integration of Detection and Response", baseline: M, status: gap}
+      - {id: "SI-8", title: "Spam Protection", baseline: M, status: gap}
+      - {id: "SI-8(2)", title: "Automatic Updates", baseline: M, status: gap}
+      - {id: "SI-10", title: "Information Input Validation", baseline: M, status: partial, ev: [EV-04]}
+      - {id: "SI-11", title: "Error Handling", baseline: M, status: gap}
+      - {id: "SI-12", title: "Information Management and Retention", baseline: L, status: gap}
+      - {id: "SI-16", title: "Memory Protection", baseline: M, status: gap}
+  - id: sr
+    title: "SR: Supply Chain Risk Management"
+    controls:
+      - {id: "SR-1", title: "Policy and Procedures", baseline: L, status: gap}
+      - {id: "SR-2", title: "Supply Chain Risk Management Plan", baseline: L, status: gap}
+      - {id: "SR-2(1)", title: "Establish SCRM Team", baseline: L, status: gap}
+      - {id: "SR-3", title: "Supply Chain Controls and Processes", baseline: L, status: partial, ev: [EV-06, EV-08]}
+      - {id: "SR-5", title: "Acquisition Strategies, Tools, and Methods", baseline: L, status: partial, ev: [EV-08]}
+      - {id: "SR-6", title: "Supplier Assessments and Reviews", baseline: M, status: gap}
+      - {id: "SR-8", title: "Notification Agreements", baseline: L, status: gap}
+      - {id: "SR-10", title: "Inspection of Systems or Components", baseline: L, status: gap}
+      - {id: "SR-11", title: "Component Authenticity", baseline: L, status: partial, ev: [EV-07]}
+      - {id: "SR-11(1)", title: "Anti-counterfeit Training", baseline: L, status: gap}
+      - {id: "SR-11(2)", title: "Configuration Control for Component Service and Repair", baseline: L, status: gap}
+      - {id: "SR-12", title: "Component Disposal", baseline: L, status: gap}

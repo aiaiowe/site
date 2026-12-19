@@ -1,0 +1,32 @@
+{{ define "main" }}
+<div class="wrap trust">
+  {{ partial "trust/nav.html" . }}
+  <h1>{{ .Title }}</h1>
+  <p class="meta">Self-assessment, last reviewed <time datetime="{{ hugo.Data.trust.meta.reviewed }}">{{ (time hugo.Data.trust.meta.reviewed).Format "2 January 2006" }}</time> · <a href="/trust/#legend">What the statuses mean</a></p>
+  <div class="prose">{{ .Content }}</div>
+  {{- with .Params.framework }}
+  {{- $fw := index hugo.Data.trust . }}
+  {{ partial "trust/counts.html" $fw }}
+  {{- range $fw.groups }}
+  <details class="group" open>
+    <summary><h2 id="{{ .id }}">{{ .title }}</h2></summary>
+    <table class="controls">
+      <thead><tr><th scope="col">Control</th><th scope="col">Status</th><th scope="col">Evidence and notes</th></tr></thead>
+      <tbody>
+      {{- range .controls }}
+      <tr id="{{ .id | urlize }}">
+        <th scope="row"><code>{{ .id }}</code> {{ .title }}{{ with .baseline }} <span class="bl" title="{{ if eq . "L" }}Low and Moderate baselines{{ else }}Moderate baseline only{{ end }}">{{ if eq . "L" }}Low{{ else }}Mod{{ end }}</span>{{ end }}</th>
+        <td>{{ partial "trust/status.html" .status }}</td>
+        <td>
+          {{- with .ev }}{{ range . }}<a class="ev" href="/trust/evidence/#{{ . | lower }}">{{ . }}</a> {{ end }}{{ end }}
+          {{- with .note }}<span class="note">{{ . }}</span>{{ end }}
+        </td>
+      </tr>
+      {{- end }}
+      </tbody>
+    </table>
+  </details>
+  {{- end }}
+  {{- end }}
+</div>
+{{ end }}

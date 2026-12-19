@@ -1,0 +1,16 @@
+{{ define "main" }}
+<div class="wrap trust">
+  {{ partial "trust/nav.html" . }}
+  <h1>{{ .Title }}</h1>
+  <div class="prose">{{ .Content }}</div>
+  {{- range hugo.Data.trust.questions }}
+  <h2>{{ .section }}</h2>
+  {{- range .items }}
+  <details class="qa">
+    <summary>{{ .q }}</summary>
+    <div class="prose">{{ .a | markdownify }}</div>
+  </details>
+  {{- end }}
+  {{- end }}
+</div>
+{{ end }}

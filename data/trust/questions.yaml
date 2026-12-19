@@ -1,0 +1,126 @@
+# Answers to common security questionnaire questions. Answers are markdown.
+# Keep every answer true today; say "not yet" plainly.
+- section: Status and certification
+  items:
+    - q: Are you certified to ISO 27001, Cyber Essentials or any other scheme?
+      a: >-
+        No. We hold no certificates. This trust center is our own
+        self-assessment, and we say a control "maps to" a framework rather
+        than claim compliance. Our order is Cyber Essentials, then Cyber
+        Essentials Plus, then an ISO 27001 management system, which starts in
+        Phase 2 of our roadmap.
+    - q: Is the product in production use?
+      a: >-
+        Not yet. AIAIOWE is pre-release. We are our own first customer: the
+        sensor guards the AI agents that build it. No external customer data
+        is processed today.
+    - q: Who is behind AIAIOWE, and how big is the team?
+      a: >-
+        A single founder, building with AI coding agents. A one-person
+        company has concentration risk: one person can release, and one
+        person's absence slows incident response. We record this as an
+        accepted risk ([threat model](https://github.com/aiaiowe/sensor/blob/main/docs/threat-model.md),
+        T27) rather than hide it.
+    - q: Was this trust center written by AI?
+      a: >-
+        Drafted with AI assistance, then reviewed and signed into the site's
+        history by a person with a hardware key. Every claim links to
+        evidence you can check.
+- section: Your data
+  items:
+    - q: Do you receive our prompts, source code or file contents?
+      a: >-
+        No, by design. The sensor runs on your machines. What it may send us
+        follows a [published schema](https://github.com/aiaiowe/sensor/blob/main/schema/egress-event.v0.json)
+        with no free-text fields, and our build fails if a field could carry a
+        prompt, a command or file content.
+    - q: What do you receive, then?
+      a: >-
+        Derived signals: event counts, coarse size buckets, which rules fired,
+        timestamps to the second, and host and user identifiers hashed with a
+        key that never leaves your machine. That metadata still reveals
+        activity patterns; we state this in the threat model (T20) as the price
+        of the service. The hashed identifiers are pseudonymous personal data
+        under UK GDPR, and we will treat them as such.
+    - q: Where is data hosted?
+      a: >-
+        The SaaS that would receive those signals is not live, so nothing is
+        received today. This website is served from AWS in London (eu-west-2)
+        through a CDN, keeps no access logs, sets no cookies and runs no
+        scripts.
+    - q: Who can read the evidence logs?
+      a: >-
+        Today the log stays on your machine, readable only by your user
+        account. Next, each day's log will be encrypted under a key split
+        2-of-3 between you, us and an independent escrow holder, so no single
+        party, including us, can read it alone. That design is not built yet.
+    - q: Is data encrypted in transit and at rest?
+      a: >-
+        In transit: SIEM webhooks require HTTPS and are signed with
+        HMAC-SHA256; syslog offers TLS. At rest: the local evidence log is not
+        yet encrypted (threat T15). Encryption ships with the evidence vault.
+    - q: Which suppliers process our data?
+      a: >-
+        None today, because we receive no customer data. Our own build uses
+        GitHub (code, CI and release signing) and AWS (website hosting). We
+        will publish a subprocessor list before the SaaS goes live.
+    - q: Do you have a data processing agreement?
+      a: Not yet. It will be ready before the first external customer.
+- section: Engineering and supply chain
+  items:
+    - q: How do you protect your source code?
+      a: >-
+        Only hardware-held keys that need a PIN and a touch can accept work
+        onto main, and anyone can check every commit back to a pinned genesis
+        commit without trusting GitHub. See [Check us](/#verify).
+    - q: How do you use AI agents in development?
+      a: >-
+        AI agents write code and drafts on branches and sign with their own
+        key. That key can never accept work onto main. A person reviews each
+        change and merges it with a hardware key. The rule is enforced by the
+        history check, not by policy alone.
+    - q: How do you manage third-party dependencies?
+      a: >-
+        The sensor uses the Go standard library only and CI fails if a
+        third-party module appears. GitHub Actions are pinned by commit hash
+        and the toolchain version is pinned and enforced.
+    - q: Can we verify that a binary was built from your source?
+      a: >-
+        Builds are reproducible: CI builds twice and fails on any difference.
+        Releases are designed to carry a Sigstore signature and SLSA build
+        provenance. No release has been published yet, and an independent
+        rebuilder is planned.
+    - q: Have you had a penetration test?
+      a: >-
+        Not yet. An external penetration test and a cryptography review are
+        gates we must pass before the first external customer, and before we
+        describe the evidence vault as tamper-proof.
+    - q: What are your biggest known risks?
+      a: >-
+        They are ranked in public in the
+        [threat model](https://github.com/aiaiowe/sensor/blob/main/docs/threat-model.md#5-residual-risk-summary).
+        The top one today is port squatting on the sensor's loopback port by
+        malware already running as the developer.
+- section: Operations
+  items:
+    - q: How do we report a vulnerability?
+      a: >-
+        Use GitHub's private vulnerability reporting on the
+        [sensor repository](https://github.com/aiaiowe/sensor/security). We
+        aim to acknowledge within 3 working days and agree a disclosure date
+        with you.
+    - q: Do you have an incident response plan?
+      a: >-
+        Not a written one yet; this is a gap on our
+        [ISO 27001 page](/trust/iso-27001/). We publish our own failures in
+        the [build log](/build-log/).
+    - q: Do you require multi-factor authentication?
+      a: >-
+        Two-factor is required for every member of our GitHub organisation,
+        and accepting code needs a hardware security key. MFA on our other
+        cloud services is being checked as part of Cyber Essentials.
+    - q: Do you have a business continuity plan and backups?
+      a: >-
+        Not a documented one. Our code and history exist in several signed
+        git clones, and a spare hardware root key is enrolled in case the
+        first is lost. Both items are open gaps.

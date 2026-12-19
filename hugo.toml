@@ -49,6 +49,10 @@ buildExpired = false
   pageRef = "/build-log"
   weight = 10
 [[menus.main]]
+  name = "Trust"
+  pageRef = "/trust"
+  weight = 15
+[[menus.main]]
   name = "Code"
   url = "https://github.com/aiaiowe/sensor"
   weight = 20

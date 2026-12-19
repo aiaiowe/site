@@ -1,0 +1,16 @@
+{{ define "main" }}
+<div class="wrap trust">
+  {{ partial "trust/nav.html" . }}
+  <h1>{{ .Title }}</h1>
+  <div class="prose">{{ .Content }}</div>
+  <ol class="evidence">
+    {{- range hugo.Data.trust.evidence }}
+    <li id="{{ .id | lower }}">
+      <h2><code>{{ .id }}</code> {{ .title }} <span class="kind">{{ if eq .kind "operating" }}Shows it runs{{ else }}Shows it exists{{ end }}</span></h2>
+      <p>{{ .summary }}</p>
+      <ul>{{ range .links }}<li><a href="{{ .url }}">{{ .name }}</a></li>{{ end }}</ul>
+    </li>
+    {{- end }}
+  </ol>
+</div>
+{{ end }}
