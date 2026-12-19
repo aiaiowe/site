@@ -16,7 +16,7 @@ groups:
       - {id: CE-F1, title: Every in-scope device is behind a boundary or host firewall, status: assess}
       - {id: CE-F2, title: Default firewall administrator passwords changed, status: claimed, note: "Founder confirmed on 2026-12-19: the router accepts SSH key login only, with no password login. Not yet checked by script."}
       - {id: CE-F3, title: Inbound rules approved and documented; unneeded rules removed, status: assess}
-      - {id: CE-F4, title: Firewall administration not exposed to the internet (or protected by MFA or an IP allow list), status: assess, note: "SSH key login only (founder confirmed). Whether SSH is reachable from the internet is still to assess."}
+      - {id: CE-F4, title: Firewall administration not exposed to the internet (or protected by MFA or an IP allow list), status: claimed, note: "Founder confirmed on 2026-12-19: router SSH is not reachable from the internet and accepts keys only. Not yet checked by an external scan."}
       - {id: CE-F5, title: Host firewall on devices used on networks we do not control, status: claimed, ev: [EV-19], note: "Self-check found the macOS firewall off; turned on, in stealth mode, on 2026-12-19. Re-check pending."}
   - id: config
     title: Secure configuration
