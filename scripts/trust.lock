@@ -1,0 +1,5 @@
+# The AIAIOWE root of trust (https://github.com/aiaiowe/trust).
+# TRUST_GENESIS is also published on https://aiaiowe.uk; check it there, not here.
+TRUST_REPO=https://github.com/aiaiowe/trust
+TRUST_GENESIS=7fd191bd8a3c237c9c1ef05b58317c47cda513bc72194501506ada07f676d78a
+TRUST_TAG=keys-v1

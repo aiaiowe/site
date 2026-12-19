@@ -15,6 +15,8 @@ jobs:
         with:
           persist-credentials: false
       - run: shellcheck scripts/*.sh
+      - name: trust keys match aiaiowe/trust keys-v1
+        run: scripts/check-trust-keys.sh
       - run: scripts/install-hugo.sh "$RUNNER_TEMP/bin"
       - name: reproducibility gate
         run: HUGO="$RUNNER_TEMP/bin/hugo" scripts/repro-check.sh
