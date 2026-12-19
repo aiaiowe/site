@@ -3,6 +3,7 @@ reviewed: 2026-12-19
 statuses:
   - {key: evidenced, label: Evidenced, text: "In place, and the linked evidence shows it."}
   - {key: partial, label: Partial, text: "Some of it is in place and evidenced. The note says what is missing."}
+  - {key: self, label: Self-checked, text: "We checked it ourselves with a published script. The results stay private because they describe our own devices."}
   - {key: claimed, label: Evidence pending, text: "We believe it is in place but have not published evidence yet. Treat it as unproven."}
   - {key: planned, label: Planned, text: "Not in place. It is on our roadmap."}
   - {key: assess, label: To assess, text: "Not yet assessed."}

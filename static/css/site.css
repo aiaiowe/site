@@ -94,6 +94,7 @@ footer.site code { word-break: break-all; background: transparent; color: var(--
 .st { display: inline-block; padding: .05rem .55rem; border-radius: 999px; font-size: .78rem; font-weight: 600; white-space: nowrap; border: 1px solid transparent; }
 .st-evidenced { background: #0f766e; color: #fff; }
 .st-partial { background: #d9f0ec; color: #0b4f49; border-color: #0f766e; }
+.st-self { background: #e3f4f1; color: #0b4f49; border-color: #0f766e; border-style: dashed; }
 .st-claimed { background: #fff4d6; color: #6b4e00; border-color: #c99a1a; }
 .st-planned { background: #e7ecf3; color: #253a52; border-color: #8193a8; }
 .st-assess { background: transparent; color: var(--fg); border-color: var(--muted); border-style: dashed; }
@@ -128,6 +129,7 @@ footer.site code { word-break: break-all; background: transparent; color: var(--
 }
 @media (prefers-color-scheme: dark) {
   .st-partial { background: #123a3a; color: #bff0e8; }
+  .st-self { background: #123a3a; color: #bff0e8; }
   .st-claimed { background: #3a2f0c; color: #f5d98a; }
   .st-planned { background: #1c2b3d; color: #c9d6e6; }
   .st-gap { background: #3d1714; color: #f4b9b2; }

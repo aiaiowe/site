@@ -315,7 +315,7 @@ groups:
       - {id: "SI-1", title: "Policy and Procedures", baseline: L, status: gap}
       - {id: "SI-2", title: "Flaw Remediation", baseline: L, status: partial, ev: [EV-06]}
       - {id: "SI-2(2)", title: "Automated Flaw Remediation Status", baseline: M, status: gap}
-      - {id: "SI-3", title: "Malicious Code Protection", baseline: L, status: assess}
+      - {id: "SI-3", title: "Malicious Code Protection", baseline: L, status: self, ev: [EV-19], note: "Founder's Mac: built-in macOS protection on and updating."}
       - {id: "SI-4", title: "System Monitoring", baseline: L, status: partial, ev: [EV-12], note: "This is what the product does for customers; our own estate is not monitored yet."}
       - {id: "SI-4(2)", title: "Automated Tools and Mechanisms for Real-time Analysis", baseline: M, status: gap}
       - {id: "SI-4(4)", title: "Inbound and Outbound Communications Traffic", baseline: M, status: gap}

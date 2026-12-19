@@ -164,3 +164,15 @@
     failures.
   links:
     - {name: "Build log", url: "https://aiaiowe.uk/build-log/"}
+- id: EV-19
+  title: Cyber Essentials self-check of the founder's Mac
+  kind: operating
+  summary: >-
+    A read-only script that collects the Cyber Essentials device settings:
+    OS version and pending updates, automatic updates, disk encryption,
+    firewall, malware protection, screen lock, accounts and listening
+    services. We run it before each review. The output names users and open
+    ports, so we publish the script and a pass or gap per requirement, not
+    the raw report.
+  links:
+    - {name: "ce-mac-check.sh", url: "https://aiaiowe.uk/trust/ce-mac-check.sh"}
