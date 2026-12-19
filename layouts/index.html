@@ -42,19 +42,28 @@
 
 <section class="wrap verify" aria-labelledby="verify">
   <h2 id="verify">Don't trust us. Check us.</h2>
-  <p>Every claim here should be checkable. These are the two checks you can run today.</p>
+  <p>Every claim here should be checkable. These are the three checks you can run today. Take the genesis IDs from the footer of this page, not from the repositories you are checking.</p>
   <div class="checks">
     <div>
-      <h3>This website</h3>
-      <p>Every file you are reading is listed in a manifest signed by our build, logged in a public transparency log.</p>
+      <h3>1. This website</h3>
+      <p>Every file you are reading is listed in a manifest signed by our build and logged in a public transparency log.</p>
       <pre><code>git clone https://github.com/aiaiowe/site
 site/scripts/verify-site.sh https://aiaiowe.uk</code></pre>
     </div>
     <div>
-      <h3>Our code history</h3>
-      <p>Every change since our genesis commit was accepted with a hardware key held by a person.</p>
-      <pre><code>git clone https://github.com/aiaiowe/sensor &amp;&amp; cd sensor
-go run ./cmd/trustcheck -repo . -genesis 6deded2f817e5968850f54907b37c6732c8414a16671069a221f1adcc998be45</code></pre>
+      <h3>2. Our signing keys</h3>
+      <p>The only keys that can accept our code are listed in <a href="https://github.com/aiaiowe/trust">one public repository</a>, as a signed key set. Check that our code uses exactly that set.</p>
+      <pre><code>git clone https://github.com/aiaiowe/trust
+git clone https://github.com/aiaiowe/sensor &amp;&amp; cd sensor
+go run ./cmd/keyscheck -repo . -registry ../trust -tag keys-v1 \
+  -registry-genesis 7fd191bd8a3c237c9c1ef05b58317c47cda513bc72194501506ada07f676d78a \
+  -registry-commit 7fd191bd8a3c237c9c1ef05b58317c47cda513bc72194501506ada07f676d78a</code></pre>
+    </div>
+    <div>
+      <h3>3. Our code history</h3>
+      <p>Every change since our genesis commit was accepted with one of those keys, held on hardware by a person.</p>
+      <pre><code>go run ./cmd/trustcheck -repo . \
+  -genesis 6deded2f817e5968850f54907b37c6732c8414a16671069a221f1adcc998be45</code></pre>
     </div>
   </div>
 </section>
@@ -63,7 +72,7 @@ go run ./cmd/trustcheck -repo . -genesis 6deded2f817e5968850f54907b37c6732c8414a
   <h2 id="principles">The rules we build by</h2>
   <ol>
     {{- range hugo.Data.home.principles }}
-    <li><strong>{{ .title }}</strong> {{ .body }}</li>
+    <li><strong>{{ .title }}</strong> {{ .body | markdownify }}</li>
     {{- end }}
   </ol>
 </section>
