@@ -255,7 +255,7 @@ groups:
       - {id: "RA-2", title: "Security Categorization", baseline: L, status: gap}
       - {id: "RA-3", title: "Risk Assessment", baseline: L, status: partial, ev: [EV-04]}
       - {id: "RA-3(1)", title: "Supply Chain Risk Assessment", baseline: L, status: gap}
-      - {id: "RA-5", title: "Vulnerability Monitoring and Scanning", baseline: L, status: partial, ev: [EV-05], note: "Secret scanning and dependency alerts are not yet enabled."}
+      - {id: "RA-5", title: "Vulnerability Monitoring and Scanning", baseline: L, status: partial, ev: [EV-05], note: "Secret scanning, push protection and Dependabot alerts on since 2026-12-19 (not publicly visible). No scanning of our own endpoints yet."}
       - {id: "RA-5(2)", title: "Update Vulnerabilities to Be Scanned", baseline: L, status: gap}
       - {id: "RA-5(5)", title: "Privileged Access", baseline: M, status: gap}
       - {id: "RA-5(11)", title: "Public Disclosure Program", baseline: L, status: evidenced, ev: [EV-05]}

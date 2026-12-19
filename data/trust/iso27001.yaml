@@ -101,7 +101,7 @@ groups:
       - {id: A.8.5, title: Secure authentication, status: partial, ev: [EV-02]}
       - {id: A.8.6, title: Capacity management, status: gap}
       - {id: A.8.7, title: Protection against malware, status: partial, ev: [EV-08], note: "Supply-chain side covered; endpoint protection not yet evidenced."}
-      - {id: A.8.8, title: Management of technical vulnerabilities, status: partial, ev: [EV-05, EV-08], note: "GitHub secret scanning and push protection are not yet enabled."}
+      - {id: A.8.8, title: Management of technical vulnerabilities, status: partial, ev: [EV-05, EV-08], note: "Secret scanning, push protection and Dependabot alerts turned on for all three repositories on 2026-12-19. GitHub does not show these settings publicly. No patching SLA written yet."}
       - {id: A.8.9, title: Configuration management, status: partial, ev: [EV-06]}
       - {id: A.8.10, title: Information deletion, status: gap}
       - {id: A.8.11, title: Data masking, status: evidenced, ev: [EV-10]}
