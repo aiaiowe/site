@@ -79,8 +79,8 @@ every change and refuse to continue if it fails. On our repository on 19 Decembe
 OK: 10 commits verified
 ```
 
-Once the repository is public (it is still private for now), you can run
-it yourself from a full clone:
+To run it yourself, from a full clone of
+[github.com/aiaiowe/sensor](https://github.com/aiaiowe/sensor):
 
 ```sh
 go run ./cmd/trustcheck -repo . \
