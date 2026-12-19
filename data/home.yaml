@@ -1,0 +1,24 @@
+pillars:
+  - title: Decide before the agent acts
+    body: >-
+      A sensor on your machine checks every tool call Claude Code makes. It
+      stops destructive commands, secrets in transit and unapproved MCP
+      servers before they run.
+  - title: Keep evidence you can stand behind
+    body: >-
+      Every decision goes into a tamper-evident log on your side. Next comes
+      a 2-of-3 key split, so no single party, us included, can read it alone.
+  - title: Prove what leaves
+    body: >-
+      What leaves your boundary follows a published schema with no free-text
+      fields. Our build fails if a field could carry a prompt or a line of
+      code.
+principles:
+  - title: Never a honeypot.
+    body: Prompts, code and file contents stay with you. We receive derived signals only.
+  - title: Show the working.
+    body: Architecture, threat model and open risks are public, including the ones we have not fixed yet.
+  - title: Humans accept, agents propose.
+    body: Our AI agents write code; only a person with a hardware key can merge it.
+  - title: Claims match evidence.
+    body: We say "maps to ISO 27001" until a certificate says otherwise.

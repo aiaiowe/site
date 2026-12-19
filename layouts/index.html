@@ -1,5 +1,70 @@
 {{ define "main" }}
-<section class="intro">
-{{ .Content }}
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Pre-release · built in the open</p>
+    <h1>{{ site.Params.headline }}</h1>
+    <p class="lede">{{ site.Params.lede }}</p>
+    <p class="cta">
+      <a class="btn primary" href="/build-log/">Read the build log</a>
+      <a class="btn" href="https://github.com/aiaiowe/sensor">See the code</a>
+    </p>
+  </div>
+</section>
+
+<section class="wrap pillars" aria-label="What it does">
+  {{- range hugo.Data.home.pillars }}
+  <div class="card">
+    <h2>{{ .title }}</h2>
+    <p>{{ .body }}</p>
+  </div>
+  {{- end }}
+</section>
+
+<section class="wrap latest" aria-labelledby="latest">
+  <div class="head">
+    <h2 id="latest">From the build log</h2>
+    <a href="/build-log/">All posts →</a>
+  </div>
+  {{- with site.GetPage "/build-log" }}
+  <ol class="postcards">
+    {{- range first 3 .RegularPages.ByDate.Reverse }}
+    <li>
+      <a href="{{ .RelPermalink }}">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+        <strong>{{ .Title }}</strong>
+        <span>{{ .Description }}</span>
+      </a>
+    </li>
+    {{- end }}
+  </ol>
+  {{- end }}
+</section>
+
+<section class="wrap verify" aria-labelledby="verify">
+  <h2 id="verify">Don't trust us. Check us.</h2>
+  <p>Every claim here should be checkable. These are the two checks you can run today.</p>
+  <div class="checks">
+    <div>
+      <h3>This website</h3>
+      <p>Every file you are reading is listed in a manifest signed by our build, logged in a public transparency log.</p>
+      <pre><code>git clone https://github.com/aiaiowe/site
+site/scripts/verify-site.sh https://aiaiowe.uk</code></pre>
+    </div>
+    <div>
+      <h3>Our code history</h3>
+      <p>Every change since our genesis commit was accepted with a hardware key held by a person.</p>
+      <pre><code>git clone https://github.com/aiaiowe/sensor &amp;&amp; cd sensor
+go run ./cmd/trustcheck -repo . -genesis 6deded2f817e5968850f54907b37c6732c8414a16671069a221f1adcc998be45</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="wrap principles" aria-labelledby="principles">
+  <h2 id="principles">The rules we build by</h2>
+  <ol>
+    {{- range hugo.Data.home.principles }}
+    <li><strong>{{ .title }}</strong> {{ .body }}</li>
+    {{- end }}
+  </ol>
 </section>
 {{ end }}

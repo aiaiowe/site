@@ -1,24 +1,31 @@
 <!doctype html>
-<html lang="{{ site.Language.LanguageCode }}">
+<html lang="{{ site.Language.Locale }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
-<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 160 }}{{ end }}">
+<title>{{ if .IsHome }}{{ site.Title }} · {{ site.Params.tagline }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+<meta name="theme-color" content="#0f2a3d">
 <link rel="canonical" href="{{ .Permalink }}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/site.css">
-{{- with .OutputFormats.Get "rss" }}
+{{- with site.GetPage "/build-log" }}{{ with .OutputFormats.Get "rss" }}
 <link rel="alternate" type="application/rss+xml" title="{{ site.Title }} build log" href="{{ .Permalink }}">
-{{- end }}
+{{- end }}{{ end }}
 </head>
-<body>
-<header>
-  <a class="brand" href="/">{{ site.Title }}</a>
-  <nav>
-  {{- range site.Menus.main }}
-    <a href="{{ .URL }}">{{ .Name }}</a>
-  {{- end }}
-  </nav>
+<body{{ if .IsHome }} class="home"{{ end }}>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="{{ site.Title }} home">
+      <img src="/img/mark.svg" width="28" height="28" alt="">
+      <span>{{ site.Title }}</span>
+    </a>
+    <nav aria-label="Main">
+    {{- range site.Menus.main }}
+      <a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
+    {{- end }}
+    </nav>
+  </div>
 </header>
 <main>
 {{ block "main" . }}{{ end }}

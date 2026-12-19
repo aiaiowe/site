@@ -1,9 +1,16 @@
 {{ define "main" }}
-<article>
+<article class="wrap narrow post">
+  {{- if eq .Section "build-log" }}<p class="crumb"><a href="/build-log/">← Build log</a></p>{{ end }}
   <h1>{{ .Title }}</h1>
   {{- if not .Date.IsZero }}
-  <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></p>
+  <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time> · {{ .ReadingTime }} min read</p>
   {{- end }}
   {{ .Content }}
+  {{- if eq .Section "build-log" }}
+  <nav class="pager" aria-label="More posts">
+    {{- with .PrevInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
+    {{- with .NextInSection }}<a class="next" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+  </nav>
+  {{- end }}
 </article>
 {{ end }}
