@@ -1,0 +1,7 @@
+<footer>
+  <p>No cookies, no JavaScript, no tracking.
+  {{- with getenv "HUGO_SITE_COMMIT" }}
+  Built from <a href="https://github.com/aiaiowe/site/commit/{{ . }}"><code>{{ substr . 0 12 }}</code></a>;
+  {{- end }}
+  <a href="/.well-known/site-manifest.json">signed manifest</a>.</p>
+</footer>

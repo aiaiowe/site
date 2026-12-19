@@ -1,0 +1,48 @@
+# Site config. Reproducibility rules: no git info, no build timestamps,
+# no generator tag, no remote resources. CI builds twice and diffs.
+baseURL = "https://aiaiowe.uk/"
+languageCode = "en-gb"
+title = "AIAIOWE"
+timeZone = "Europe/London"
+enableGitInfo = false
+enableRobotsTXT = true
+disableHugoGeneratorInject = true
+disableKinds = ["taxonomy", "term"]
+buildDrafts = false
+buildFuture = false
+buildExpired = false
+
+[outputs]
+  home = ["html"]
+  section = ["html", "rss"]
+  page = ["html"]
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[markup.highlight]
+  # Classes, not inline style attributes: the CSP forbids inline styles.
+  noClasses = false
+
+[privacy]
+  [privacy.disqus]
+    disable = true
+  [privacy.googleAnalytics]
+    disable = true
+  [privacy.instagram]
+    disable = true
+  [privacy.vimeo]
+    disable = true
+  [privacy.x]
+    disable = true
+  [privacy.youTube]
+    disable = true
+
+[[menus.main]]
+  name = "Build log"
+  pageRef = "/build-log"
+  weight = 10
+[[menus.main]]
+  name = "Privacy"
+  pageRef = "/privacy"
+  weight = 90

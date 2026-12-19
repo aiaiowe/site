@@ -1,0 +1,4 @@
+# Pinned Hugo release. Change both lines together, in a reviewed commit.
+# The SHA-256 comes from the release's checksums file; check it from a second source.
+HUGO_VERSION=0.172.4
+HUGO_SHA256_LINUX_AMD64=e7a5c3373338eea0dad89f13a612ea2885cf60b25d72f33ce772f4a6f9a82a14

@@ -1,0 +1,88 @@
+# Build, sign and deploy aiaiowe.uk from main, then prove the live site matches.
+#
+# Trust: AWS trusts only this workflow, on main, in the `production`
+# environment (OIDC, no stored keys). The manifest is signed keylessly by
+# this workflow's identity and logged in Rekor. Anyone can re-run the final
+# check with scripts/verify-site.sh.
+#
+# Repository variables (Settings > Secrets and variables > Actions > Variables;
+# none of them is secret): AWS_ROLE_ARN, AWS_REGION, S3_BUCKET,
+# CF_DISTRIBUTION_ID, SITE_URL. Until S3_BUCKET is set the deploy steps skip.
+name: deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    environment: production
+    permissions:
+      contents: read
+      id-token: write       # AWS OIDC and Sigstore keyless signing
+      attestations: write   # SLSA build provenance for the manifest
+    env:
+      HUGO_SITE_COMMIT: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: install pinned Hugo
+        run: |
+          scripts/install-hugo.sh "$RUNNER_TEMP/bin"
+          echo "HUGO=$RUNNER_TEMP/bin/hugo" >> "$GITHUB_ENV"
+      - name: reproducibility gate
+        run: scripts/repro-check.sh
+      - name: build and manifest
+        run: |
+          scripts/build.sh public
+          scripts/manifest.sh public
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - name: sign manifest (keyless, logged in Rekor)
+        run: |
+          cosign sign-blob --yes \
+            --bundle public/.well-known/site-manifest.json.sigstore.json \
+            public/.well-known/site-manifest.json
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: public/.well-known/site-manifest.json
+      - name: upload to S3 and invalidate CloudFront
+        if: vars.S3_BUCKET != ''
+        env:
+          AWS_ROLE_ARN: ${{ vars.AWS_ROLE_ARN }}
+          AWS_REGION: ${{ vars.AWS_REGION }}
+          S3_BUCKET: ${{ vars.S3_BUCKET }}
+          CF_DISTRIBUTION_ID: ${{ vars.CF_DISTRIBUTION_ID }}
+        run: |
+          set -eu
+          # OIDC token for AWS, exchanged for 15-minute credentials. No action
+          # dependency: the runner's own token endpoint and the AWS CLI.
+          token=$(curl -sSf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" | jq -r .value)
+          echo "::add-mask::$token"
+          creds=$(aws sts assume-role-with-web-identity --duration-seconds 900 \
+            --role-arn "$AWS_ROLE_ARN" --role-session-name "site-deploy-$GITHUB_RUN_ID" \
+            --web-identity-token "$token" --query Credentials --output json)
+          AWS_ACCESS_KEY_ID=$(echo "$creds" | jq -r .AccessKeyId)
+          AWS_SECRET_ACCESS_KEY=$(echo "$creds" | jq -r .SecretAccessKey)
+          AWS_SESSION_TOKEN=$(echo "$creds" | jq -r .SessionToken)
+          echo "::add-mask::$AWS_SECRET_ACCESS_KEY"
+          echo "::add-mask::$AWS_SESSION_TOKEN"
+          export AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN
+          unset token creds
+
+          aws s3 sync public/ "s3://$S3_BUCKET/" --delete --no-progress \
+            --cache-control 'public, max-age=300'
+          inv=$(aws cloudfront create-invalidation --distribution-id "$CF_DISTRIBUTION_ID" \
+            --paths '/*' --query Invalidation.Id --output text)
+          aws cloudfront wait invalidation-completed --distribution-id "$CF_DISTRIBUTION_ID" --id "$inv"
+      - name: verify the live site against the signed manifest
+        if: vars.S3_BUCKET != ''
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://aiaiowe.uk' }}
+        run: scripts/verify-site.sh "$SITE_URL"
