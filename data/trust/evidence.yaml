@@ -1,0 +1,166 @@
+# Evidence items. Controls in iso27001.yaml, nist80053.yaml and
+# cyberessentials.yaml point here by id. Every item must link to something a
+# reader can open or run. "kind" is design (the control exists) or operating
+# (we can show it ran). Keep claims to what the link proves.
+- id: EV-01
+  title: Signed history of main, checked from a pinned genesis commit
+  kind: operating
+  summary: >-
+    Every commit on main since genesis must be signed by a key that the history
+    already trusts. trustcheck verifies this without trusting GitHub; CI runs it
+    on every push to main and before every release.
+  links:
+    - {name: "trustcheck and how to run it", url: "https://github.com/aiaiowe/sensor/blob/main/docs/trust.md"}
+    - {name: "CI workflow", url: "https://github.com/aiaiowe/sensor/blob/main/.github/workflows/ci.yml"}
+- id: EV-02
+  title: Hardware-held signing keys with PIN and touch
+  kind: design
+  summary: >-
+    The only keys that can accept work onto main are FIDO2 security-key SSH
+    keys (sk-ssh-ed25519), which need the device PIN and a physical touch. A
+    spare root key is enrolled. AI agents sign with a separate key that can
+    never accept work onto main.
+  links:
+    - {name: "allowed_signers (root keys)", url: "https://github.com/aiaiowe/sensor/blob/main/trust/allowed_signers"}
+    - {name: "agent_signers (agent keys)", url: "https://github.com/aiaiowe/sensor/blob/main/trust/agent_signers"}
+- id: EV-03
+  title: Public key registry with signed versions
+  kind: operating
+  summary: >-
+    aiaiowe/trust publishes our keys as signed, tagged versions (keys-v1).
+    keyscheck compares each product repository with it on every push, and a
+    daily job fails if a newer key set (for example a revocation) is published.
+  links:
+    - {name: "aiaiowe/trust", url: "https://github.com/aiaiowe/trust"}
+    - {name: "daily key check", url: "https://github.com/aiaiowe/sensor/blob/main/.github/workflows/keys-current.yml"}
+- id: EV-04
+  title: Public threat model with open risks
+  kind: design
+  summary: >-
+    STRIDE threat model of the sensor: assets, trust boundaries, adversaries,
+    28 threats each marked Mitigated, Planned, Accepted or Open, a ranked
+    residual-risk table and review gates before any external customer.
+  links:
+    - {name: "threat-model.md", url: "https://github.com/aiaiowe/sensor/blob/main/docs/threat-model.md"}
+- id: EV-05
+  title: Vulnerability disclosure policy
+  kind: design
+  summary: >-
+    Private vulnerability reporting through GitHub, with an acknowledgement
+    target of 3 working days and a coordinated disclosure date.
+  links:
+    - {name: "SECURITY.md", url: "https://github.com/aiaiowe/sensor/blob/main/SECURITY.md"}
+- id: EV-06
+  title: Reproducible, pinned builds
+  kind: operating
+  summary: >-
+    CI builds the sensor and this website twice and fails if the outputs differ.
+    The Go toolchain and Hugo versions are pinned and enforced; GitHub Actions
+    are pinned by commit hash.
+  links:
+    - {name: "sensor CI", url: "https://github.com/aiaiowe/sensor/blob/main/.github/workflows/ci.yml"}
+    - {name: "site CI", url: "https://github.com/aiaiowe/site/blob/main/.github/workflows/ci.yml"}
+- id: EV-07
+  title: Signed releases with build provenance
+  kind: design
+  summary: >-
+    The release workflow needs a passing history check and a tag signed by a
+    root key, then signs checksums with Sigstore (logged in Rekor) and attaches
+    SLSA build provenance. No release has been cut yet, so this is design
+    evidence only.
+  links:
+    - {name: "release workflow", url: "https://github.com/aiaiowe/sensor/blob/main/.github/workflows/release.yml"}
+- id: EV-08
+  title: No third-party code dependencies
+  kind: operating
+  summary: >-
+    The sensor uses the Go standard library only. CI fails if a third-party
+    module appears.
+  links:
+    - {name: "go.mod", url: "https://github.com/aiaiowe/sensor/blob/main/go.mod"}
+- id: EV-09
+  title: Automated tests in CI
+  kind: operating
+  summary: >-
+    Every push and pull request runs gofmt, go vet, the test suite (including
+    the egress contract tests) and the race detector.
+  links:
+    - {name: "sensor CI", url: "https://github.com/aiaiowe/sensor/blob/main/.github/workflows/ci.yml"}
+- id: EV-10
+  title: Content never leaves the customer boundary (egress contract)
+  kind: operating
+  summary: >-
+    What the sensor may send out follows a published JSON Schema with no
+    free-text fields. Tests fail the build if a field could carry a prompt,
+    command or file content. Identifiers are HMAC-hashed under a key that stays
+    on the customer machine.
+  links:
+    - {name: "egress schema", url: "https://github.com/aiaiowe/sensor/blob/main/schema/egress-event.v0.json"}
+    - {name: "schema notes", url: "https://github.com/aiaiowe/sensor/blob/main/docs/schema.md"}
+- id: EV-11
+  title: Tamper-evident local evidence log
+  kind: design
+  summary: >-
+    The sensor writes every decision to a SHA-256 hash-chained log with
+    sequence numbers and a verify command. Tail truncation is not yet
+    detectable (threat T14); public anchoring is planned.
+  links:
+    - {name: "threat model, evidence log", url: "https://github.com/aiaiowe/sensor/blob/main/docs/threat-model.md#evidence-log-b2"}
+- id: EV-12
+  title: SIEM export with signed delivery
+  kind: design
+  summary: >-
+    Alerts go to the customer's SIEM by syslog (TLS available) or HTTPS webhook
+    signed with HMAC-SHA256. Only features and rule text are exported.
+  links:
+    - {name: "threat model, SIEM export", url: "https://github.com/aiaiowe/sensor/blob/main/docs/threat-model.md#siem-export-b3"}
+- id: EV-13
+  title: Branch rules on main
+  kind: design
+  summary: >-
+    An active GitHub ruleset on main in the sensor and site repositories
+    blocks deletion and force pushes, with no bypass list. Required status
+    checks are not yet enforced.
+  links:
+    - {name: "sensor rulesets", url: "https://github.com/aiaiowe/sensor/rules"}
+- id: EV-14
+  title: Signed website with a public manifest
+  kind: operating
+  summary: >-
+    Every deploy lists each file's SHA-256 in a manifest signed by the deploy
+    workflow (Sigstore, logged in Rekor). Anyone can check the live site with
+    verify-site.sh. The site runs no scripts and sets no cookies.
+  links:
+    - {name: "verify-site.sh", url: "https://github.com/aiaiowe/site/blob/main/scripts/verify-site.sh"}
+    - {name: "live manifest", url: "https://aiaiowe.uk/.well-known/site-manifest.json"}
+- id: EV-15
+  title: Keyless cloud deployment
+  kind: design
+  summary: >-
+    The website deploys to AWS through GitHub OIDC: the role trusts only the
+    deploy workflow on main in the production environment, and credentials last
+    15 minutes. No long-lived cloud keys are stored in GitHub.
+  links:
+    - {name: "deploy workflow", url: "https://github.com/aiaiowe/site/blob/main/.github/workflows/deploy.yml"}
+- id: EV-16
+  title: Privacy notice for this website
+  kind: design
+  summary: No cookies, no analytics, no access logs, no forms.
+  links:
+    - {name: "Privacy", url: "https://aiaiowe.uk/privacy/"}
+- id: EV-17
+  title: Key ceremony and rotation procedure
+  kind: design
+  summary: >-
+    The genesis key ceremony is recorded, and the trust repository documents
+    how keys are rotated and revoked.
+  links:
+    - {name: "aiaiowe/trust", url: "https://github.com/aiaiowe/trust"}
+- id: EV-18
+  title: Build log
+  kind: operating
+  summary: >-
+    Public write-ups of how we build and secure the product, including our own
+    failures.
+  links:
+    - {name: "Build log", url: "https://aiaiowe.uk/build-log/"}

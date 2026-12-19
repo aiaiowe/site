@@ -1,0 +1,15 @@
+{{- /* Status counts for one framework. Context: the framework data map. */ -}}
+{{- $counts := dict -}}
+{{- $total := 0 -}}
+{{- range .groups }}{{ range .controls -}}
+  {{- $counts = merge $counts (dict .status (add (index $counts .status | default 0) 1)) -}}
+  {{- $total = add $total 1 -}}
+{{- end }}{{ end -}}
+<ul class="counts">
+  {{- range $s := hugo.Data.trust.meta.statuses }}
+  {{- with index $counts $s.key }}
+  <li><span class="st st-{{ $s.key }}">{{ $s.label }}</span> {{ . }}</li>
+  {{- end }}
+  {{- end }}
+  <li class="total">{{ $total }} controls</li>
+</ul>

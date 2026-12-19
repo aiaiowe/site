@@ -1,0 +1,57 @@
+# Cyber Essentials self-assessment against NCSC "Cyber Essentials:
+# Requirements for IT Infrastructure" v3.3 (Danzell question set, for
+# assessment accounts created from 27 April 2026). Requirement text is
+# paraphrased. Plus = the same requirements, tested by an assessor.
+framework: Cyber Essentials v3.3
+source: https://www.ncsc.gov.uk/files/cyber-essentials-requirements-for-it-infrastructure-v3-3.pdf
+groups:
+  - id: scope
+    title: Scope
+    controls:
+      - {id: CE-S1, title: "Define the scope: devices, networks, users and every cloud service", status: partial, note: "Draft scope on the trust center overview. Cloud services cannot be excluded, so GitHub, AWS and our AI coding service are all in scope."}
+      - {id: CE-S2, title: "All in-scope software is licensed and supported on the certificate date", status: assess}
+  - id: firewalls
+    title: Firewalls
+    controls:
+      - {id: CE-F1, title: Every in-scope device is behind a boundary or host firewall, status: assess}
+      - {id: CE-F2, title: Default firewall administrator passwords changed, status: assess}
+      - {id: CE-F3, title: Inbound rules approved and documented; unneeded rules removed, status: assess}
+      - {id: CE-F4, title: Firewall administration not exposed to the internet (or protected by MFA or an IP allow list), status: assess}
+      - {id: CE-F5, title: Host firewall on devices used on networks we do not control, status: assess}
+  - id: config
+    title: Secure configuration
+    controls:
+      - {id: CE-C1, title: Unneeded user accounts and software removed or disabled, status: assess}
+      - {id: CE-C2, title: Default and guessable passwords changed, status: assess}
+      - {id: CE-C3, title: Auto-run disabled for untrusted content, status: assess}
+      - {id: CE-C4, title: "Devices lock, and unlock only with a PIN, password or biometric, with brute-force protection", status: assess}
+  - id: patching
+    title: Security update management
+    controls:
+      - {id: CE-U1, title: "Operating systems and firmware: high and critical updates within 14 days (auto-fail)", status: assess}
+      - {id: CE-U2, title: "Applications: high and critical updates within 14 days (auto-fail)", status: assess}
+      - {id: CE-U3, title: Automatic updates turned on where available, status: assess}
+      - {id: CE-U4, title: Unsupported software removed from scope or isolated, status: assess}
+      - {id: CE-U5, title: Our own build toolchain is on a supported release, status: evidenced, ev: [EV-06], note: "Not a scheme requirement on its own; CI refuses an unsupported Go release."}
+  - id: access
+    title: User access control
+    controls:
+      - {id: CE-A1, title: Accounts are created and removed through an approval process, status: gap}
+      - {id: CE-A2, title: Every user has their own account, status: assess}
+      - {id: CE-A3, title: Users have only the access their role needs, status: partial, ev: [EV-02, EV-15]}
+      - {id: CE-A4, title: Separate administrator accounts used only for admin tasks, status: assess}
+      - {id: CE-A5, title: "MFA on every cloud service that offers it (auto-fail)", status: partial, note: "GitHub: two-factor required for the whole organisation (evidence to publish). AWS and the AI coding service: to assess."}
+      - {id: CE-A6, title: "Password rules: 12 characters, or 8 with MFA or throttling; passkeys preferred", status: assess}
+      - {id: CE-A7, title: Unused accounts disabled or removed, status: assess}
+  - id: malware
+    title: Malware protection
+    controls:
+      - {id: CE-M1, title: Anti-malware software or application allow-listing on every in-scope device, status: assess}
+      - {id: CE-M2, title: Anti-malware kept up to date and blocks malicious web content, status: assess}
+  - id: plus
+    title: Cyber Essentials Plus (assessor testing)
+    controls:
+      - {id: CE-P1, title: External vulnerability scan of internet-facing systems, status: planned, note: "Plus requires a current Cyber Essentials certificate first."}
+      - {id: CE-P2, title: Internal scan and sample device checks for missing patches, status: planned}
+      - {id: CE-P3, title: Malware tests (email and web) on sample devices, status: planned}
+      - {id: CE-P4, title: MFA and account separation checked on cloud services, status: planned}

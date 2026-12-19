@@ -1,0 +1,6 @@
+<dl class="legend">
+  {{- range hugo.Data.trust.meta.statuses }}
+  <dt><span class="st st-{{ .key }}">{{ .label }}</span></dt>
+  <dd>{{ .text }}</dd>
+  {{- end }}
+</dl>
