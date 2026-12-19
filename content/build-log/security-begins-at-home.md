@@ -100,8 +100,8 @@ own signing pipeline. When something breaks, you will read about it here.
 
 Building in the open means publishing:
 
-1. **The code.** The sensor and egress proxy are AGPL-3.0. The repository
-   is still private while we finish setting it up; it goes public shortly.
+1. **[The code](https://github.com/aiaiowe/sensor).** The sensor and egress
+   proxy are AGPL-3.0.
 2. **The threat model**, including the risks we have not fixed yet. The
    biggest one today: a malicious process on the same machine could grab the
    sensor's network port first. It is rated high and open, and the fix plan
