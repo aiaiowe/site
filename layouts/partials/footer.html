@@ -12,6 +12,7 @@
     </div>
     <div class="proof">
       <p>{{ with getenv "HUGO_SITE_COMMIT" }}This page was built from <a href="https://github.com/aiaiowe/site/commit/{{ . }}"><code>{{ substr . 0 12 }}</code></a> and is listed in a {{ end }}<a href="/.well-known/site-manifest.json">signed manifest</a>.</p>
+      <p><a href="https://github.com/aiaiowe/trust">Trust root</a> genesis: <code>7fd191bd8a3c237c9c1ef05b58317c47cda513bc72194501506ada07f676d78a</code></p>
       <p>Sensor genesis commit: <code>6deded2f817e5968850f54907b37c6732c8414a16671069a221f1adcc998be45</code></p>
     </div>
   </div>
