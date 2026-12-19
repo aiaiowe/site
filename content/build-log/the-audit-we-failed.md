@@ -30,8 +30,7 @@ Other gaps sat next to it:
   key, but signing was switched off.
 - GitHub did not enforce reviews or signatures on `main`. On a free plan with
   a private repository, branch protection is not available.
-- The organisation did not require two-factor login. This one is still
-  open, and it is next on the list.
+- The organisation did not require two-factor login. It does now.
 
 ## Finding 2: our compiler was out of support
 
