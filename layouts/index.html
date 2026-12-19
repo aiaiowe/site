@@ -46,13 +46,13 @@
   <div class="checks">
     <div>
       <h3>1. This website</h3>
-      <p>Every file you are reading is listed in a manifest signed by our build and logged in a public transparency log.</p>
+      <p>Every file you are reading is listed in a manifest signed by our build and logged in a public transparency log. Needs <a href="https://docs.sigstore.dev/cosign/system_config/installation/">cosign</a> v2 or later.</p>
       <pre><code>git clone https://github.com/aiaiowe/site
 site/scripts/verify-site.sh https://aiaiowe.uk</code></pre>
     </div>
     <div>
       <h3>2. Our signing keys</h3>
-      <p>The only keys that can accept our code are listed in <a href="https://github.com/aiaiowe/trust">one public repository</a>, as a signed key set. Check that our code uses exactly that set.</p>
+      <p>The only keys that can accept our code are listed in <a href="https://github.com/aiaiowe/trust">one public repository</a>, as a signed key set. Check that our code uses exactly that set. Checks 2 and 3 need Go and OpenSSH.</p>
       <pre><code>git clone https://github.com/aiaiowe/trust
 git clone https://github.com/aiaiowe/sensor &amp;&amp; cd sensor
 go run ./cmd/keyscheck -repo . -registry ../trust -tag keys-v1 \

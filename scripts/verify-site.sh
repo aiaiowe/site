@@ -4,6 +4,7 @@
 #   scripts/verify-site.sh [https://aiaiowe.uk]
 #
 # Needs: curl, sha256sum (or shasum -a 256), cosign v2+.
+# Exit codes: 0 verified, 1 verification failed, 2 a tool is missing.
 # 1. Verifies the manifest's Sigstore signature: it must come from this
 #    repository's deploy workflow on main, and be logged in Rekor.
 # 2. Fetches every file listed in the manifest and compares its SHA-256.
@@ -18,6 +19,14 @@ issuer='https://token.actions.githubusercontent.com'
 if command -v sha256sum >/dev/null; then sha() { sha256sum | cut -d' ' -f1; }
 else sha() { shasum -a 256 | cut -d' ' -f1; }; fi
 
+for tool in curl cosign; do
+  if ! command -v "$tool" >/dev/null 2>&1; then
+    echo "SKIPPED: $tool is not installed, so nothing was checked." >&2
+    echo "Install cosign v2 or later: https://docs.sigstore.dev/cosign/system_config/installation/" >&2
+    exit 2
+  fi
+done
+
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 get() { curl -sSf --proto '=https' --tlsv1.2 "$@"; }
@@ -25,9 +34,13 @@ get() { curl -sSf --proto '=https' --tlsv1.2 "$@"; }
 get -o "$tmp/m.json" "$base/.well-known/site-manifest.json"
 get -o "$tmp/m.bundle" "$base/.well-known/site-manifest.json.sigstore.json"
 
-cosign verify-blob --bundle "$tmp/m.bundle" \
+if ! cosign verify-blob --bundle "$tmp/m.bundle" \
   --certificate-identity "$identity" --certificate-oidc-issuer "$issuer" \
-  "$tmp/m.json" >/dev/null 2>&1 || { echo "FAIL: manifest signature does not verify" >&2; exit 1; }
+  "$tmp/m.json" >"$tmp/cosign.log" 2>&1; then
+  cat "$tmp/cosign.log" >&2
+  echo "FAIL: manifest signature does not verify (cosign output above)" >&2
+  exit 1
+fi
 echo "signature: OK ($identity)"
 
 commit=$(sed -n 's/^  "commit": "\([0-9a-f]*\)",$/\1/p' "$tmp/m.json")
