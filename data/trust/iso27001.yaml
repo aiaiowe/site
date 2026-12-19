@@ -13,12 +13,12 @@ groups:
       - {id: "5.1", title: Leadership and commitment, status: gap}
       - {id: "5.2", title: Information security policy, status: gap, note: "Our principles are public; a signed policy set is not written yet."}
       - {id: "5.3", title: Roles, responsibilities and authorities, status: partial, ev: [EV-02], note: "Founder holds all roles; AI agents propose, a person with a hardware key accepts."}
-      - {id: "6.1", title: Actions to address risks and opportunities, status: partial, ev: [EV-04], note: "Product threat model with ranked residual risk. No organisation-wide risk register yet."}
+      - {id: "6.1", title: Actions to address risks and opportunities, status: partial, ev: [EV-04], note: "Product threat model with ranked residual risk, and a register of accepted risks with owners and review dates (Risks page). No organisation-wide risk assessment method yet."}
       - {id: "6.2", title: Information security objectives, status: gap}
       - {id: "6.3", title: Planning of changes, status: gap}
       - {id: "7.1-7.4", title: "Resources, competence, awareness, communication", status: gap}
       - {id: "7.5", title: Documented information, status: partial, ev: [EV-01], note: "Documents live in signed git history; no document control procedure yet."}
-      - {id: "8.1-8.3", title: "Operational planning, risk assessment and treatment", status: partial, ev: [EV-04], note: "Done for the sensor only."}
+      - {id: "8.1-8.3", title: "Operational planning, risk assessment and treatment", status: partial, ev: [EV-04], note: "Risk assessment done for the sensor only; accepted risks recorded on the Risks page."}
       - {id: "9.1", title: Monitoring, measurement, analysis and evaluation, status: gap}
       - {id: "9.2", title: Internal audit, status: gap}
       - {id: "9.3", title: Management review, status: gap}

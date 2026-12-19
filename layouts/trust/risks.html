@@ -1,0 +1,18 @@
+{{ define "main" }}
+<div class="wrap trust">
+  {{ partial "trust/nav.html" . }}
+  <h1>{{ .Title }}</h1>
+  <div class="prose">{{ .Content }}</div>
+  <ol class="evidence">
+    {{- range hugo.Data.trust.risks }}
+    <li id="{{ .id | lower }}">
+      <h2><code>{{ .id }}</code> {{ .title }}</h2>
+      <p><strong>Risk.</strong> {{ .risk }}</p>
+      <p><strong>Why we accept it.</strong> {{ .rationale }}</p>
+      <p><strong>Effect.</strong> {{ .consequence }}</p>
+      <p class="meta">Owner: {{ .owner }} · Accepted {{ (time .accepted).Format "2 January 2006" }} · Review by {{ (time .review).Format "2 January 2006" }} · Affects {{ delimit .affects ", " }}</p>
+    </li>
+    {{- end }}
+  </ol>
+</div>
+{{ end }}

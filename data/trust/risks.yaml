@@ -1,0 +1,46 @@
+# Accepted risks (ISO/IEC 27001:2022 6.1.3 d-f and 8.3). Each entry needs an
+# owner, the date accepted, a review date and the rationale. An accepted risk
+# does not make a control "met": Cyber Essentials has no risk-acceptance route.
+- id: R-01
+  title: Everyday Mac account has administrator rights
+  owner: Founder
+  accepted: 2026-12-19
+  review: 2027-03-19
+  affects: [CE-A4, A.8.2, AC-6]
+  risk: >-
+    Malware or a prompt-injected agent running as the founder could gain
+    administrator rights on the device without a separate login.
+  rationale: >-
+    Single-person company with one device and one user. Code reaching main
+    still needs a hardware security key with PIN and touch, which admin rights
+    on the Mac do not bypass. FileVault and System Integrity Protection are on.
+  consequence: Fails Cyber Essentials requirement CE-A4 until fixed.
+- id: R-02
+  title: AirPlay Receiver and Media Sharing left on
+  owner: Founder
+  accepted: 2026-12-19
+  review: 2027-03-19
+  affects: [CE-C1, A.8.20, CM-7]
+  risk: >-
+    Two services on the founder's Mac listen for connections from the local
+    network, which widens what a device on the same network can reach.
+  rationale: >-
+    Exposure is limited to the local network behind the founder's router,
+    whose admin access is key-only and not reachable from the internet. The
+    macOS firewall is on.
+  consequence: Fails Cyber Essentials requirement CE-C1 until fixed.
+- id: R-03
+  title: Mac fixes not yet re-verified
+  owner: Founder
+  accepted: 2026-12-19
+  review: 2027-03-19
+  affects: [CE-F5, CE-C4, CE-U1, CE-U3]
+  risk: >-
+    The firewall, screen lock, automatic update and macOS 27.3 changes made on
+    2026-12-19 have not been confirmed by re-running the check script, so one
+    of them may not have taken effect.
+  rationale: >-
+    Each change was applied from a command block with a built-in check of its
+    own. Re-running the script is a few minutes' work and is due at the next
+    review.
+  consequence: The four rows stay "Evidence pending" rather than "Self-checked".
