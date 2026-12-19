@@ -89,7 +89,7 @@ held by a person. Our AI agents write code, but their commits carry no
 authority of their own. They count only once a human has signed the merge
 that brings them in. A small open tool, `trustcheck`, replays the history
 from the genesis commit and names the first commit that breaks a rule.
-Next, CI and the release workflow will refuse to run unless it passes. A later post covers the key
+CI and the release workflow refuse to run unless it passes. A later post covers the key
 ceremony, and another shows you how to run `trustcheck` on our code yourself.
 
 ## What "in the open" means
@@ -100,7 +100,8 @@ own signing pipeline. When something breaks, you will read about it here.
 
 Building in the open means publishing:
 
-1. **The code.** The sensor and egress proxy are AGPL-3.0.
+1. **The code.** The sensor and egress proxy are AGPL-3.0. The repository
+   is still private while we finish setting it up; it goes public shortly.
 2. **The threat model**, including the risks we have not fixed yet. The
    biggest one today: a malicious process on the same machine could grab the
    sensor's network port first. It is rated high and open, and the fix plan
@@ -131,5 +132,4 @@ night.
   penetration test is planned before any customer uses it.
 - The port-squatting risk is open and rated high.
 
-*This post was drafted with Claude and edited by a human. The commits it
-describes are linked above.*
+*This post was drafted with Claude and edited by a human.*

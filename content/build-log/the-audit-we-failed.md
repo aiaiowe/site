@@ -30,7 +30,8 @@ Other gaps sat next to it:
   key, but signing was switched off.
 - GitHub did not enforce reviews or signatures on `main`. On a free plan with
   a private repository, branch protection is not available.
-- The organisation did not require two-factor login.
+- The organisation did not require two-factor login. This one is still
+  open, and it is next on the list.
 
 ## Finding 2: our compiler was out of support
 
@@ -72,15 +73,15 @@ can authorise itself.
 Go program in the repository. Give it the genesis ID and it replays the
 history, checks every object against its ID, and checks every signature
 against the keys the history already trusted at that point. It names the
-first commit that breaks a rule. Today you run it by hand; making CI and the
-release workflow refuse to run without a pass is the next change, still in
-review. On our repository today it reports:
+first commit that breaks a rule. CI and the release workflow now run it on
+every change and refuse to continue if it fails. On our repository on 19 December 2026 it reported:
 
 ```
-OK: 6 commits verified
+OK: 10 commits verified
 ```
 
-To run it yourself, from a full clone:
+Once the repository is public (it is still private for now), you can run
+it yourself from a full clone:
 
 ```sh
 go run ./cmd/trustcheck -repo . \
