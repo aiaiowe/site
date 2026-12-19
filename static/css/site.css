@@ -20,3 +20,4 @@ pre { overflow-x: auto; padding: .75rem 1rem; border: 1px solid var(--rule); bor
 footer { border-top: 1px solid var(--rule); margin-top: 3rem; padding-top: .75rem; }
 .posts { list-style: none; padding: 0; }
 .posts time { color: var(--muted); display: inline-block; min-width: 7rem; }
+footer code { word-break: break-all; }
