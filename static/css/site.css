@@ -58,7 +58,7 @@ header.site nav a:hover, header.site nav a[aria-current] { color: var(--signal);
 
 /* Verify */
 .verify { margin-top: 3.5rem; }
-.checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1.2rem; }
+.checks { display: grid; grid-template-columns: 1fr; gap: 1.2rem; }
 .checks > div { background: var(--accent-soft); border-radius: 12px; padding: 1.2rem 1.3rem; }
 .checks h3 { margin: 0 0 .3rem; font-size: 1.05rem; }
 .checks pre { margin-bottom: 0; }

@@ -20,5 +20,7 @@ principles:
     body: Architecture, threat model and open risks are public, including the ones we have not fixed yet.
   - title: Humans accept, agents propose.
     body: Our AI agents write code; only a person with a hardware key can merge it.
+  - title: Keys in the open.
+    body: The keys that can accept our code, and every change to them, are public in [aiaiowe/trust](https://github.com/aiaiowe/trust).
   - title: Claims match evidence.
     body: We say "maps to ISO 27001" until a certificate says otherwise.
