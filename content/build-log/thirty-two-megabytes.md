@@ -2,7 +2,7 @@
 title: "Thirty-two megabytes of what matters"
 date: 2026-12-20T09:00:00Z
 slug: thirty-two-megabytes
-description: "Our threat feed has a hard ceiling of 32 MiB. That is a choice, not a limit. Why nearly every attack on AI agents is a 1988 bug with a new face, what earns a place in the feed, and how your machine checks it without telling us what it saw."
+description: "Our threat feed has a hard ceiling of 32 MiB. That is a choice, not a limit. Here is what earns a place in it, where it comes from, and how your machine checks it without ever telling us what it saw."
 ---
 
 Most threat feeds compete on size. Millions of indicators, every hash anyone
@@ -32,83 +32,19 @@ should never install, across npm, PyPI, Go, Cargo, RubyGems and friends).
 The format already carries five more indicator types. The sensor accepts
 them, counts them and waits. We will say more when they switch on.
 
-A feed can never tell the sensor to let something through. Why that matters
-is the oldest story in our trade.
+## Why a feed can never say "allow"
 
-## Old attacks, new deputies
+A feed can only say "record", "ask" or "deny". It can never say "allow".
+The sensor has real power over your agents. If a feed could say "allow",
+whoever controlled a single entry could borrow that power to wave through
+something your own policy blocks. Security people have a name for a program
+tricked into lending its authority: a confused deputy. It is one of our
+founder's favourite half-forgotten ideas, and nearly every attack on AI
+agents is one. We wrote it up separately:
+[There are no new attacks, only new deputies](/build-log/no-new-attacks/).
 
-One of our founder's favourite security ideas is a niche, half-forgotten
-one: the [confused deputy](https://en.wikipedia.org/wiki/Confused_deputy_problem).
-It sits on the same shelf as Ken Thompson's
-[Reflections on Trusting Trust](https://doi.org/10.1145/358198.358210), our
-other old favourite and the reason we sign and rebuild everything we ship.
-If you are new to securing AI agents, these two are worth more than most of
-what has been written about AI security this year.
-
-Norm Hardy [described the confused deputy](https://doi.org/10.1145/54289.871709)
-in 1988. A compiler on a time-sharing system was allowed to write to a system
-directory, so that it could keep usage statistics. The billing file lived in
-the same directory. A user asked the compiler to write its debug output to a
-file, and gave the billing file's name. The compiler did as it was told, with
-its own authority, and wiped the bills. Nobody broke in. A program with power
-was tricked into using that power for someone who did not have it.
-
-The compiler served two masters: the system that gave it power, and the user
-who gave it a file name. It could not tell whose authority it was using at any
-moment. That is the whole bug.
-
-### Every agent attack we track is the same trick
-
-An AI coding agent is the most powerful deputy most firms have ever hired.
-It holds your shell, your credentials and your repositories. It also takes
-instructions from whatever it reads. Strip the new names off the attacks we
-watch for, and Hardy's compiler is underneath every one:
-
-| The attack | Who gives the orders | Whose power is used |
-| --- | --- | --- |
-| Prompt injection in a web page, issue or README | Whoever wrote the page | Your agent's shell and credentials |
-| A poisoned MCP tool description | The tool's author | Every other tool your agent holds |
-| Text hidden in invisible Unicode | Whoever hid it | Same as above, but you cannot see it |
-| Slopsquatting (registering names models invent) | The squatter | Your package manager, on your machine |
-| Exfiltration to a paste site or webhook | The injected text | Your network and your secrets |
-
-Not every attack on AI fits. Someone who steals your API key and runs up your
-bill is a plain thief, no deputy needed. But nearly every attack that turns an
-agent *against its own owner* is a confused deputy with a new face. The
-attacker never needs your keys. They only need your agent to read the wrong
-thing and act on it.
-
-### What you do with a deputy
-
-We already know how to manage deputies. You pay them to do the work, not to
-make the calls. You give them a short list of what they may do. You check
-what they do, every time, not just on their first day. And you tell them to
-pick up the phone when they are unsure.
-
-None of that is new either. It is three of Saltzer and Schroeder's
-[design principles](https://doi.org/10.1109/PROC.1975.9939) from 1975:
-**least privilege**, **complete mediation** and **fail-safe defaults**. The
-phone call is our "ask".
-
-### Where we sit: the one who is not confused
-
-We are not one more deputy with more power. The sensor holds no authority of
-its own to hand out. Claude Code's own hooks call it before a risky tool runs,
-and it can answer only "deny", "ask" or no opinion. It never answers "allow",
-so it can only narrow what an agent may do, never widen it. If it goes down,
-shell, web and MCP tools stop until it comes back.
-
-That idea is old too. James Anderson called it a
-[reference monitor](https://en.wikipedia.org/wiki/Reference_monitor) in 1972:
-something that is always consulted, cannot be tampered with, and is small
-enough to check. We are not there on all three yet. It is why the sensor is
-one small, open-source binary, and why we publish what it does.
-
-The same rule holds for the feed. A feed can say "record", "ask" or "deny",
-but never "allow". If it could, whoever controlled a single entry could borrow
-the sensor's power to wave through something your own policy blocks, and the
-sensor would become the confused deputy. A bad entry can annoy you; it cannot
-open a door.
+So a feed can only take power away, never lend it. A bad entry can annoy
+you; it cannot open a door.
 
 ## Where the indicators come from
 
