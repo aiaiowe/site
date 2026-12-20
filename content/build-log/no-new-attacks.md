@@ -32,7 +32,9 @@ it was using at any moment. That is the whole bug.
 Hardy's paper is three short pages and worth your ten minutes. His fix was not
 a cleverer check on file names. It was capabilities: let the authority travel
 with the request, so a deputy can only ever use the power it was handed for
-that job.
+that job. Instead of handing a program a name and letting it use whatever
+power it has, you hand it a key that opens that one thing. Very little of
+what agents run on today works that way.
 
 ## Same play, new cast
 
@@ -62,14 +64,15 @@ your keys. They only need your agent to read the wrong thing and act on it.
 ## The classics saw this coming
 
 In 1975 Saltzer and Schroeder wrote down
-[the design principles](https://doi.org/10.1109/PROC.1975.9939) that most
+[the design principles](https://web.mit.edu/Saltzer/www/publications/protection/) that most
 of security engineering still rests on. Three of them are the answer to a
 confused deputy:
 
 1. **Least privilege.** Give a program only the authority the job needs.
 2. **Complete mediation.** Check every access, every time, not just the
    first.
-3. **Fail-safe defaults.** When in doubt, the answer is no.
+3. **Fail-safe defaults.** Start from no access and list what is allowed.
+   Do not start from full access and list what is not.
 
 In 1972 James Anderson described the
 [reference monitor](https://en.wikipedia.org/wiki/Reference_monitor): a
@@ -107,7 +110,11 @@ Honesty matters more than a good line, so:
    where our managed hooks are enforced, and not where they are not.
    "Small enough to check" is why it is one open-source binary with no
    third-party dependencies.
-3. **It does not make the agent wise.** It keeps an eye on it.
+3. **It mostly lists what to stop, not what to allow.** Its network and MCP
+   rules are allow-lists; most of the rest are not. Saltzer and Schroeder
+   would prefer it the other way round, and so would we. That part belongs
+   to Claude Code's own permission rules and sandbox. Use both.
+4. **It does not make the agent wise.** It keeps an eye on it.
 
 Think of us as the deputy who is not confused.
 
