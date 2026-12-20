@@ -1,0 +1,5 @@
+# The AIAIOWE GRC register (https://github.com/aiaiowe/grc). The site builds
+# from its newest main, after checking that every commit since this genesis
+# is signed by a key in trust/allowed_signers.
+GRC_REPO=https://github.com/aiaiowe/grc
+GRC_GENESIS=8f9545fa05735ee1a713576c9017d28e4a19b29a1d4dfc4d3d706f4b873b0240

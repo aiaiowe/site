@@ -2,10 +2,11 @@
 <div class="wrap trust">
   {{ partial "trust/nav.html" . }}
   <h1>{{ .Title }}</h1>
-  <p class="meta">Self-assessment, last reviewed <time datetime="{{ hugo.Data.trust.meta.reviewed }}">{{ (time hugo.Data.trust.meta.reviewed).Format "2 January 2006" }}</time> · <a href="/trust/#legend">What the statuses mean</a></p>
+  {{ partial "trust/source.html" . }}
+  <p class="meta">Self-assessment, last reviewed <time datetime="{{ hugo.Data.grc.meta.reviewed }}">{{ (time hugo.Data.grc.meta.reviewed).Format "2 January 2006" }}</time> · <a href="/trust/#legend">What the statuses mean</a></p>
   <div class="prose">{{ .Content }}</div>
   {{- with .Params.framework }}
-  {{- $fw := index hugo.Data.trust . }}
+  {{- $fw := index hugo.Data.grc . }}
   {{ partial "trust/counts.html" $fw }}
   {{- range $fw.groups }}
   <details class="group" open>

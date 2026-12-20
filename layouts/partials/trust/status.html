@@ -1,3 +1,3 @@
 {{- /* Status pill. Context: a status key. */ -}}
 {{- $key := . -}}
-{{- range hugo.Data.trust.meta.statuses }}{{ if eq .key $key }}<span class="st st-{{ .key }}">{{ .label }}</span>{{ end }}{{ end -}}
+{{- range hugo.Data.grc.meta.statuses }}{{ if eq .key $key }}<span class="st st-{{ .key }}">{{ .label }}</span>{{ end }}{{ end -}}

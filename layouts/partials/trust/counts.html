@@ -6,7 +6,7 @@
   {{- $total = add $total 1 -}}
 {{- end }}{{ end -}}
 <ul class="counts">
-  {{- range $s := hugo.Data.trust.meta.statuses }}
+  {{- range $s := hugo.Data.grc.meta.statuses }}
   {{- with index $counts $s.key }}
   <li><span class="st st-{{ $s.key }}">{{ $s.label }}</span> {{ . }}</li>
   {{- end }}

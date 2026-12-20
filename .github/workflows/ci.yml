@@ -18,6 +18,8 @@ jobs:
       - name: trust keys match aiaiowe/trust keys-v1
         run: scripts/check-trust-keys.sh
       - run: scripts/install-hugo.sh "$RUNNER_TEMP/bin"
+      - name: trust center data from root-signed aiaiowe/grc
+        run: scripts/sync-grc.sh
       - name: reproducibility gate
         run: HUGO="$RUNNER_TEMP/bin/hugo" scripts/repro-check.sh
       - name: build and manifest

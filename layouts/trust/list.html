@@ -2,14 +2,15 @@
 <div class="wrap trust">
   {{ partial "trust/nav.html" . }}
   <h1>{{ .Title }}</h1>
-  <p class="meta">Self-assessment, last reviewed <time datetime="{{ hugo.Data.trust.meta.reviewed }}">{{ (time hugo.Data.trust.meta.reviewed).Format "2 January 2006" }}</time></p>
+  {{ partial "trust/source.html" . }}
+  <p class="meta">Self-assessment, last reviewed <time datetime="{{ hugo.Data.grc.meta.reviewed }}">{{ (time hugo.Data.grc.meta.reviewed).Format "2 January 2006" }}</time></p>
   <div class="prose">{{ .Content }}</div>
 
   <h2 id="standing">Where we stand</h2>
   <div class="frameworks">
     {{- range $p := .RegularPages.ByWeight }}
     {{- with $p.Params.framework }}
-    {{- $fw := index hugo.Data.trust . }}
+    {{- $fw := index hugo.Data.grc . }}
     <section class="card">
       <h3><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
       <p>{{ $p.Description }}</p>

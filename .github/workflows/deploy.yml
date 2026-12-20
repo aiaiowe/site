@@ -8,18 +8,42 @@
 # Repository variables (Settings > Secrets and variables > Actions > Variables;
 # none of them is secret): AWS_ROLE_ARN, AWS_REGION, S3_BUCKET,
 # CF_DISTRIBUTION_ID, SITE_URL. Until S3_BUCKET is set the deploy steps skip.
+#
+# The trust center is built from the newest root-signed main of aiaiowe/grc
+# (scripts/sync-grc.sh). The hourly run redeploys only when grc main differs
+# from the commit the live site reports at /.well-known/grc-commit.
 name: deploy
 on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "41 * * * *"
 permissions:
   contents: read
 concurrency:
   group: deploy-production
   cancel-in-progress: false
 jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    outputs:
+      go: ${{ steps.check.outputs.go }}
+    steps:
+      - id: check
+        env:
+          EVENT: ${{ github.event_name }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://aiaiowe.uk' }}
+        run: |
+          set -eu
+          if [ "$EVENT" != schedule ]; then echo go=true >> "$GITHUB_OUTPUT"; exit 0; fi
+          want=$(git ls-remote https://github.com/aiaiowe/grc.git refs/heads/main | cut -f1)
+          live=$(curl -sSf --proto '=https' "$SITE_URL/.well-known/grc-commit" || echo none)
+          echo "grc main $want, live $live"
+          if [ "$want" = "$live" ]; then echo go=false; else echo go=true; fi >> "$GITHUB_OUTPUT"
   deploy:
+    needs: gate
+    if: needs.gate.outputs.go == 'true'
     runs-on: ubuntu-24.04
     environment: production
     permissions:
@@ -34,6 +58,8 @@ jobs:
           persist-credentials: false
       - name: trust keys match aiaiowe/trust keys-v1
         run: scripts/check-trust-keys.sh
+      - name: trust center data from root-signed aiaiowe/grc
+        run: scripts/sync-grc.sh
       - name: install pinned Hugo
         run: |
           scripts/install-hugo.sh "$RUNNER_TEMP/bin"

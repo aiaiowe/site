@@ -6,7 +6,7 @@ layout: risks
 weight: 45
 ---
 
-Where we decide not to fix something yet, we record it here: who owns the
+Our risk register lives in [aiaiowe/grc](https://github.com/aiaiowe/grc), with its [scoring method](https://github.com/aiaiowe/grc/blob/main/risks/METHOD.md), and this page is built from it. Where we decide not to fix something yet, we record it here: who owns the
 decision, when it is reviewed, and why. Accepting a risk does not make a
 control pass. Cyber Essentials, for example, has no way to accept a risk, so
 those rows still show as gaps.
