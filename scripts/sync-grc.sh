@@ -6,7 +6,7 @@
 #    SSH signature from a key in trust/allowed_signers on every commit from
 #    genesis to REF. A commit GitHub made, or an agent signed, fails.
 # 3. Copy controls/*.yaml and risks/register.yaml, and write the commit ID to
-#    static/.well-known/grc-commit so the deployed site says what it shows.
+#    static/.well-known/grc-commit.txt so the deployed site says what it shows.
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/.." && pwd)
@@ -39,6 +39,6 @@ git show "$head:risks/register.yaml" > "$out/risks.yaml"
 for f in meta evidence iso27001 nist80053 cyberessentials; do
   git show "$head:controls/$f.yaml" > "$out/$f.yaml"
 done
-echo "$head" > "$root/static/.well-known/grc-commit"
+echo "$head" > "$root/static/.well-known/grc-commit.txt"
 printf 'commit: "%s"\ndate: %s\n' "$head" "$(git show -s --format=%cs "$head")" > "$out/source.yaml"
 echo "grc: OK, $n signed commits from genesis to $(echo "$head" | cut -c1-12)"

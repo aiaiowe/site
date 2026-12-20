@@ -3,4 +3,4 @@
 /resources/
 .hugo_build.lock
 /data/grc/
-/static/.well-known/grc-commit
+/static/.well-known/grc-commit.txt
