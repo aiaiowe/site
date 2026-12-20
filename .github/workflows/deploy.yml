@@ -11,7 +11,7 @@
 #
 # The trust center is built from the newest root-signed main of aiaiowe/grc
 # (scripts/sync-grc.sh). The hourly run redeploys only when grc main differs
-# from the commit the live site reports at /.well-known/grc-commit.
+# from the commit the live site reports at /.well-known/grc-commit.txt.
 name: deploy
 on:
   push:
@@ -38,7 +38,7 @@ jobs:
           set -eu
           if [ "$EVENT" != schedule ]; then echo go=true >> "$GITHUB_OUTPUT"; exit 0; fi
           want=$(git ls-remote https://github.com/aiaiowe/grc.git refs/heads/main | cut -f1)
-          live=$(curl -sSf --proto '=https' "$SITE_URL/.well-known/grc-commit" || echo none)
+          live=$(curl -sSf --proto '=https' "$SITE_URL/.well-known/grc-commit.txt" || echo none)
           echo "grc main $want, live $live"
           if [ "$want" = "$live" ]; then echo go=false; else echo go=true; fi >> "$GITHUB_OUTPUT"
   deploy:
