@@ -99,6 +99,43 @@ it is back. The same rule holds for our
 [threat feed](/build-log/thirty-two-megabytes/): a feed entry can never say
 "allow" either.
 
+## No read up, no write down
+
+If you sat a security exam in the last forty years, this next bit may bring
+back bad memories. In 1973 David Bell and Leonard LaPadula wrote down a model
+for keeping secrets in military computers, now known as
+[Bell-LaPadula](https://en.wikipedia.org/wiki/Bell%E2%80%93LaPadula_model).
+It has two famous rules:
+
+1. **No read up.** You may not read anything more secret than you are
+   cleared for.
+2. **No write down.** Once you have read a secret, you may not write to
+   anywhere less secret. Otherwise a cleared program could leak by copying.
+
+Now picture an agent that has just read your `.env` file and is about to
+post to a paste site. That is a write down. Most agent data theft is exactly
+this: read something private, then write it somewhere public.
+
+A few years later Ken Biba flipped the model round to protect integrity
+instead of secrecy. The [Biba model](https://en.wikipedia.org/wiki/Biba_Integrity_Model)
+says **no read down, no write up**: a trusted process should not take orders
+from untrusted input, and untrusted input should not reach trusted places.
+An agent that reads a stranger's README and then runs commands with your
+credentials has broken Biba's rule. That is prompt injection, described in
+1977.
+
+Bell-LaPadula keeps your secrets in. Biba keeps strangers' orders out. A
+confused deputy breaks one or both.
+
+To be straight about where we are: the sensor does not label data or track
+where it flowed, so it does not enforce either model yet. Its egress
+allow-list is a rough stand-in for "no write down": when an agent tries to
+reach a destination you have not approved, it has to ask you first, or is
+refused if you set that rule to deny, whatever it has read. Like every rule
+in the sensor, it is a tripwire, and a disguised command can get past it. Doing this
+properly, knowing that this request carries something read from that file,
+is one of the harder problems on our list.
+
 ## What it is not
 
 Honesty matters more than a good line, so:
