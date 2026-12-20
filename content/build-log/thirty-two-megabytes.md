@@ -88,9 +88,13 @@ leaves behind tells us where it went next. The core idea is not ours. It
 comes from Thinkst's [artex-killa](https://github.com/thinkst/artex-killa)
 and their post [Ask ARTEX to shut itself
 down](https://blog.thinkst.com/2026/12/ask-artex-to-shut-itself-down.html).
-Thinkst have spent years showing that cheap, well-placed deception beats
-expensive detection. If you want this in production today, use their
-Canaries. Ours is not live yet, and we will write it up properly when it is.
+A big shout-out to Haroon Meer and the whole Thinkst crew: we know them and
+love them. They have spent years showing that cheap, well-placed deception
+beats expensive detection, from the free
+[Canarytokens](https://canarytokens.org/) to their commercial
+[Canaries](https://canary.tools/). If you want this in production today, use
+their Canaries. Ours is not live yet, and we will write it up properly when
+it is.
 
 ## How you know the feed is ours
 
