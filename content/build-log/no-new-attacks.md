@@ -29,7 +29,7 @@ someone who had none. It served two masters, the system that gave it power
 and the user who gave it a file name, and it could not tell whose authority
 it was using at any moment. That is the whole bug.
 
-Hardy's paper is two pages long and worth your ten minutes. His fix was not
+Hardy's paper is three short pages and worth your ten minutes. His fix was not
 a cleverer check on file names. It was capabilities: let the authority travel
 with the request, so a deputy can only ever use the power it was handed for
 that job.
