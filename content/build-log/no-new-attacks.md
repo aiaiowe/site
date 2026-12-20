@@ -17,7 +17,8 @@ our founder's favourites.
 
 Norm Hardy [described the confused deputy](https://doi.org/10.1145/54289.871709)
 in 1988 ([Wikipedia has a good summary](https://en.wikipedia.org/wiki/Confused_deputy_problem)).
-A compiler on a time-sharing system was allowed to write to a system
+It had happened about eleven years earlier at Tymshare, a timesharing
+company. A compiler on their system was allowed to write to a system
 directory, so that it could keep usage statistics. The billing file lived in
 the same directory. A user asked the compiler to write its debug output to a
 file, and gave the billing file's name. The compiler did as it was told, with
@@ -27,6 +28,11 @@ Nobody broke in. A program with power was talked into using that power for
 someone who had none. It served two masters, the system that gave it power
 and the user who gave it a file name, and it could not tell whose authority
 it was using at any moment. That is the whole bug.
+
+Hardy's paper is two pages long and worth your ten minutes. His fix was not
+a cleverer check on file names. It was capabilities: let the authority travel
+with the request, so a deputy can only ever use the power it was handed for
+that job.
 
 ## Same play, new cast
 
