@@ -75,7 +75,9 @@ confused deputy:
    Do not start from full access and list what is not.
 
 In 1972 James Anderson described the
-[reference monitor](https://en.wikipedia.org/wiki/Reference_monitor): a
+[reference monitor](https://en.wikipedia.org/wiki/Reference_monitor)
+([his report](https://csrc.nist.gov/csrc/media/publications/conference-paper/1998/10/08/proceedings-of-the-21st-nissc-1998/documents/early-cs-papers/ande72.pdf)
+is free to read): a
 small, tamper-proof check that every action must pass through. And in 1984
 Ken Thompson's [Reflections on Trusting Trust](https://doi.org/10.1145/358198.358210)
 showed that you cannot fully trust code you did not build yourself, which is
@@ -98,6 +100,50 @@ never widen it. If the sensor goes down, shell, web and MCP tools stop until
 it is back. The same rule holds for our
 [threat feed](/build-log/thirty-two-megabytes/): a feed entry can never say
 "allow" either.
+
+## No read up, no write down
+
+If you sat a security exam in the last forty years, this next bit may bring
+back bad memories. In 1973 David Bell and Leonard LaPadula wrote down a model
+for keeping secrets in military computers, now known as
+[Bell-LaPadula](https://en.wikipedia.org/wiki/Bell%E2%80%93LaPadula_model)
+([their 1976 report](https://csrc.nist.gov/files/pubs/conference/1998/10/08/proceedings-of-the-21st-nissc-1998/final/docs/early-cs-papers/bell76.pdf)
+is free to read).
+It has two famous rules:
+
+1. **No read up.** You may not read anything more secret than you are
+   cleared for.
+2. **No write down.** Once you have read a secret, you may not write to
+   anywhere less secret. Otherwise a cleared program could leak by copying.
+
+Now picture an agent that has just read your `.env` file and is about to
+post to a paste site. That is a write down. Agent data theft tends to look exactly like
+this: read something private, then write it somewhere public.
+
+A couple of years later Ken Biba flipped the model round to protect integrity
+instead of secrecy. The [Biba model](https://en.wikipedia.org/wiki/Biba_Model)
+says **no read down, no write up**: a trusted process should not take orders
+from untrusted input, and untrusted input should not reach trusted places.
+An agent that reads a stranger's README and then runs commands with your
+credentials has broken Biba's rule. That is prompt injection, described in
+the 1970s. We call it new and act surprised.
+
+Bell-LaPadula keeps your secrets in. Biba keeps strangers' orders out. Put
+the two together and you have the classic agent attack: a read down, then a
+write down. Bad instructions come in, good secrets go out.
+
+Applied strictly, these rules would stop an agent reading the web at all, so
+nobody runs agents that way. That is exactly why the crossings need watching.
+Fifty years old, still on the exam, still right.
+
+To be straight about where we are: the sensor does not label data or track
+where it flowed, so it does not enforce either model yet. Its egress
+allow-list is a rough stand-in for "no write down": when an agent tries to
+reach a destination you have not approved, it has to ask you first, or is
+refused if you set that rule to deny, whatever it has read. Like every rule
+in the sensor, it is a tripwire, and a disguised command can get past it. Doing this
+properly, knowing that this request carries something read from that file,
+is one of the harder problems on our list.
 
 ## What it is not
 
