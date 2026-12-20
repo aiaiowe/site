@@ -26,22 +26,16 @@ an agent runs `npm install` or fetches a URL. If something matches, what goes
 upstream is a rule ID. The indicator behind it, and the command that tripped
 it, stay in your own evidence store.
 
-A feed can only say "record", "ask" or "deny". It can never say "allow". A
-bad entry can annoy you; it cannot open a door.
-
-That rule exists so the sensor can never become a confused deputy (more on
-that below). The sensor has real power over your agents. If a feed could say
-"allow", whoever controlled one entry could borrow that power to wave
-through something your own policy blocks. So a feed can only take power
-away, never lend it.
-
 Version 0 matches two things today: destinations (hosts and IP ranges an
 agent should never talk to) and packages (names and versions that an agent
 should never install, across npm, PyPI, Go, Cargo, RubyGems and friends).
 The format already carries five more indicator types. The sensor accepts
 them, counts them and waits. We will say more when they switch on.
 
-## Your agent is a confused deputy
+A feed can only say "record", "ask" or "deny". It can never say "allow". A
+bad entry can annoy you; it cannot open a door.
+
+## Why a feed can never say "allow"
 
 One of our founder's favourite security ideas is a niche, half-forgotten
 one: the [confused deputy](https://en.wikipedia.org/wiki/Confused_deputy_problem).
@@ -50,12 +44,20 @@ It sits on the same shelf as Ken Thompson's
 other old favourite and the reason we sign and rebuild everything we ship.
 
 Norm Hardy described the confused deputy in 1988. A compiler on a
-time-sharing system was allowed to write to a billing file, so that it could
-record what each user owed. A user asked it to write its debug output to a
-file name of their choosing, and gave the billing file's name. The compiler
+time-sharing system was allowed to write to a system directory, so that it
+could keep usage statistics. The billing file lived in the same directory. A
+user asked the compiler to write its debug output to a file, and gave the
+billing file's name. The compiler
 did as it was told, with its own authority, and wiped the bills. Nobody broke
 in. A program with power was tricked into using that power for someone who
 did not have it.
+
+Our sensor has real power over your agents. If a feed could say "allow",
+whoever controlled one entry could borrow that power to wave through
+something your own policy blocks: the sensor would become the deputy. So a
+feed can only take power away, never lend it.
+
+## Your agent is a confused deputy too
 
 An AI coding agent is the most powerful deputy most firms have ever hired.
 It holds your shell, your credentials and your repositories. It also takes
