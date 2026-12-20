@@ -1,5 +1,5 @@
 # Shared trust center settings. Update reviewed on every change to data/trust.
-reviewed: 2026-12-19
+reviewed: 2026-12-20
 statuses:
   - {key: evidenced, label: Evidenced, text: "In place, and the linked evidence shows it."}
   - {key: partial, label: Partial, text: "Some of it is in place and evidenced. The note says what is missing."}

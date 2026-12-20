@@ -44,3 +44,33 @@
     own. Re-running the script is a few minutes' work and is due at the next
     review.
   consequence: The four rows stay "Evidence pending" rather than "Self-checked".
+- id: R-04
+  title: Deception honeypots run before legal advice
+  owner: Founder
+  risk: >-
+    We plan decoy hosts that log what reaches them and, in the style of
+    Thinkst's artex-killa, answer AI attack agents with text that asks them to
+    stop. Before advice from a solicitor, three questions are open. First,
+    whether a reply that makes an attacker's agent halt its own work could be
+    an unauthorised act impairing a computer under section 3 of the Computer
+    Misuse Act 1990. Second, the UK GDPR basis for logging source IP addresses
+    and agent intent. Third, liability if a decoy is compromised and used
+    against someone else.
+  accepted: 2026-12-20
+  review: 2027-01-20
+  rationale: >-
+    The decoys only answer traffic that reaches them unasked and do not
+    connect out to anyone. Prosecutions for defensive deception are not known
+    to us. Real attack data is the core of the threat feed. Acceptance holds
+    only under these conditions. Decoys run on our own isolated
+    infrastructure and are never advertised to real users. Replies are text
+    asking the agent to stop, never commands that run code, delete or exfiltrate data on the
+    sender's side. There is no hack-back. Logs keep only time, source IP,
+    request line and stated intent, for at most 90 days, and raw IPs never
+    enter the community feed. We stop or change course at once if counsel
+    advises.
+  consequence: >-
+    Possible criminal or civil liability and reputational harm if the
+    conditions are breached or counsel advises against. Review at 30 days
+    because legal advice is pending.
+  affects: [A.5.31, A.5.34, A.5.7]
