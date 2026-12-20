@@ -29,6 +29,12 @@ it, stay in your own evidence store.
 A feed can only say "record", "ask" or "deny". It can never say "allow". A
 bad entry can annoy you; it cannot open a door.
 
+That rule exists so the sensor can never become a confused deputy (more on
+that below). The sensor has real power over your agents. If a feed could say
+"allow", whoever controlled one entry could borrow that power to wave
+through something your own policy blocks. So a feed can only take power
+away, never lend it.
+
 Version 0 matches two things today: destinations (hosts and IP ranges an
 agent should never talk to) and packages (names and versions that an agent
 should never install, across npm, PyPI, Go, Cargo, RubyGems and friends).
