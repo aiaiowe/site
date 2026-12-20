@@ -126,7 +126,10 @@ says **no read down, no write up**: a trusted process should not take orders
 from untrusted input, and untrusted input should not reach trusted places.
 An agent that reads a stranger's README and then runs commands with your
 credentials has broken Biba's rule. That is prompt injection, described in
-the 1970s. We call it new and act surprised.
+the 1970s. We call it new and act surprised. George Santayana had us
+worked out in 1905: "Those who cannot remember the past are condemned to
+repeat it." In security, we repeat it with a new logo. (We do not even
+have a proper logo yet. The thing at the top of the page is a placeholder.)
 
 Bell-LaPadula keeps your secrets in. Biba keeps strangers' orders out. Put
 the two together and you have the classic agent attack: a read down, then a
