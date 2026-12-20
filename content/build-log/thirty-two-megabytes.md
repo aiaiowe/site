@@ -35,6 +35,33 @@ should never install, across npm, PyPI, Go, Cargo, RubyGems and friends).
 The format already carries five more indicator types. The sensor accepts
 them, counts them and waits. We will say more when they switch on.
 
+## Your agent is a confused deputy
+
+One of our founder's favourite security ideas is a niche, half-forgotten
+one: the [confused deputy](https://en.wikipedia.org/wiki/Confused_deputy_problem).
+It sits on the same shelf as Ken Thompson's
+[Reflections on Trusting Trust](https://doi.org/10.1145/358198.358210), our
+other old favourite and the reason we sign and rebuild everything we ship.
+
+Norm Hardy described the confused deputy in 1988. A compiler on a
+time-sharing system was allowed to write to a billing file, so that it could
+record what each user owed. A user asked it to write its debug output to a
+file name of their choosing, and gave the billing file's name. The compiler
+did as it was told, with its own authority, and wiped the bills. Nobody broke
+in. A program with power was tricked into using that power for someone who
+did not have it.
+
+An AI coding agent is the most powerful deputy most firms have ever hired.
+It holds your shell, your credentials and your repositories. It also takes
+instructions from whatever it reads: a README, a web page, an MCP tool
+description, a package it was told to install. Prompt injection is the
+confused deputy with a new face. The attacker never needs your keys; they
+only need your agent to read the wrong thing and act on it.
+
+That is why our feed watches the places an agent gets its instructions and
+its code from, and why the sensor checks what the agent is about to do
+before it does it.
+
 ## Where the indicators come from
 
 Four sources so far, each built or chosen because it watches the place where
