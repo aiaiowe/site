@@ -1,6 +1,6 @@
 ---
 title: "Two signatures and a byte-for-byte rebuild"
-date: 2026-12-21T16:30:00Z
+date: 2026-12-21T16:20:00Z
 slug: two-signatures
 draft: true
 description: "How we shipped sensor v0.1.0: a signed tag, a CI build that must reproduce exactly, and a second signature from a hardware key that CI never holds. Five commands, under an hour."
@@ -112,6 +112,7 @@ The release is
 [v0.1.0 on GitHub](https://github.com/aiaiowe/sensor/releases/tag/v0.1.0).
 For the record:
 
+- published: `2026-12-21T16:20:44Z` (yes, really)
 - `main` at release: `6a4e2fcaf5a9f130e72623041ef101d55568472936401f9d26bbea0042152381`
 - `SHA256SUMS` itself hashes to
   `229aaf462fa7145c8703f6ed40a47d49bc480f7c365782e9846d50571e73b06d`
