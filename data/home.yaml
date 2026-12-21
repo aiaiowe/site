@@ -6,8 +6,10 @@ pillars:
       servers before they run.
   - title: Keep evidence you can stand behind
     body: >-
-      Every decision goes into a tamper-evident log on your side. Next comes
-      a 2-of-3 key split, so no single party, us included, can read it alone.
+      Every decision goes into a hash-chained log on your side. Each hour the
+      sensor anchors that log in a shared public transparency log and
+      co-signs it, so nobody, us included, can quietly rewrite the record.
+      Only hashes leave.
   - title: Prove what leaves
     body: >-
       What leaves your boundary follows a published schema with no free-text

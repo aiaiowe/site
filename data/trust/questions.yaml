@@ -46,21 +46,26 @@
         under UK GDPR, and we will treat them as such.
     - q: Where is data hosted?
       a: >-
-        The SaaS that would receive those signals is not live, so nothing is
-        received today. This website is served from AWS in London (eu-west-2)
-        through a CDN, keeps no access logs, sets no cookies and runs no
-        scripts.
+        The metrics server that receives those signals runs on Oracle Cloud
+        in the UK (Cardiff). It is not open to customers yet, so it holds
+        only our own data today. This website is served from AWS in London
+        (eu-west-2) through a CDN, keeps no access logs, sets no cookies and
+        runs no scripts.
     - q: Who can read the evidence logs?
       a: >-
-        Today the log stays on your machine, readable only by your user
-        account. Next, each day's log will be encrypted under a key split
-        2-of-3 between you, us and an independent escrow holder, so no single
-        party, including us, can read it alone. That design is not built yet.
+        The log stays on your machine, readable only by your user account.
+        Each hour the sensor anchors a hash of the log in a shared,
+        witnessed transparency log and co-signs its checkpoints, so a
+        rewritten or forked history shows up. Only hashes leave your machine.
+        An encrypted evidence vault, with keys split 2-of-3 between you, us
+        and an independent escrow holder, is a planned add-on. It is not
+        built yet.
     - q: Is data encrypted in transit and at rest?
       a: >-
         In transit: SIEM webhooks require HTTPS and are signed with
         HMAC-SHA256; syslog offers TLS. At rest: the local evidence log is not
-        yet encrypted (threat T15). Encryption ships with the evidence vault.
+        yet encrypted (threat T15). Encryption is planned with the evidence
+        vault add-on.
     - q: Which suppliers process our data?
       a: >-
         None today, because we receive no customer data. Our own build uses
