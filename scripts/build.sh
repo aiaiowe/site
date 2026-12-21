@@ -14,6 +14,12 @@ HUGO_SITE_COMMIT="$commit" TZ=UTC "$hugo" build \
   --quiet
 # House rules the CSP also enforces: no scripts, no inline styles, no
 # third-party resources.
+# Legal drafts carry "Review:" notes; a page that still has one is not
+# ready to publish (drafts are excluded from the build until signed off).
+if grep -rIl -e '<strong>Review:</strong>' "$out"; then
+  echo "build.sh: a published page still contains a review note (files above)" >&2
+  exit 1
+fi
 if grep -rIl -e '<script' -e ' style=' -e 'src="http' -e "src=http" "$out"; then
   echo "build.sh: script, inline style or remote resource found (files above)" >&2
   exit 1
