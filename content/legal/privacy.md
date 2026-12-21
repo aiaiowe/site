@@ -1,0 +1,72 @@
+---
+title: "Privacy notice: the AIAIOWE service"
+draft: true
+---
+
+> **Review:** draft for legal review. Fill in the operator and ICO number,
+> and check the edge-server log retention before launch.
+
+This notice covers the AIAIOWE community edition service at
+`metrics.aiaiowe.uk`. For this website, see [Privacy](/privacy/).
+
+## The short version
+
+* **We never receive your prompts, code, file paths or names.** Your
+  sensors send counts, timings and keyed hashes only. The published
+  [egress contract](https://github.com/aiaiowe/sensor/blob/main/docs/schema.md)
+  lists every field.
+* **We do not store your email address.** We keep a keyed hash of it
+  (HMAC-SHA-256 under a server secret), which lets us recognise the address
+  when you type it to sign in, and nothing else. So we cannot email you
+  unless you ask for a link.
+* No cookies except one sign-in cookie, no tracking, no analytics, no
+  advertising, no sale of data, no AI training on your data.
+
+## Who is responsible
+
+* For your **account** (organisation name, keyed hash of your email,
+  sign-in records): **[Operator]** is the controller.
+* For the **metrics your sensors send**: your organisation is the
+  controller and we are its processor, under the [data processing
+  terms](/legal/terms/#data-processing).
+
+ICO registration: [number].
+
+## What we hold, why, and for how long
+
+| Data | Why | Lawful basis | Kept |
+| --- | --- | --- | --- |
+| Organisation name | To show your account | Contract | Until you delete the account |
+| Keyed hash of the sign-up email | To find your account when you ask for a sign-in link | Contract | Until you delete the account |
+| Email address | To send the one link you asked for | Contract | Not stored: used once, in memory, then discarded |
+| Sign-in cookie | To keep you signed in | Strictly necessary | 12 hours |
+| Sensor IDs and public keys | To check that uploads come from your sensors | Contract | Until revoked or the account is deleted |
+| Metrics from sensors (processor) | To show your dashboards | Your instructions | 400 days, or until the account is deleted |
+| IP address | Rate limits on sign-up and sign-in, attack protection | Legitimate interests (security) | In memory only, at most 1 hour |
+| Edge server access logs | Attack protection and fault finding | Legitimate interests (security) | [N] days |
+| Encrypted backups | Recovery | Legitimate interests | 35 days |
+
+A tamper-evident control log records that an account ID was created and,
+later, deleted. It holds no name or email hash.
+
+## Who we share it with
+
+Only the [sub-processors](/legal/subprocessors/) that host and run the
+service, under contract, all in the United Kingdom. We share nothing else
+unless the law requires it, and we will publish any such request we are
+allowed to.
+
+## Your rights
+
+You can ask for access to, correction of, or deletion of your data, object
+to processing, and ask us to restrict it. Most of this is self-service:
+the **Account** page shows what we hold and deletes everything. For anything
+else, contact us as below. You can also complain to the [Information
+Commissioner's Office](https://ico.org.uk/make-a-complaint/).
+
+Developers whose employer runs AIAIOWE: your employer is the controller of
+the metrics about you. Ask them first; we will help them answer.
+
+## Contact
+
+[Operator contact address].
