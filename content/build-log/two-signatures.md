@@ -2,7 +2,6 @@
 title: "Two signatures and a byte-for-byte rebuild"
 date: 2026-12-21T16:20:00Z
 slug: two-signatures
-draft: true
 description: "How we shipped sensor v0.1.0: a signed tag, a CI build that must reproduce exactly, and a second signature from a hardware key that CI never holds. Five commands, under an hour."
 ---
 
@@ -73,7 +72,7 @@ Pushing the tag starts the release workflow. Before it builds anything, it:
    identical.
 
 Then it signs `SHA256SUMS` with Sigstore (keyless, logged in the public
-Rekor log), attaches build provenance for every binary, and creates a
+Rekor log), attaches build provenance for every sensor binary, and creates a
 **draft** release. A draft cannot be installed. CI has no key that would
 make it installable.
 
@@ -145,8 +144,8 @@ we want to know: that is what [our security policy](/security/) is for.
 2. **Both builds use the same Go toolchain release.** A poisoned compiler
    would poison both. Rebuilding with a toolchain you built yourself closes
    that gap; we have not done it yet.
-3. **One person holds the release keys today.** A spare root key exists on a
-   second hardware token, but there is no second human signer yet.
+3. **One person holds the release keys today.** A spare root key is already
+   listed as trusted, but there is no second human signer yet.
 4. **The transparency-log key is trusted on first use** until a later
    release pins it.
 
