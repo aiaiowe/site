@@ -24,7 +24,7 @@ create yourself, and that includes the tools that build it. We cannot
 remove that risk. What we can do is make sure no single machine, and no
 single party, can turn source code into an installable release on its own.
 
-## The rule: Simon signs, agents prepare
+## The rule: humans sign, agents prepare
 
 Every change in this project is written on a branch, often by Claude, and
 checked by CI. None of it reaches `main` until our founder squash-merges it

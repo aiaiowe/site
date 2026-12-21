@@ -11,9 +11,11 @@
         Phase 2 of our roadmap.
     - q: Is the product in production use?
       a: >-
-        Not yet. AIAIOWE is pre-release. We are our own first customer: the
-        sensor guards the AI agents that build it. No external customer data
-        is processed today.
+        Not yet. The sensor's first release,
+        [v0.1.0](https://github.com/aiaiowe/sensor/releases/tag/v0.1.0), is
+        out, but the hosted service is not open to customers. We are our own
+        first customer: the sensor guards the AI agents that build it. No
+        external customer data is processed today.
     - q: Who is behind AIAIOWE, and how big is the team?
       a: >-
         A single founder, building with AI coding agents. A one-person
@@ -31,7 +33,7 @@
     - q: Do you receive our prompts, source code or file contents?
       a: >-
         No, by design. The sensor runs on your machines. What it may send us
-        follows a [published schema](https://github.com/aiaiowe/sensor/blob/main/schema/egress-event.v0.json)
+        follows a [published schema](https://github.com/aiaiowe/sensor/blob/main/schema/egress-event.v4.json)
         with no free-text fields, and our build fails if a field could carry a
         prompt, a command or file content.
     - q: What do you receive, then?
@@ -62,8 +64,9 @@
     - q: Which suppliers process our data?
       a: >-
         None today, because we receive no customer data. Our own build uses
-        GitHub (code, CI and release signing) and AWS (website hosting). We
-        will publish a subprocessor list before the SaaS goes live.
+        GitHub (code, CI and release distribution), AWS (website hosting) and
+        Oracle Cloud (the metrics server, used only by us so far). We will
+        publish a subprocessor list before the hosted service opens.
     - q: Do you have a data processing agreement?
       a: Not yet. It will be ready before the first external customer.
 - section: Engineering and supply chain
@@ -86,10 +89,13 @@
         and the toolchain version is pinned and enforced.
     - q: Can we verify that a binary was built from your source?
       a: >-
-        Builds are reproducible: CI builds twice and fails on any difference.
-        Releases are designed to carry a Sigstore signature and SLSA build
-        provenance. No release has been published yet, and an independent
-        rebuilder is planned.
+        Yes. CI builds twice and fails on any difference, then signs the
+        checksums with Sigstore and attaches SLSA build provenance. A
+        maintainer then rebuilds the tag on a separate machine, and signs the
+        checksums with a hardware key only if both builds match byte for byte.
+        The installer trusts only that hardware signature. See
+        [how v0.1.0 was released](/build-log/two-signatures/). An independent
+        third-party rebuilder is still planned.
     - q: Have you had a penetration test?
       a: >-
         Not yet. An external penetration test and a cryptography review are
