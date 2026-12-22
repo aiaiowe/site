@@ -134,7 +134,7 @@ are customer zero.*
 Minutes later the founder approved it with that same passkey, and the sensor
 on our machine fetched it and checked the signatures.
 
-Passkey sign-in is written and goes live next. Signing in and approving a
+Passkey sign-in went live the same afternoon. Signing in and approving a
 policy stay two separate acts, with separate passkeys.
 
 ## What we got wrong
@@ -159,7 +159,7 @@ missed attacks:
    to a new batch of real attacks that look like them.
 
 [All four](https://github.com/aiaiowe/sensor/pull/28) were merged the same
-day and ship in the next release, 0.5.0.
+day, for version 0.5.0.
 
 ## Why tell you this
 
