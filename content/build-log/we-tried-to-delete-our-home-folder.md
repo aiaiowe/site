@@ -166,6 +166,10 @@ suite holds 250 attacks that must be caught and 118 everyday commands that
 must be left alone. We chose both lists, so treat that as a floor, not a
 score.
 
+Then we ran every command in this post again, against the released v0.4.0
+Linux binary. Everything in the first two tables is still caught, and
+everything in the list of commands it left alone still passes.
+
 And it tells you, in colour, in the terminal:
 
 ```
@@ -176,6 +180,7 @@ And it tells you, in colour, in the terminal:
   Rule:  aiw.bash.destructive (severity 90 of 100)
   Next:  Delete a named subfolder instead. If you do mean this, run it
          yourself in your own terminal.
+  Logged on this machine. See recent blocks: aiaiowe-sensor check
 ```
 
 The last row of the table is still open. A script file, a value known only
@@ -208,8 +213,16 @@ the gap is recorded when the sensor comes back.
 
 ## Try it yourself, safely
 
-With the [sensor](https://github.com/aiaiowe/sensor) installed, this asks for
-a verdict and runs nothing. The dangerous part is only text in a request:
+With [sensor](https://github.com/aiaiowe/sensor) v0.4.0 or later installed,
+one command asks for a verdict on `echo rm -rf ~`, shows the block and lists
+your most recent ones. It runs nothing:
+
+```
+aiaiowe-sensor check
+```
+
+To try commands of your own, send them the way Claude Code does. The
+dangerous part is only text in a request:
 
 ```
 curl -s -H "Authorization: Bearer $(cat ~/.aiaiowe/token)" \
