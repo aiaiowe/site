@@ -3,7 +3,7 @@ title: "Our own guard stopped us twice before lunch"
 date: 2026-12-22T12:00:00Z
 draft: true
 slug: our-own-guard-stopped-us
-description: "We put the new sensor on our own machine and went back to work. Within three hours it had blocked our own AI agent twice, wrongly both times. What the agent did next is the interesting part."
+description: "We put the new sensor on our own machine and went back to work. Within three hours it had blocked our own AI agent twice, wrongly both times. Then we locked ourselves out of our own dashboard."
 ---
 
 On the morning of 22 December we released version 0.4.0 of the AIAIOWE
@@ -113,6 +113,28 @@ web page may not, which is why the sensor is
 and why you should also use Claude Code's own
 [sandbox](https://code.claude.com/docs/en/sandboxing).
 
+## Then we locked ourselves out
+
+The sensor was not the only thing we tripped over. Around lunchtime
+came a job for a human: save our first organisation policy, the one set of
+rules every sensor in a company follows. The founder had a passkey for the
+site, saved in the keychain. It would not let them in.
+
+Nothing was broken. In our dashboard a passkey approves a policy. It did
+not sign you in. For that you needed a one-time link, and the instructions
+we had written for ourselves said "sign in if asked" without saying how. If
+the person who runs the company cannot get in, a customer has no chance.
+
+With a link, it worked:
+
+![The AIAIOWE dashboard, signed in as "AIAIOWE customer zero". The Organisation policy page says: Draft saved. Review it below, then approve it with your passkey. Under Live policy it says: No policy published yet.](/img/first-policy-draft.png)
+
+*Our first policy, saved as a draft and not yet approved. The account name
+is accurate: we are customer zero.*
+
+Passkey sign-in is being built now. Signing in and approving a policy will
+stay two separate acts.
+
 ## What we got wrong
 
 Version 0.4.0 went out with a test list of 118 everyday commands that must
@@ -123,20 +145,23 @@ False alarms are not a cosmetic problem. A guard that keeps stopping honest
 work gets switched off, and then it stops nothing. So we treat them like
 missed attacks:
 
-1. **SSH config.** [The fix](https://github.com/aiaiowe/sensor/pull/28) is
-   in review. Agents may read the SSH config and public keys. Private keys
-   stay blocked. Changing the config will ask a human, because it can name
-   commands to run.
-2. **The advice.** In the same change, the "Next" line now depends on the
-   kind of file that was blocked.
-3. **Code in other languages.** Being worked on. The rule has to tell a
-   delete from a mention of one, and still catch the real thing.
-4. **The test list.** The SSH command is already on it, with its name
-   changed. The Python edit is next.
+1. **SSH config.** Agents may now read the SSH config and public keys.
+   Private keys stay blocked. Changing the config asks a human, because it
+   can name commands to run.
+2. **The advice.** The "Next" line now depends on the kind of file that was
+   blocked.
+3. **Code in other languages.** A Python or Node script that only mentions
+   `rm -rf` now passes, as long as it has no way to start another program.
+   If the sensor can't be sure, it still blocks.
+4. **The test list.** Both commands are on it, with the names changed, next
+   to a new batch of real attacks that look like them.
+
+[All four](https://github.com/aiaiowe/sensor/pull/28) were merged the same
+day and ship in the next release.
 
 ## Why tell you this
 
-We could have found these by waiting for a customer to complain. Using our
+We could have waited for a customer to find these. Using our
 own tool on our own work, on the day we shipped it, was quicker and more
 embarrassing. We recommend it.
 
