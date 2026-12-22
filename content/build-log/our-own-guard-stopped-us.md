@@ -1,7 +1,6 @@
 ---
 title: "Our own guard stopped us twice before lunch"
-date: 2026-12-22T12:00:00Z
-draft: true
+date: 2026-12-22T13:00:00Z
 slug: our-own-guard-stopped-us
 description: "We put the new sensor on our own machine and went back to work. Within three hours it had blocked our own AI agent twice, wrongly both times. Then we locked ourselves out of our own dashboard."
 ---
@@ -129,11 +128,14 @@ With a link, it worked:
 
 ![The AIAIOWE dashboard, signed in as "AIAIOWE customer zero". The Organisation policy page says: Draft saved. Review it below, then approve it with your passkey. Under Live policy it says: No policy published yet.](/img/first-policy-draft.png)
 
-*Our first policy, saved as a draft and not yet approved. The account name
-is accurate: we are customer zero.*
+*Our first policy, just saved as a draft. The account name is accurate: we
+are customer zero.*
 
-Passkey sign-in is being built now. Signing in and approving a policy will
-stay two separate acts.
+Minutes later the founder approved it with that same passkey, and the sensor
+on our machine fetched it and checked the signatures.
+
+Passkey sign-in is written and goes live next. Signing in and approving a
+policy stay two separate acts, with separate passkeys.
 
 ## What we got wrong
 
@@ -157,7 +159,7 @@ missed attacks:
    to a new batch of real attacks that look like them.
 
 [All four](https://github.com/aiaiowe/sensor/pull/28) were merged the same
-day and ship in the next release.
+day and ship in the next release, 0.5.0.
 
 ## Why tell you this
 
