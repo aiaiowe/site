@@ -161,6 +161,28 @@ missed attacks:
 [All four](https://github.com/aiaiowe/sensor/pull/28) were merged the same
 day, for version 0.5.0.
 
+## Update, the same afternoon
+
+Version 0.5.0 is out, with all four fixes in it. It also deals with another
+way a guard gets on people's nerves: asking the same question twice.
+
+When an agent wants to reach a network host the sensor doesn't know, a human
+has to say yes. Until now it asked every time. Now it works the way SSH
+does: it asks on first contact and remembers a Yes. This is the question,
+on our own machine, after the founder asked the agent to fetch a web page:
+
+![A terminal. The sensor says: CHECK THIS, AIAIOWE wants you to decide on this tool call. Why: Network destination is not on the AIAIOWE egress allow-list. Rule: aiw.egress.unknown_host, severity 50 of 100. Host: First contact with a hidden host name. Yes: allow, and remember this host so later calls pass. No: stop.](/img/first-contact.png)
+
+*First contact. The founder said Yes, and the agent got its page. We hid the name of the site.*
+
+A Yes covers that one host name and that one question. Sending a file or a
+secret there is still stopped or asked about, and so is turning off the
+check that the site is who it says it is. You can see the list with
+`aiaiowe-sensor hosts` and take a name off it with
+`aiaiowe-sensor hosts forget`. The agent is not allowed to change it.
+[How it works](https://github.com/aiaiowe/sensor/blob/main/docs/known-hosts.md),
+and what it doesn't do.
+
 ## Why tell you this
 
 We could have waited for a customer to find these. Using our
