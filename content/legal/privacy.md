@@ -4,7 +4,9 @@ draft: true
 ---
 
 > **Review:** draft for legal review. Fill in the operator and ICO number,
-> and check the edge-server log retention before launch.
+> and check the edge-server log retention before launch. Confirm whether
+> the passkey cookie counts as strictly necessary under the UK cookie rules
+> (PECR regulation 6) or needs consent.
 
 This notice covers the AIAIOWE community edition service at
 `metrics.aiaiowe.uk`. For this website, see [Privacy](/privacy/).
@@ -23,7 +25,8 @@ This notice covers the AIAIOWE community edition service at
   and then delete it.
 * **Passkeys: we hold the public key and the name you give it.** The
   private key, and any fingerprint, face or PIN check, never reach us.
-* No cookies except one sign-in cookie, no tracking, no analytics, no
+* Two cookies at most: one keeps you signed in, and one remembers which
+  passkey you last used in that browser. No tracking, no analytics, no
   advertising, no sale of data, no AI training on your data.
 
 ## Who is responsible
@@ -47,6 +50,7 @@ ICO registration: [number].
 | Your count of invite codes used, and unused codes as hashes | To apply the invite limits | Contract | Count: until you delete the account. Codes: 7 days |
 | Email address | To send the one link you asked for | Contract | Not stored: used once, in memory, then discarded |
 | Sign-in cookie | To keep you signed in | Strictly necessary | 12 hours |
+| Passkey cookie: your account ID and the ID of the sign-in passkey you last used or added in that browser | To ask for the right passkey next time. It cannot sign anyone in | [To confirm: convenience] | 180 days after you last use it. Signing out does not remove it. Deleting the account removes it from the browser you delete it in, and you can clear it in your browser at any time |
 | Sign-in passkeys: the name you give each one, its ID and public key, and the date added | To sign you in without a link | Contract | Until you remove the passkey or delete the account |
 | Policy service, if switched on for you: admin passkeys (name, ID, public key, date added), your draft and published policies, and their approvals | To check who approved a policy and send it to your sensors | Contract | Until you delete the account. A passkey you remove goes from your key list at once, but stays in policies already published |
 | Sensor IDs and public keys | To check that uploads come from your sensors | Contract | Until revoked or the account is deleted |
