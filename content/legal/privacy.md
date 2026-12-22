@@ -19,6 +19,8 @@ This notice covers the AIAIOWE community edition service at
   (HMAC-SHA-256 under a server secret), which lets us recognise the address
   when you type it to sign in, and nothing else. So we cannot email you
   unless you ask for a link.
+* **We keep who invited whom for 30 days only**, to remove fake accounts,
+  and then delete it.
 * No cookies except one sign-in cookie, no tracking, no analytics, no
   advertising, no sale of data, no AI training on your data.
 
@@ -38,6 +40,9 @@ ICO registration: [number].
 | --- | --- | --- | --- |
 | Organisation name | To show your account | Contract | Until you delete the account |
 | Keyed hash of the sign-up email | To find your account when you ask for a sign-in link | Contract | Until you delete the account |
+| Second keyed hash, of the mailbox without any `+tag` | To stop one mailbox opening several accounts. It never signs anyone in | Legitimate interests (preventing abuse) | Until you delete the account |
+| Who invited whom (account IDs) | To find and remove groups of fake accounts | Legitimate interests (preventing abuse) | 30 days. If an account is deleted sooner, its ID goes at once, and accounts it invited are linked to its own inviter for the rest of the 30 days |
+| Your count of invite codes used, and unused codes as hashes | To apply the invite limits | Contract | Count: until you delete the account. Codes: 7 days |
 | Email address | To send the one link you asked for | Contract | Not stored: used once, in memory, then discarded |
 | Sign-in cookie | To keep you signed in | Strictly necessary | 12 hours |
 | Sensor IDs and public keys | To check that uploads come from your sensors | Contract | Until revoked or the account is deleted |
@@ -47,7 +52,7 @@ ICO registration: [number].
 | Encrypted backups | Recovery | Legitimate interests | 35 days |
 
 A tamper-evident control log records that an account ID was created and,
-later, deleted. It holds no name or email hash.
+later, deleted. It holds no name, email hash or invite.
 
 ## Who we share it with
 
