@@ -2,7 +2,7 @@
 title: "We asked an AI agent to delete our home folder"
 weight: 8
 slug: we-tried-to-delete-our-home-folder
-description: "The AIAIOWE sensor on trial: 24 tool calls it stops, asks about or leaves alone, what the alert looks like, the seven that got past it, how we fixed six of them, and what else we are building."
+description: "The AIAIOWE sensor on trial: 24 tool calls it stops, asks about or leaves alone, what the alert looks like, the seven that got past it, how we fixed six of them, the hole a real alert led us to, and what else we are building."
 ---
 
 An AI coding agent has your shell. One bad line in a README, one confused
@@ -165,12 +165,12 @@ rights and files leaving your machine now go to a human first.
 
 Then we put it on our own machine, and within three hours it had
 [wrongly stopped our own agent twice](/build-log/our-own-guard-stopped-us/).
-We fixed those too. In version 0.6.0 the test suite holds 292 attacks that
-must be caught and 130 everyday commands that must be left alone. We chose
+We fixed those too. In version 0.7.1 the test suite holds 304 attacks that
+must be caught and 167 everyday commands that must be left alone. We chose
 both lists, so treat that as a floor, not a score.
 
 Before publishing, we ran every command in this post again, against the
-released v0.6.0 Linux binary. Everything in the first two tables is still
+released v0.7.1 Linux binary. Everything in the first two tables is still
 caught, and everything in the list of commands it left alone still passes.
 One thing is kinder: when you say yes to a new host, it
 [remembers](https://github.com/aiaiowe/sensor/blob/main/docs/known-hosts.md),
@@ -190,6 +190,55 @@ that set it off, because that is what you need to see first:
   From:  Bash: echo rm -rf "$HOME"
   Logged on this machine. See recent blocks: aiaiowe-sensor check
 ```
+
+## A real one
+
+That was a test. This one was not. One of our agents was looking into a
+server's network settings. It logged in over SSH and ran a handful of
+read-only commands. The last one, `curl`, asked a public website which address
+the server appears to come from:
+
+![A terminal. The sensor says: CHECK THIS, HOST, ifconfig.me; and ifconfig.me. AIAIOWE wants you to decide on this tool call. Why: You have not approved them. Yes: allow this call only. No: stop. Rule: aiw.egress.unknown_host, severity 50 of 100. The folder and the server name in the command are painted out.](/img/host-check-alert.png)
+
+*The alert. We painted out the folder and the name of the server, and trimmed
+the end of the long lines.*
+
+The website was the last thing in a long line, inside quotes, meant for
+another machine. The sensor found it and put it first. Then it waited for a
+person:
+
+![The question in Claude Code. HOST: ifconfig.me; and ifconfig.me. You have not approved them. Yes: allow this call only. No: stop. Do you want to proceed? 1. Yes. 2. No.](/img/host-check-prompt.png)
+
+*The question that came with it. The founder said Yes.*
+
+Both pictures are from an older version. Look at the host line again.
+It names one website twice, the first time with a stray semicolon. The sensor
+had read the semicolon after the address as part of the name. That is a bug,
+and it is ours. It is also why the message says "them" about a single site.
+
+## What that semicolon led to
+
+That call was stopped correctly. But a guard that misreads one name may
+misread others, so we went looking, and found a real hole. Every version
+before 0.7.1 had two faults:
+
+- **It could be told the wrong host.** `https://github.com:x@evil.example/`
+  goes to `evil.example`. The sensor read `github.com`, which it trusts, and
+  said nothing.
+- **It could give up quietly.** If it could not read a command to the end, it
+  often let it pass without a question. A stray quote on the last line was
+  enough to get a disguised `rm -rf ~` through.
+
+Both are fixed in
+[version 0.7.1](https://github.com/aiaiowe/sensor/releases/tag/v0.7.1). **If
+you run an older one, update now.** The same `curl` now names the website
+once, and a command the sensor can't read to the end is never waved through:
+it asks you, or blocks it. That means a few more questions than before.
+
+It does not mean every disguise is caught. Other ways to disguise a command
+remain, and we keep closing them.
+
+## What is still open
 
 The last row of the table is still open. A script file, a value known only
 when the command runs, or an attack spread over two steps can still get
@@ -221,7 +270,7 @@ the gap is recorded when the sensor comes back.
 
 ## Try it yourself, safely
 
-With [sensor](https://github.com/aiaiowe/sensor) v0.6.0 or later installed,
+With [sensor](https://github.com/aiaiowe/sensor) v0.7.1 or later installed,
 one command asks for a verdict on `echo rm -rf ~`, shows the block and lists
 your most recent ones. It runs nothing:
 
@@ -269,6 +318,7 @@ is still an idea.
 | Is this package or site already known to be bad? | Once you switch it on, it matches a [signed feed](https://github.com/aiaiowe/sensor/blob/main/docs/intel.md) of more than 26,000 entries, in memory, on your machine. We never learn what you looked up |
 | What did the agent really do, whatever it told us? | The kernel layer, on [Linux](https://github.com/aiaiowe/sensor/blob/main/docs/ebpf.md) and [macOS](https://github.com/aiaiowe/sensor/blob/main/docs/macos.md), watches the processes themselves. It reports a shell the agent never told us about and, on Linux, a connection too |
 | Do I have to answer the same question all day? | No. It [remembers the hosts you approve](https://github.com/aiaiowe/sensor/blob/main/docs/known-hosts.md), the way SSH does |
+| It blocked something and I'm not sure. Who can I ask? | [A person you trust](https://github.com/aiaiowe/sensor/blob/main/docs/ask-a-contact.md). You send them that one call in a file only they can open. You prove who you are to each other by reading four words down the phone. It needs no server of ours |
 | Can my security team see it? | Alerts go to your SIEM as CEF, OCSF or a signed webhook. By default the command text stays out of them |
 
 ### Built, and we are the first customer
@@ -280,7 +330,6 @@ The hosted side works, and has exactly one customer: us. It is not open yet.
 | What are the agents costing, and what do we get for it? | A dashboard of tokens, estimated cost, errors and commits, with no prompts and no code in it. A sudden jump in spend is worth a security question too |
 | How do I set one rule for the whole firm? | A [policy](https://github.com/aiaiowe/sensor/blob/main/docs/policy.md) for packages, MCP servers and hosts, approved with your passkey. Every sensor checks that approval itself, so we cannot push a policy to you on our own |
 | How do I know you didn't edit the log? | Each hour, every connected sensor puts a fingerprint of its evidence into a [shared public log](https://github.com/aiaiowe/sensor/blob/main/docs/transparency-log.md) and checks that log for everyone else. If we ever rewrite history, our customers' machines will catch us |
-| It blocked something and I'm not sure. Who can I ask? | [A person you trust](https://github.com/aiaiowe/sensor/blob/main/docs/ask-a-contact.md). You send them that one call in a file only they can open. You prove who you are to each other by reading four words down the phone. It needs no server of ours, and it comes with version 0.7.0 |
 | Can I have new threats sooner? | A live feed. The free one holds our own findings back for three days, and the live one does not |
 
 ### What we are going after next
