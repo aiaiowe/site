@@ -61,15 +61,15 @@ your own version of this:
   and `claude_code` applies at once.
 * **Your `egress_allow` replaces the one on each machine.** Leave it empty and
   every developer is asked about every host, GitHub included, the first time.
-* **An `mcp` section replaces the built-in block on unapproved MCP servers.** So
-  leave it empty until your list is ready, and then go straight to `enforce`.
+* **Leave `mcp` empty until your list is ready,** then go straight to `enforce`.
+  An `mcp` section takes over from each machine's own list of approved servers.
   [Step 6](#6-turn-it-on) shows one.
 
 We can read what you write here, notes included. Don't put secrets in it.
 
 ## 3. Read it, then approve
 
-Press **Save draft**. The page shows the exact document. Read it, then press
+Press **Save draft**. Read the document on the page, then press
 **Approve with my passkey**. If two approvals are needed, the second admin does
 the same. Any change to the draft clears the approvals.
 

@@ -38,7 +38,8 @@ One tap that you make half awake must never be able to do both.
 
 The last row is the unusual part. When an admin approves a policy, the approval
 goes to your sensors along with the policy, and **each sensor checks the
-signature itself**. Our server delivers it. It doesn't get to decide.
+signature itself**. Our server delivers it, but it can't sign in an
+admin's place.
 
 ## Set up sign-in (2 minutes)
 
@@ -82,7 +83,7 @@ didn't build one. Register at least two, on different devices.
 | Stop the service, delete your figures, or hold back new policies | Turn your sensors off. They carry on with the policy they have |
 | Write a policy of their own | Get your sensors to accept it without your admins' passkeys |
 
-Two things make the last row true, and both are up to you:
+The last row depends on you, in two ways:
 
 * **Tell each sensor who your admins are.** This is called pinning. Without it, a
   new sensor trusts the first set of admins it is shown.
