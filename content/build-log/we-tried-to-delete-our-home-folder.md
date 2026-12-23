@@ -231,7 +231,10 @@ before 0.7.1 had two faults:
 
 Both are fixed in
 [version 0.7.1](https://github.com/aiaiowe/sensor/releases/tag/v0.7.1). **If
-you run an older one, update now.** The same `curl` now names the website
+you run an older one, update now.** The details are in our
+[security advisory](https://github.com/aiaiowe/sensor/security/advisories/GHSA-vh3j-xhmc-w3vq).
+
+The same `curl` now names the website
 once, and a command the sensor can't read to the end is never waved through:
 it asks you, or blocks it. That means a few more questions than before.
 
