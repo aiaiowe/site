@@ -1,6 +1,6 @@
 ---
 title: "The audit we failed"
-date: 2026-12-19T10:00:00Z
+weight: 2
 slug: the-audit-we-failed
 description: "On day one we audited our own build the way we would audit a customer's. It failed twice: our history was unsigned, and our compiler was out of support. Both are fixed. Here is what we found and what we changed."
 ---
@@ -73,7 +73,8 @@ Go program in the repository. Give it the genesis ID and it replays the
 history, checks every object against its ID, and checks every signature
 against the keys the history already trusted at that point. It names the
 first commit that breaks a rule. CI and the release workflow now run it on
-every change and refuse to continue if it fails. On our repository on 19 December 2026 it reported:
+every change and refuse to continue if it fails. When we wrote this, it
+reported:
 
 ```
 OK: 10 commits verified

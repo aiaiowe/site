@@ -1,6 +1,6 @@
 ---
 title: "We won the timestamp lottery. We had rigged it."
-date: 2026-12-23T09:00:00Z
+weight: 7
 slug: timestamp-lottery
 description: "Our threat feed was stamped at exactly 03:13:37 this morning. It took a second clock and a 393-second nap. It is also a short lesson in why the time is a terrible secret."
 ---

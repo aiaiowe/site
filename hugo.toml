@@ -1,5 +1,7 @@
 # Site config. Reproducibility rules: no git info, no build timestamps,
 # no generator tag, no remote resources. CI builds twice and diffs.
+# Build-log posts carry no dates: `weight` numbers them in order, oldest = 1.
+# The sitemap and RSS templates in layouts/ leave dates out too.
 baseURL = "https://aiaiowe.uk/"
 locale = "en-gb"
 title = "AIAIOWE"

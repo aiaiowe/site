@@ -1,6 +1,6 @@
 ---
 title: "Thirty-two megabytes of what matters"
-date: 2026-12-20T09:00:00Z
+weight: 3
 slug: thirty-two-megabytes
 description: "Our threat feed has a hard ceiling of 32 MiB. That is a choice, not a limit. Here is what earns a place in it, where it comes from, and how your machine checks it without ever telling us what it saw."
 ---
@@ -112,10 +112,9 @@ in layers:
    sensor notices and says so.
 
 The root keys are the same ones that sign our code. You can check them
-against our [trust root](https://github.com/aiaiowe/trust). The first
-community feed went live this morning at
-`https://feed.aiaiowe.uk/community/feed.json`. It holds zero indicators. That is on
-purpose: we built the pipe, the signatures and the checks first, and proved
+against our [trust root](https://github.com/aiaiowe/trust). The
+community feed is live at `https://feed.aiaiowe.uk/community/feed.json`. It
+started with zero indicators. That was on purpose: we built the pipe, the signatures and the checks first, and proved
 them end to end, before letting anything flow through it.
 
 ## Two speeds

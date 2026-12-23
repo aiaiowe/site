@@ -1,11 +1,11 @@
 ---
 title: "Two signatures and a byte-for-byte rebuild"
-date: 2026-12-21T16:20:00Z
+weight: 5
 slug: two-signatures
 description: "How we shipped sensor v0.1.0: a signed tag, a CI build that must reproduce exactly, and a second signature from a hardware key that CI never holds. Five commands, under an hour."
 ---
 
-Today we shipped version 0.1.0 of the AIAIOWE sensor. It took five
+We have shipped version 0.1.0 of the AIAIOWE sensor. It took five
 command blocks, typed by one person, in under an hour. Everything else
 was prepared in advance by an AI agent that cannot sign any of it.
 
@@ -31,7 +31,7 @@ checked by CI. None of it reaches `main` until our founder squash-merges it
 himself and signs the commit with a hardware key: PIN, then a touch. The
 agent's own signing key is allowed on branches and nowhere else.
 
-The same rule now covers releases. Here is what happened today, in order.
+The same rule now covers releases. Here is what happened, in order.
 
 ## Steps 1 to 3: three signed merges
 

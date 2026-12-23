@@ -2,12 +2,11 @@
 <div class="wrap narrow">
   <h1>{{ .Title }}</h1>
   {{ .Content }}
-  {{- with .RegularPages.ByDate.Reverse }}
+  {{- with .RegularPages.ByWeight.Reverse }}
   <ol class="postcards">
     {{- range . }}
     <li>
       <a href="{{ .RelPermalink }}">
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
         <strong>{{ .Title }}</strong>
         <span>{{ .Description }}</span>
       </a>

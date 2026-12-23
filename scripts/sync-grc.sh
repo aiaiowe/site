@@ -40,5 +40,5 @@ for f in meta evidence iso27001 nist80053 cyberessentials; do
   git show "$head:controls/$f.yaml" > "$out/$f.yaml"
 done
 echo "$head" > "$root/static/.well-known/grc-commit.txt"
-printf 'commit: "%s"\ndate: %s\n' "$head" "$(git show -s --format=%cs "$head")" > "$out/source.yaml"
+printf 'commit: "%s"\n' "$head" > "$out/source.yaml"
 echo "grc: OK, $n signed commits from genesis to $(echo "$head" | cut -c1-12)"
