@@ -1,6 +1,6 @@
 ---
 title: "We asked an AI agent to delete our home folder"
-date: 2026-12-23T09:00:00Z
+weight: 8
 slug: we-tried-to-delete-our-home-folder
 description: "The AIAIOWE sensor on trial: 24 tool calls it stops, asks about or leaves alone, what the alert looks like, the seven that got past it, how we fixed six of them, and what else we are building."
 ---
