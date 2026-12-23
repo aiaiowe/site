@@ -1,6 +1,6 @@
 ---
 title: "Security begins at home: why we are building AIAIOWE in the open"
-date: 2026-12-19T09:00:00Z
+weight: 1
 slug: security-begins-at-home
 description: "We are building a security product for teams that use AI coding agents. We will build it in public, under our own controls, and write down every step, including the mistakes."
 ---

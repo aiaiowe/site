@@ -1,6 +1,6 @@
 ---
 title: "There are no new attacks, only new deputies"
-date: 2026-12-20T09:30:00Z
+weight: 4
 slug: no-new-attacks
 description: "Prompt injection, tool poisoning, agent hijacking. The names are new; the trick is from 1988. A short lesson in the security classics, and what they tell us to do with an AI agent."
 ---

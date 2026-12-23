@@ -1,14 +1,13 @@
 ---
 title: "Our own guard stopped us twice before lunch"
-date: 2026-12-22T13:00:00Z
+weight: 6
 slug: our-own-guard-stopped-us
 description: "We put the new sensor on our own machine and went back to work. Within three hours it had blocked our own AI agent twice, wrongly both times. Then we locked ourselves out of our own dashboard."
 ---
 
-On the morning of 22 December we released version 0.4.0 of the AIAIOWE
-sensor and installed it on the machine we build with. Then we went back to
-work. An AI agent was improving the nightly backup of one of our own
-servers, using Ansible.
+We released version 0.4.0 of the AIAIOWE sensor and installed it on the
+machine we build with. Then we went back to work. An AI agent was improving
+the nightly backup of one of our own servers, using Ansible.
 
 Before lunch the sensor had stopped it twice. Both times the sensor was
 wrong. Both times the agent stopped, said what it had been trying to do, and
@@ -77,9 +76,9 @@ code in another language it falls back to matching text. It looked for
 anywhere, and never checked that the two belonged together. A
 multiplication sign was enough.
 
-We don't know which character set it off that morning, because we rebuilt
-the edit from the agent's report and not from the original. The last row is
-why we can't just delete the rule. Python really can empty your home folder.
+We don't know which character set it off, because we rebuilt the edit
+from the agent's report and not from the original. The last row is why we
+can't just delete the rule. Python really can empty your home folder.
 
 ## What the agent did next
 
@@ -114,8 +113,8 @@ and why you should also use Claude Code's own
 
 ## Then we locked ourselves out
 
-The sensor was not the only thing we tripped over. Around lunchtime
-came a job for a human: save our first organisation policy, the one set of
+The sensor was not the only thing we tripped over. Next came a job for a
+human: save our first organisation policy, the one set of
 rules every sensor in a company follows. The founder had a passkey for the
 site, saved in the keychain. It would not let them in.
 
@@ -134,14 +133,14 @@ are customer zero.*
 Minutes later the founder approved it with that same passkey, and the sensor
 on our machine fetched it and checked the signatures.
 
-Passkey sign-in went live the same afternoon. Signing in and approving a
+Passkey sign-in went live soon after. Signing in and approving a
 policy stay two separate acts, with separate passkeys.
 
 ## What we got wrong
 
 Version 0.4.0 went out with a test list of 118 everyday commands that must
 never be blocked. All 118 passed. We wrote that list ourselves, at a desk,
-and one morning of real work produced two that were not on it.
+and a few hours of real work produced two that were not on it.
 
 False alarms are not a cosmetic problem. A guard that keeps stopping honest
 work gets switched off, and then it stops nothing. So we treat them like
@@ -161,7 +160,7 @@ missed attacks:
 [All four](https://github.com/aiaiowe/sensor/pull/28) were merged the same
 day, for version 0.5.0.
 
-## Update, the same afternoon
+## Update
 
 Version 0.5.0 is out, with all four fixes in it. It also deals with another
 way a guard gets on people's nerves: asking the same question twice.

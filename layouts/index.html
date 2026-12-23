@@ -27,10 +27,9 @@
   </div>
   {{- with site.GetPage "/build-log" }}
   <ol class="postcards">
-    {{- range first 3 .RegularPages.ByDate.Reverse }}
+    {{- range first 3 .RegularPages.ByWeight.Reverse }}
     <li>
       <a href="{{ .RelPermalink }}">
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
         <strong>{{ .Title }}</strong>
         <span>{{ .Description }}</span>
       </a>

@@ -1,1 +1,1 @@
-{{- with hugo.Data.grc.source }}<p class="meta">Built from <a href="https://github.com/aiaiowe/grc/commit/{{ .commit }}">aiaiowe/grc@{{ substr .commit 0 12 }}</a>, {{ (time .date).Format "2 January 2006" }}. Every commit there is signed by a root key; the build checks that before using it.</p>{{ end -}}
+{{- with hugo.Data.grc.source }}<p class="meta">Built from <a href="https://github.com/aiaiowe/grc/commit/{{ .commit }}">aiaiowe/grc@{{ substr .commit 0 12 }}</a>. Every commit there is signed by a root key; the build checks that before using it.</p>{{ end -}}
