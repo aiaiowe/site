@@ -111,8 +111,8 @@ As with any connection on the internet, our servers see the address you connect
 from.
 
 Without an account, only the last row applies. Install with `-no-feed` and that
-stops too. The sensor still connects to Anthropic's own addresses now and then,
-to [check that they are really Anthropic's](https://github.com/aiaiowe/sensor/blob/main/docs/endpoints.md).
+stops too. The sensor still connects to Anthropic's own addresses every 15
+minutes, to [check that they are really Anthropic's](https://github.com/aiaiowe/sensor/blob/main/docs/endpoints.md).
 
 ## What this still gives away
 

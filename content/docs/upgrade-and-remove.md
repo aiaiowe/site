@@ -69,6 +69,14 @@ Without Homebrew:
 sh /usr/local/libexec/aiaiowe/uninstall.sh
 ```
 
+If that file isn't there, you have an older version. Download the script instead:
+
+```sh
+curl -fsSLO https://github.com/aiaiowe/sensor/releases/latest/download/uninstall.sh
+less uninstall.sh
+sh uninstall.sh
+```
+
 It shows what it will remove and asks. Your own Claude Code hooks and status line
 start working again.
 

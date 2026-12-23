@@ -75,6 +75,11 @@ What you will notice in Claude Code:
 Then it asks `[Y]es, [n]o, or [w]hy`. Press `w` to see every file, with the
 reason for each. `n` changes nothing.
 
+The sensor also connects to Anthropic's own addresses every 15 minutes, to
+[check that they are genuine](https://github.com/aiaiowe/sensor/blob/main/docs/endpoints.md).
+`-no-feed` doesn't stop that. To turn it off, set `"disabled": true` in the
+`endpoint` section of `~/.aiaiowe/sensor.json` and restart the sensor.
+
 What it did is written to `/var/log/aiaiowe-changes.log`. You can read that
 file, and so can an agent, but only an administrator can change it.
 
