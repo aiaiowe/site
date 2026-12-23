@@ -55,7 +55,7 @@ one of the things the sensor blocks.
 Before anything changes, the installer checks our signature on the files and
 shows you a short list:
 
-```
+```term
 It checks each command Claude Code wants to run, and stops the dangerous ones.
 
 This will:

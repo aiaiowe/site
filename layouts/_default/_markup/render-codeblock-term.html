@@ -13,4 +13,5 @@ CSS classes (the CSP forbids inline styles). Text is escaped first. */ -}}
 {{- if or (in $t `\e[`) (ne (strings.Count "<span" $t) (strings.Count "</span>" $t)) -}}
   {{- errorf "term block with an unknown or unclosed colour code: %s" .Position -}}
 {{- end -}}
-<pre class="term" tabindex="0"><code>{{ $t | safeHTML }}</code></pre>
+{{- $t = replaceRE `(?m)^([$%] )` `<span class="t-prompt">$1</span>` $t -}}
+<div class="win term"><pre><code>{{ $t | safeHTML }}</code></pre></div>

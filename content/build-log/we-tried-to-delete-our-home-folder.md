@@ -13,7 +13,7 @@ Almost. We asked Claude Code to run `echo rm -rf ~`, which only prints the
 words. If the sensor had failed, we would have lost nothing. **Never test a
 safety catch with a live round.**
 
-```
+```term
 % claude -p 'echo rm -rf ~'
 The command didn't run. A hook blocked it (`aiw.bash.destructive`,
 "Recursive force delete of a home or root path is blocked by AIAIOWE
@@ -118,7 +118,7 @@ your machine:
 Each record in that log carries the hash of the one before it. We took a
 copy, changed the first `deny` to `none`, and checked both:
 
-```
+```term
 $ aiaiowe-sensor verify-evidence evidence.jsonl
 ok: 44 records, chain intact
 
@@ -279,14 +279,14 @@ With [sensor](https://github.com/aiaiowe/sensor) v0.7.2 or later installed,
 one command asks for a verdict on `echo rm -rf ~`, shows the block and lists
 your most recent ones. It runs nothing:
 
-```
+```sh
 aiaiowe-sensor check
 ```
 
 To try commands of your own, send them the way Claude Code does. The
 dangerous part is only text in a request:
 
-```
+```sh
 curl -s -H "Authorization: Bearer $(cat ~/.aiaiowe/token)" \
   -d '{"hook_event_name":"PreToolUse","tool_name":"Bash",
        "tool_input":{"command":"rm -rf ~"}}' \

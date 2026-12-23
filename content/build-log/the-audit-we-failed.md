@@ -76,7 +76,7 @@ first commit that breaks a rule. CI and the release workflow now run it on
 every change and refuse to continue if it fails. When we wrote this, it
 reported:
 
-```
+```term
 OK: 10 commits verified
 ```
 

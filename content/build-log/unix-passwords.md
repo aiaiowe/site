@@ -155,7 +155,7 @@ on a graphics card trying around 930 million guesses a second.
 
 You can check the answer yourself:
 
-```
+```sh
 perl -e 'print crypt("p/q2-q4!", "Zg"), "\n"'
 ```
 

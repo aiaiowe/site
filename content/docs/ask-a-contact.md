@@ -22,7 +22,7 @@ aiaiowe-sensor contact card > alice.card
 
 It also prints four words. Keep them on screen:
 
-```
+```term
 Send that card to your contact. Then, on a call, read them these four words:
 
   unawake catfight detoxify ongoing
@@ -54,7 +54,7 @@ It takes the last blocked call. You pick who to ask and type a question. The
 command or file path is left out unless you choose to add it. Then you see
 everything that will be sent, before it is written:
 
-```
+```term
 This is everything sam will see. Once sent, you cannot take it back.
   Decision  | deny
   Rule      | aiw.secret.path_access (severity 85)
