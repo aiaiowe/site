@@ -45,7 +45,6 @@ your own version of this:
       {"eco": "pypi", "name": "requests", "versions": "<2.32.0", "action": "deny", "reason": "Too old"}
     ]
   },
-  "mcp": {},
   "rules": {
     "egress_allow": ["github.com", "*.github.com", "registry.npmjs.org", "pypi.org", "files.pythonhosted.org"]
   },
@@ -61,7 +60,7 @@ your own version of this:
   and `claude_code` applies at once.
 * **Your `egress_allow` replaces the one on each machine.** Leave it empty and
   every developer is asked about every host, GitHub included, the first time.
-* **Leave `mcp` empty until your list is ready,** then go straight to `enforce`.
+* **Leave out the `mcp` section until your list is ready,** then go straight to `enforce`.
   An `mcp` section takes over from each machine's own list of approved servers.
   [Step 6](#6-turn-it-on) shows one.
 
@@ -122,7 +121,8 @@ When you know which MCP servers your team uses, list them by address:
 }
 ```
 
-A server on the list with `none` is fine to use. Everything else is stopped.
+A server on the list with `none` is fine to use. Everything else is
+stopped, but only because of `"default": "deny"`, so don't leave that line out.
 Save, read and approve, as before.
 
 ## Good to know
