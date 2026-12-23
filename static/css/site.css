@@ -134,6 +134,7 @@ footer.site code { word-break: break-all; background: transparent; color: var(--
   .st-planned { background: #1c2b3d; color: #c9d6e6; }
   .st-gap { background: #3d1714; color: #f4b9b2; }
 }
+.post .prose img, .post p > img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
 .post table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .92rem; }
 .post th, .post td { text-align: left; vertical-align: top; padding: .5rem .6rem; border-bottom: 1px solid var(--rule); }
 .post thead th { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
