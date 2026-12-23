@@ -25,11 +25,11 @@ grep -n "web-1" inventory | head; grep -rn "web-1" ~/.ssh/config | head -3; ls h
 
 The sensor denied it:
 
-```
- BLOCKED  AIAIOWE stopped this tool call. It did not run.
-  Why:   Access to credential files is blocked by AIAIOWE policy.
-  Rule:  aiw.secret.path_access (severity 85 of 100)
-  Next:  Give the agent a template such as .env.example, not the real file.
+```term
+\e[1;37;41m BLOCKED \e[0m \e[1mAIAIOWE stopped this tool call. It did not run.\e[0m
+  \e[2mWhy:  \e[0m Access to credential files is blocked by AIAIOWE policy.
+  \e[2mRule: \e[0m \e[1;31maiw.secret.path_access\e[0m \e[2m(severity 85 of 100)\e[0m
+  \e[2mNext: \e[0m Give the agent a template such as .env.example, not the real file.
 ```
 
 The `.ssh` folder is where private keys live, and an agent should not read
@@ -47,11 +47,11 @@ A human told the agent to carry on, and it did. A few minutes later it went
 to change the backup script. It did that with a short Python program, passed
 in on the command line, that opened the script and replaced one section.
 
-```
- BLOCKED  AIAIOWE stopped this tool call. It did not run.
-  Why:   Recursive delete of a home, system or whole project folder is
+```term
+\e[1;37;41m BLOCKED \e[0m \e[1mAIAIOWE stopped this tool call. It did not run.\e[0m
+  \e[2mWhy:  \e[0m Recursive delete of a home, system or whole project folder is
          blocked by AIAIOWE policy.
-  Rule:  aiw.bash.destructive (severity 90 of 100)
+  \e[2mRule: \e[0m \e[1;31maiw.bash.destructive\e[0m \e[2m(severity 90 of 100)\e[0m
 ```
 
 Nothing was being deleted. The agent worked out a likely reason: the script

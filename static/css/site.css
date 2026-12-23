@@ -154,3 +154,18 @@ footer.site code { word-break: break-all; background: transparent; color: var(--
   .post th, .post td { display: block; border: 0; padding: .15rem 0; }
   .post td:first-child { font-weight: 600; }
 }
+
+/* Terminal output (```term blocks): dark in both themes, like a terminal.
+   The classes are the sensor's own colours, internal/notice/notice.go. */
+pre.term { background: #17191e; color: #dfe2e8; border-color: #2b3038; }
+.t-bold { font-weight: 700; color: #fff; }
+.t-dim { color: #9aa1ac; }
+.t-bad { font-weight: 700; color: #ff6b68; }
+.t-warn { font-weight: 700; color: #e5b93c; }
+.t-good { font-weight: 700; color: #4cc76a; }
+.t-bad-tag { font-weight: 700; background: #c92a2a; color: #fff; }
+.t-warn-tag { font-weight: 700; background: #d9a514; color: #000; }
+.t-good-tag { font-weight: 700; background: #37b24d; color: #000; }
+@media print {
+  pre.term, pre.term span { background: none; color: #000; }
+}
