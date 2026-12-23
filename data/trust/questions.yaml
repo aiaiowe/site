@@ -11,9 +11,9 @@
         Phase 2 of our roadmap.
     - q: Is the product in production use?
       a: >-
-        Not yet. The sensor's first release,
-        [v0.1.0](https://github.com/aiaiowe/sensor/releases/tag/v0.1.0), is
-        out, but the hosted service is not open to customers. We are our own
+        Not yet. The sensor is released
+        ([latest release](https://github.com/aiaiowe/sensor/releases/latest)),
+        but the hosted service is not open to customers. We are our own
         first customer: the sensor guards the AI agents that build it. No
         external customer data is processed today.
     - q: Who is behind AIAIOWE, and how big is the team?
@@ -33,14 +33,16 @@
     - q: Do you receive our prompts, source code or file contents?
       a: >-
         No, by design. The sensor runs on your machines. What it may send us
-        follows a [published schema](https://github.com/aiaiowe/sensor/blob/main/schema/egress-event.v4.json)
+        follows a [published schema](https://github.com/aiaiowe/sensor/blob/main/docs/schema.md)
         with no free-text fields, and our build fails if a field could carry a
         prompt, a command or file content.
     - q: What do you receive, then?
       a: >-
         Derived signals: event counts, coarse size buckets, which rules fired,
         timestamps to the second, and host and user identifiers hashed with a
-        key that never leaves your machine. That metadata still reveals
+        key that never leaves your machine. We also receive Claude Code usage
+        totals per minute, such as model, tokens, estimated cost, errors,
+        active time, lines changed and commits. That metadata still reveals
         activity patterns; we state this in the threat model (T20) as the price
         of the service. The hashed identifiers are pseudonymous personal data
         under UK GDPR, and we will treat them as such.
@@ -56,7 +58,8 @@
         The log stays on your machine, readable only by your user account.
         Each hour the sensor anchors a hash of the log in a shared,
         witnessed transparency log and co-signs its checkpoints, so a
-        rewritten or forked history shows up. Only hashes leave your machine.
+        rewritten or forked history shows up. Each anchor holds only that
+        hash, a record count, the hour and a sensor ID.
         An encrypted evidence vault, with keys split 2-of-3 between you, us
         and an independent escrow holder, is a planned add-on. It is not
         built yet.

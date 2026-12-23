@@ -35,6 +35,7 @@ header.site nav a:hover, header.site nav a[aria-current] { color: var(--signal);
 .hero h1 { color: #fff; font-size: clamp(2.1rem, 5vw, 3.4rem); max-width: 18ch; margin: .3rem 0 1rem; }
 .hero .lede { font-size: 1.2rem; max-width: 40rem; color: var(--on-ink); }
 .eyebrow { color: var(--signal); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; margin: 0; }
+.eyebrow a { color: inherit; }
 .cta { margin-top: 2rem; display: flex; gap: .8rem; flex-wrap: wrap; }
 .btn { display: inline-block; padding: .7rem 1.2rem; border-radius: 8px; font-weight: 600; text-decoration: none; border: 1.5px solid var(--signal); color: var(--signal); }
 .btn.primary { background: var(--signal); color: var(--ink); }
