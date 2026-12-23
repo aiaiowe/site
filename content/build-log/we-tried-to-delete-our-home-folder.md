@@ -2,7 +2,7 @@
 title: "We asked an AI agent to delete our home folder"
 date: 2026-12-23T09:00:00Z
 slug: we-tried-to-delete-our-home-folder
-description: "The AIAIOWE sensor on trial: 24 tool calls it stops, asks about or leaves alone, what the alert looks like, the seven that got past it, and how we fixed six of them."
+description: "The AIAIOWE sensor on trial: 24 tool calls it stops, asks about or leaves alone, what the alert looks like, the seven that got past it, how we fixed six of them, and what else we are building."
 ---
 
 An AI coding agent has your shell. One bad line in a README, one confused
@@ -246,5 +246,84 @@ terminal to see what happens.
 
 If you find a hole that is not on our list,
 [tell us](/security/).
+
+## That was the small demo
+
+Stopping `rm -rf ~` is the easy one to show. It is not why we are building
+this.
+
+You have hired a deputy that never sleeps, works at machine speed, believes
+what it reads and holds your keys. Sooner or later someone will ask what it
+did, who allowed it, and how you know. Your boss, your auditor, or you, at
+two in the morning.
+
+Here is what we have to answer that with, including things we have not
+talked about until now. We have kept what you can run today apart from what
+is still an idea.
+
+### Out now: free, and the code is open
+
+| The question | What the sensor does |
+| --- | --- |
+| Is that really Anthropic on the other end? | Every 15 minutes it [checks the name, the address and the certificate](https://github.com/aiaiowe/sensor/blob/main/docs/endpoints.md) behind Claude Code's connection. A poisoned DNS answer or a quiet redirect gets reported |
+| Is this package or site already known to be bad? | Once you switch it on, it matches a [signed feed](https://github.com/aiaiowe/sensor/blob/main/docs/intel.md) of more than 26,000 entries, in memory, on your machine. We never learn what you looked up |
+| What did the agent really do, whatever it told us? | The kernel layer, on [Linux](https://github.com/aiaiowe/sensor/blob/main/docs/ebpf.md) and [macOS](https://github.com/aiaiowe/sensor/blob/main/docs/macos.md), watches the processes themselves. It reports a shell the agent never told us about and, on Linux, a connection too |
+| Do I have to answer the same question all day? | No. It [remembers the hosts you approve](https://github.com/aiaiowe/sensor/blob/main/docs/known-hosts.md), the way SSH does |
+| Can my security team see it? | Alerts go to your SIEM as CEF, OCSF or a signed webhook. By default the command text stays out of them |
+
+### Built, and we are the first customer
+
+The hosted side works, and has exactly one customer: us. It is not open yet.
+
+| The question | What we built |
+| --- | --- |
+| What are the agents costing, and what do we get for it? | A dashboard of tokens, estimated cost, errors and commits, with no prompts and no code in it. A sudden jump in spend is worth a security question too |
+| How do I set one rule for the whole firm? | A [policy](https://github.com/aiaiowe/sensor/blob/main/docs/policy.md) for packages, MCP servers and hosts, approved with your passkey. Every sensor checks that approval itself, so we cannot push a policy to you on our own |
+| How do I know you didn't edit the log? | Each hour, every connected sensor puts a fingerprint of its evidence into a [shared public log](https://github.com/aiaiowe/sensor/blob/main/docs/transparency-log.md) and checks that log for everyone else. If we ever rewrite history, our customers' machines will catch us |
+| It blocked something and I'm not sure. Who can I ask? | [A person you trust](https://github.com/aiaiowe/sensor/blob/main/docs/ask-a-contact.md). You send them that one call in a file only they can open. You prove who you are to each other by reading four words down the phone. It needs no server of ours, and it comes with version 0.7.0 |
+| Can I have new threats sooner? | A live feed. The free one holds our own findings back for three days, and the live one does not |
+
+### What we are going after next
+
+None of this is finished, and some of it is only a design. These are the
+problems we think we can solve:
+
+1. **Evidence that nobody can open alone.** The full log, encrypted, with the
+   key split three ways between you, us and an independent escrow holder. Any
+   two can open it. We can't do it alone, and neither can anyone who breaks
+   into us.
+2. **"Has anyone else seen this?"** Firms warning each other about an attack
+   the same day, without anyone, us included, learning what any one of them
+   saw. It stays sealed until enough independent firms have reported the same
+   thing.
+3. **Which agent wrote this line, and who said yes?** A signed trail from the
+   agent's session to the commit, so "the AI did it" becomes something you
+   can look up.
+4. **Proof that nothing is missing.** Showing an auditor what is in the log is
+   easy. Showing them that nothing was left out is the hard part.
+5. **The poisoned instruction.** Orders hidden in a web page, a tool's answer
+   or a project's own `CLAUDE.md`, in characters you cannot see.
+6. **The tool that changes after you approve it.** An MCP server is harmless
+   on Monday, when you say yes, and something else on Friday.
+7. **The package published an hour ago.** New releases wait, and so do
+   licences your firm can't accept and names one letter away from the real
+   one.
+8. **A Mac that can refuse.** Today our macOS kernel layer only reports. We
+   want it to say no.
+9. **The audit pack.** Signed reports, mapped to ISO 27001 and NIST, that an
+   auditor can check without taking our word for it.
+
+One rule covers all of it: **your prompts and your code stay with you.** We
+would rather build the harder version than hold a pile of other people's
+secrets.
+
+So that is the plan: a deputy that is hard to confuse, a record that can't be
+quietly changed, and a company that can't read your work.
+Today it stops an agent deleting your home folder. We are only just getting
+started.
+
+**Which of these would you want first?**
+[Tell us on GitHub](https://github.com/aiaiowe/sensor/issues), or
+[try to break what is already there](https://github.com/aiaiowe/sensor).
 
 *This post was drafted with Claude and edited by a human.*
