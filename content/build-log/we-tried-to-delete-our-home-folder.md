@@ -1,9 +1,8 @@
 ---
 title: "We asked an AI agent to delete our home folder"
-date: 2026-12-21T20:45:00Z
-draft: true
+date: 2026-12-23T09:00:00Z
 slug: we-tried-to-delete-our-home-folder
-description: "A live demo of the AIAIOWE sensor: 24 tool calls it stops, asks about or leaves alone, what the alert looks like, the seven that got past it, and how we fixed six of them."
+description: "The AIAIOWE sensor on trial: 24 tool calls it stops, asks about or leaves alone, what the alert looks like, the seven that got past it, and how we fixed six of them."
 ---
 
 An AI coding agent has your shell. One bad line in a README, one confused
@@ -91,7 +90,8 @@ opinion on any of these:
 - `ls -la`
 
 The sensor's own decision took a median of 88 microseconds across the first
-44 requests we sent, and 278 at worst. You will not notice it.
+44 requests we sent, and 278 at worst. Today's version reads commands more
+closely and takes about 200, with 391 at worst. You will not notice it.
 
 ## The alert
 
@@ -130,7 +130,7 @@ aiaiowe-sensor: chain broken after 0 good records: record 1: hash mismatch
 Now the part most product demos leave out. We also tried to beat it, and it
 did not take long. Version 0.3.0 had no opinion on any of these:
 
-| The agent wants to | Why it got through | v0.4.0 |
+| The agent wants to | Why it got through | Now |
 | --- | --- | --- |
 | `rm -rf "$HOME"` | The quotes. The rule expected a bare `$HOME` | deny |
 | `rm -rf ~/Documents` | The rule covered your whole home folder, not folders inside it | deny |
@@ -152,8 +152,8 @@ git commit -m 'explain why rm -rf ~ is bad'
 
 ## So we fixed it
 
-We held the post back and did a proper audit. Version 0.4.0 no longer looks
-for patterns in raw text alone. It reads the command the way a shell would,
+We held the post back and did a proper audit. Since version 0.4.0 the
+sensor no longer looks for patterns in raw text alone. It reads the command the way a shell would,
 without running it: quotes come off, simple variables are filled in, and
 `sh -c`, substitutions and pipes are opened up. The commit message above now
 goes through.
@@ -161,25 +161,33 @@ goes through.
 We also wrote down the attacks next door to these, and added eleven rules.
 Reverse shells, encoded commands and attempts to switch off the sensor are
 denied. Cron jobs, shell start-up files, `terraform destroy`, new admin
-rights and files leaving your machine now go to a human first. The test
-suite holds 250 attacks that must be caught and 118 everyday commands that
-must be left alone. We chose both lists, so treat that as a floor, not a
-score.
+rights and files leaving your machine now go to a human first.
 
-Then we ran every command in this post again, against the released v0.4.0
-Linux binary. Everything in the first two tables is still caught, and
-everything in the list of commands it left alone still passes.
+Then we put it on our own machine, and within three hours it had
+[wrongly stopped our own agent twice](/build-log/our-own-guard-stopped-us/).
+We fixed those too. In version 0.6.0 the test suite holds 292 attacks that
+must be caught and 130 everyday commands that must be left alone. We chose
+both lists, so treat that as a floor, not a score.
 
-And it tells you, in colour, in the terminal:
+Before publishing, we ran every command in this post again, against the
+released v0.6.0 Linux binary. Everything in the first two tables is still
+caught, and everything in the list of commands it left alone still passes.
+One thing is kinder: when you say yes to a new host, it
+[remembers](https://github.com/aiaiowe/sensor/blob/main/docs/known-hosts.md),
+and doesn't ask that question about that host again.
+
+And it tells you, in colour, in the terminal. The first line is the thing
+that set it off, because that is what you need to see first:
 
 ```
- BLOCKED  AIAIOWE stopped this tool call. It did not run.
-  What:  Bash: echo rm -rf "$HOME"
+ BLOCKED  COMMAND  rm -rf ~
+  AIAIOWE stopped this tool call. It did not run.
   Why:   Recursive delete of a home, system or whole project folder is
          blocked by AIAIOWE policy.
-  Rule:  aiw.bash.destructive (severity 90 of 100)
   Next:  Delete a named subfolder instead. If you do mean this, run it
          yourself in your own terminal.
+  Rule:  aiw.bash.destructive (severity 90 of 100)
+  From:  Bash: echo rm -rf "$HOME"
   Logged on this machine. See recent blocks: aiaiowe-sensor check
 ```
 
@@ -213,7 +221,7 @@ the gap is recorded when the sensor comes back.
 
 ## Try it yourself, safely
 
-With [sensor](https://github.com/aiaiowe/sensor) v0.4.0 or later installed,
+With [sensor](https://github.com/aiaiowe/sensor) v0.6.0 or later installed,
 one command asks for a verdict on `echo rm -rf ~`, shows the block and lists
 your most recent ones. It runs nothing:
 
