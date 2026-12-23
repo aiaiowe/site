@@ -2,7 +2,7 @@
 title: "We asked an AI agent to delete our home folder"
 date: 2026-12-23T09:00:00Z
 slug: we-tried-to-delete-our-home-folder
-description: "The AIAIOWE sensor on trial: 24 tool calls it stops, asks about or leaves alone, what the alert looks like, the seven that got past it, how we fixed six of them, and everything else we are building."
+description: "The AIAIOWE sensor on trial: 24 tool calls it stops, asks about or leaves alone, what the alert looks like, the seven that got past it, how we fixed six of them, and what else we are building."
 ---
 
 An AI coding agent has your shell. One bad line in a README, one confused
@@ -257,7 +257,7 @@ what it reads and holds your keys. Sooner or later someone will ask what it
 did, who allowed it, and how you know. Your boss, your auditor, or you, at
 two in the morning.
 
-Here is everything we have to answer that with, including things we have not
+Here is what we have to answer that with, including things we have not
 talked about until now. We have kept what you can run today apart from what
 is still an idea.
 
@@ -266,7 +266,7 @@ is still an idea.
 | The question | What the sensor does |
 | --- | --- |
 | Is that really Anthropic on the other end? | Every 15 minutes it [checks the name, the address and the certificate](https://github.com/aiaiowe/sensor/blob/main/docs/endpoints.md) behind Claude Code's connection. A poisoned DNS answer or a quiet redirect gets reported |
-| Is this package or site already known to be bad? | It matches a [signed feed](https://github.com/aiaiowe/sensor/blob/main/docs/intel.md) of more than 26,000 entries, in memory, on your machine. We never learn what you looked up |
+| Is this package or site already known to be bad? | Once you switch it on, it matches a [signed feed](https://github.com/aiaiowe/sensor/blob/main/docs/intel.md) of more than 26,000 entries, in memory, on your machine. We never learn what you looked up |
 | What did the agent really do, whatever it told us? | The kernel layer, on [Linux](https://github.com/aiaiowe/sensor/blob/main/docs/ebpf.md) and [macOS](https://github.com/aiaiowe/sensor/blob/main/docs/macos.md), watches the processes themselves. It reports a shell the agent never told us about and, on Linux, a connection too |
 | Do I have to answer the same question all day? | No. It [remembers the hosts you approve](https://github.com/aiaiowe/sensor/blob/main/docs/known-hosts.md), the way SSH does |
 | Can my security team see it? | Alerts go to your SIEM as CEF, OCSF or a signed webhook. By default the command text stays out of them |
