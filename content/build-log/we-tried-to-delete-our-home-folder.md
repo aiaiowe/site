@@ -180,16 +180,16 @@ and doesn't ask that question about that host again.
 And it tells you, in colour, in the terminal. The first line is the thing
 that set it off, because that is what you need to see first:
 
-```
- BLOCKED  COMMAND  rm -rf ~
-  AIAIOWE stopped this tool call. It did not run.
-  Why:   Recursive delete of a home, system or whole project folder is
+```term
+\e[1;37;41m BLOCKED \e[0m COMMAND  \e[1;31mrm -rf ~\e[0m
+  \e[1mAIAIOWE stopped this tool call. It did not run.\e[0m
+  \e[2mWhy:  \e[0m Recursive delete of a home, system or whole project folder is
          blocked by AIAIOWE policy.
-  Next:  Delete a named subfolder instead. If you do mean this, run it
+  \e[2mNext: \e[0m Delete a named subfolder instead. If you do mean this, run it
          yourself in your own terminal.
-  Rule:  aiw.bash.destructive (severity 90 of 100)
-  From:  Bash: echo rm -rf "$HOME"
-  Logged on this machine. See recent blocks: aiaiowe-sensor check
+  \e[2mRule:  aiw.bash.destructive (severity 90 of 100)\e[0m
+  \e[2mFrom:  Bash: echo rm -rf "$HOME"\e[0m
+  \e[2mLogged on this machine. See recent blocks: aiaiowe-sensor check\e[0m
 ```
 
 ## A real one

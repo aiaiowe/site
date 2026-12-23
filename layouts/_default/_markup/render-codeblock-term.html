@@ -1,0 +1,16 @@
+{{- /* Terminal output in the sensor's own colours, for ```term blocks. Colour
+codes are written \e[1;31m ... \e[0m, as the sensor prints them. They become
+CSS classes (the CSP forbids inline styles). Text is escaped first. */ -}}
+{{- $classes := dict
+  "1" "t-bold" "2" "t-dim"
+  "1;31" "t-bad" "1;33" "t-warn" "1;32" "t-good"
+  "1;37;41" "t-bad-tag" "1;30;43" "t-warn-tag" "1;30;42" "t-good-tag" -}}
+{{- $t := .Inner | htmlEscape -}}
+{{- range $code, $class := $classes -}}
+  {{- $t = replace $t (printf `\e[%sm` $code) (printf `<span class="%s">` $class) -}}
+{{- end -}}
+{{- $t = replace $t `\e[0m` "</span>" -}}
+{{- if or (in $t `\e[`) (ne (strings.Count "<span" $t) (strings.Count "</span>" $t)) -}}
+  {{- errorf "term block with an unknown or unclosed colour code: %s" .Position -}}
+{{- end -}}
+<pre class="term" tabindex="0"><code>{{ $t | safeHTML }}</code></pre>
