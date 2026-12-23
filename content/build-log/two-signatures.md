@@ -40,7 +40,7 @@ and legal drafts), the metrics server (sign-up and account deletion) and the
 sensor (the installer and a transparency-log witness). Each one was merged
 with a single command block of the form:
 
-```
+```sh
 git merge --squash origin/<branch>
 git commit -S -m "Merge PR N: ... (squash)"
 git push origin main
@@ -55,7 +55,7 @@ run again.
 
 ## Step 4: the signed tag
 
-```
+```sh
 git tag -s v0.1.0 -m v0.1.0
 git push origin v0.1.0
 ```
@@ -78,7 +78,7 @@ make it installable.
 
 ## Step 5: rebuild, compare, sign
 
-```
+```sh
 release/sign-release.sh v0.1.0 "$(git config user.signingkey)"
 ```
 
@@ -119,14 +119,14 @@ For the record:
 To check the hardware signature, with OpenSSH 8.2 or later and
 `release/release_signers` from the repository:
 
-```
+```sh
 ssh-keygen -Y verify -f release_signers -I aiaiowe-root-1 \
   -n aiaiowe-release -s SHA256SUMS.sig < SHA256SUMS
 ```
 
 To check that CI built the same bytes, using the Sigstore bundle:
 
-```
+```sh
 cosign verify-blob --bundle SHA256SUMS.sigstore.json \
   --certificate-identity-regexp '^https://github.com/aiaiowe/sensor/.github/workflows/release.yml@refs/tags/v' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \

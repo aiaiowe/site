@@ -1,0 +1,5 @@
+{{- /* JSON in the colours jq prints: names in blue, text in green. */ -}}
+{{- $t := replace (.Inner | htmlEscape) "&#34;" `"` -}}
+{{- $t = replaceRE `"([^"\n]*)"(\s*:)` `<span class=t-key>&#34;$1&#34;</span>$2` $t -}}
+{{- $t = replaceRE `"([^"\n]*)"` `<span class=t-str>&#34;$1&#34;</span>` $t -}}
+<div class="win json"><pre><code>{{ $t | safeHTML }}</code></pre></div>

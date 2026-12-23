@@ -65,7 +65,7 @@ print(f"whole day searched in {time.perf_counter() - start:.2f} s")
 
 We ran it:
 
-```
+```term
 found it: 03:13:37
 whole day searched in 0.70 s
 ```
@@ -123,7 +123,7 @@ frozen feed gets noticed.
 
 The timings are public, one line per run, misses included:
 
-```
+```sh
 curl -s https://feed.aiaiowe.uk/community/metrics/timing.jsonl | grep '"win":true'
 ```
 

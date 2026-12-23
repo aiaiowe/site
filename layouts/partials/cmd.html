@@ -1,0 +1,13 @@
+{{- /* Commands to copy, drawn as a terminal window. The prompt is added by
+CSS, so it is never copied. A line that continues the one before (after a
+backslash, or indented) gets no prompt. */ -}}
+{{- $prev := "" -}}{{- $out := slice -}}
+{{- range split (strings.TrimRight "\n" .) "\n" -}}
+  {{- if or (strings.HasSuffix $prev `\`) (hasPrefix . " ") (eq . "") -}}
+    {{- $out = $out | append (htmlEscape .) -}}
+  {{- else -}}
+    {{- $out = $out | append (printf `<span class="t-cmd">%s</span>` (htmlEscape .)) -}}
+  {{- end -}}
+  {{- $prev = . -}}
+{{- end -}}
+<div class="win cmd"><pre><code>{{ delimit $out "\n" | safeHTML }}</code></pre></div>

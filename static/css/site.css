@@ -1,8 +1,12 @@
+@font-face { font-family: "JetBrains Mono"; src: url(/fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url(/fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
 /* AIAIOWE interim brand. Colours: ink #0f2a3d, signal teal #0f766e
-   (#5fd3c3 on dark), paper #fafaf7. System fonts only: no remote resources. */
+   (#5fd3c3 on dark), paper #fafaf7. Fonts: the system's for text, our own copy
+   of JetBrains Mono (static/fonts) for code. No remote resources. */
 :root {
   --ink: #0f2a3d; --fg: #1c2330; --muted: #5b6573; --bg: #fafaf7; --panel: #ffffff;
   --accent: #0f766e; --accent-soft: #e3f4f1; --rule: #e4e6e3; --on-ink: #e9f1f5; --signal: #5fd3c3;
+  --term: #14171d; --term-bar: #22262f; --term-fg: #dfe2e8; --term-rule: #2f3541;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -19,8 +23,9 @@ img { display: inline-block; vertical-align: middle; }
 h1, h2, h3 { color: var(--fg); line-height: 1.2; letter-spacing: -.01em; }
 h1 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); }
 h2 { font-size: 1.35rem; margin-top: 2.2rem; }
-code, pre { font: .88em/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-pre { overflow-x: auto; padding: .8rem 1rem; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; }
+code, pre { font: .84em/1.6 "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-ligatures: none; }
+pre { overflow-x: auto; padding: .9rem 1.1rem; background: var(--term); color: var(--term-fg); border: 1px solid var(--term-rule); border-radius: 10px; }
+pre code { font-size: 1em; }
 :not(pre) > code { background: var(--accent-soft); padding: .05em .3em; border-radius: 4px; word-break: break-word; }
 
 /* Header */
@@ -164,9 +169,21 @@ footer.site code { word-break: break-all; background: transparent; color: var(--
   header.site nav a:last-child { margin-right: 0; }
 }
 
-/* Terminal output (```term blocks): dark in both themes, like a terminal.
-   The classes are the sensor's own colours, internal/notice/notice.go. */
-pre.term { background: #17191e; color: #dfe2e8; border-color: #2b3038; }
+/* Terminal windows: ```sh, ```term and ```json blocks, dark in both themes.
+   Long lines wrap, as they do in a terminal. */
+.win { margin: 1.1rem 0; border: 1px solid var(--term-rule); border-radius: 10px; overflow: hidden; background: var(--term); box-shadow: 0 6px 18px rgb(15 23 32 / .16); }
+.win pre { margin: 0; border: 0; border-radius: 0; background: none; font-size: .79em; white-space: pre-wrap; overflow-wrap: anywhere; }
+.win.cmd::before, .win.term::before { content: ""; display: block; height: 1.7rem; background: radial-gradient(circle at 1.15rem 50%, #ff5f57 .32rem, transparent .36rem), radial-gradient(circle at 2.25rem 50%, #febc2e .32rem, transparent .36rem), radial-gradient(circle at 3.35rem 50%, #28c840 .32rem, transparent .36rem), var(--term-bar); }
+.t-cmd::before { content: "$ "; color: var(--signal); font-weight: 700; }
+/* Output straight after its command: one window. */
+@supports selector(:has(a)) {
+  .win.cmd:has(+ .win) { margin-bottom: 0; border-bottom: 0; border-radius: 10px 10px 0 0; box-shadow: none; }
+  .win.cmd:has(+ .win) pre { padding-bottom: 0; }
+  .win.cmd + .win { margin-top: 0; border-top: 0; border-radius: 0 0 10px 10px; }
+  .win.cmd + .win::before { display: none; }
+  .win.cmd + .win pre { padding-top: .3rem; }
+}
+/* The sensor's own colours, internal/notice/notice.go. */
 .t-bold { font-weight: 700; color: #fff; }
 .t-dim { color: #9aa1ac; }
 .t-bad { font-weight: 700; color: #ff6b68; }
@@ -175,6 +192,10 @@ pre.term { background: #17191e; color: #dfe2e8; border-color: #2b3038; }
 .t-bad-tag { font-weight: 700; background: #c92a2a; color: #fff; }
 .t-warn-tag { font-weight: 700; background: #d9a514; color: #000; }
 .t-good-tag { font-weight: 700; background: #37b24d; color: #000; }
+.t-prompt { color: var(--signal); font-weight: 700; }
+.t-key { font-weight: 700; color: #7aa7ff; }   /* and the ones jq prints */
+.t-str { color: #8fd18b; }
 @media print {
-  pre.term, pre.term span { background: none; color: #000; }
+  pre, pre span, .win { background: none; color: #000; box-shadow: none; }
+  .win::before { display: none !important; }
 }

@@ -37,7 +37,7 @@ Change one and every later link stops fitting.
 aiaiowe-sensor verify-evidence ~/.aiaiowe/evidence.jsonl
 ```
 
-```
+```term
 ok: 7 records, chain intact
 ```
 
@@ -46,14 +46,17 @@ Don't take our word for it. Change one word in a copy and test that:
 ```sh
 sed 's/project-falcon/project-eagle/' ~/.aiaiowe/evidence.jsonl > /tmp/copy.jsonl
 aiaiowe-sensor verify-evidence /tmp/copy.jsonl
-rm /tmp/copy.jsonl
 ```
 
-```
+```term
 aiaiowe-sensor: chain broken after 1 good records: record 2: hash mismatch
 ```
 
-Use a word that is really in your log, or nothing will change.
+Use a word that is really in your log, or nothing will change. Then delete the copy:
+
+```sh
+rm /tmp/copy.jsonl
+```
 
 ## Why a chain is not enough
 
