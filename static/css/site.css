@@ -65,6 +65,7 @@ header.site nav a:hover, header.site nav a[aria-current] { color: var(--signal);
 .postcards time { color: var(--muted); font-size: .85rem; }
 .postcards strong { font-size: 1.12rem; color: var(--fg); }
 .postcards span { color: var(--muted); }
+.postcards .state { color: var(--accent); font-size: .85rem; font-style: normal; font-weight: 600; }
 
 /* Verify */
 .verify { margin-top: 3.5rem; }
@@ -153,6 +154,14 @@ footer.site code { word-break: break-all; background: transparent; color: var(--
   .post tr { display: block; border-bottom: 1px solid var(--rule); padding: .5rem 0; }
   .post th, .post td { display: block; border: 0; padding: .15rem 0; }
   .post td:first-child { font-weight: 600; }
+  /* Tables whose columns mean nothing without their headings stay tables. */
+  .post.keep-tables table { font-size: .85rem; }
+  .post.keep-tables thead { display: table-header-group; }
+  .post.keep-tables tr { display: table-row; }
+  .post.keep-tables th, .post.keep-tables td { display: table-cell; padding: .4rem .3rem; border-bottom: 1px solid var(--rule); }
+  header.site .bar { padding-top: .6rem; padding-bottom: .6rem; gap: .4rem 1rem; }
+  header.site nav a { margin-left: 0; margin-right: .7rem; font-size: .92rem; }
+  header.site nav a:last-child { margin-right: 0; }
 }
 
 /* Terminal output (```term blocks): dark in both themes, like a terminal.

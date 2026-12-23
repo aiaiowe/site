@@ -1,0 +1,11 @@
+# The groups on the Guides page, in order, and the labels for `state`.
+groups:
+  - id: start
+    title: Start here
+  - id: how
+    title: How it works, and why you can check it
+  - id: team
+    title: For teams
+states:
+  now: Works today
+  hosted: Needs the hosted service, which isn't open yet

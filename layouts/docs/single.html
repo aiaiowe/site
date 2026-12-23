@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{- $state := index hugo.Data.docs.states .Params.state }}
+{{- if not $state }}{{ errorf "%s: state must be one of those in data/docs.yaml" .File.Path }}{{ end }}
+{{- if not (where hugo.Data.docs.groups "id" .Params.group) }}{{ errorf "%s: group must be one of those in data/docs.yaml" .File.Path }}{{ end }}
+<article class="wrap narrow post{{ if .Params.keepTables }} keep-tables{{ end }}">
+  <p class="crumb"><a href="/docs/">← Guides</a></p>
+  <h1>{{ .Title }}</h1>
+  <p class="meta">{{ $state }}</p>
+  {{ .Content }}
+  {{- /* The same order as on the Guides page: group by group, then weight. */}}
+  {{- $pages := (site.GetPage "/docs").RegularPages.ByWeight }}
+  {{- $all := slice }}
+  {{- range hugo.Data.docs.groups }}
+  {{- range where $pages "Params.group" .id }}{{ $all = $all | append . }}{{ end }}
+  {{- end }}
+  {{- $at := 0 }}
+  {{- range $i, $p := $all }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $at = $i }}{{ end }}{{ end }}
+  <nav class="pager" aria-label="More guides">
+    {{- if gt $at 0 }}{{ with index $all (sub $at 1) }}<a href="{{ .RelPermalink }}">← {{ .LinkTitle }}</a>{{ end }}{{ end }}
+    {{- if lt (add $at 1) (len $all) }}{{ with index $all (add $at 1) }}<a class="next" href="{{ .RelPermalink }}">{{ .LinkTitle }} →</a>{{ end }}{{ end }}
+  </nav>
+</article>
+{{ end }}
