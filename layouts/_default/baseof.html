@@ -27,6 +27,7 @@
     </nav>
   </div>
 </header>
+{{ if not .IsHome }}{{ partial "about.html" . }}{{ end }}
 <main>
 {{ block "main" . }}{{ end }}
 </main>

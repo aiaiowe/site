@@ -30,10 +30,19 @@ header.site { background: var(--ink); color: var(--on-ink); }
 header.site nav a { color: var(--on-ink); text-decoration: none; margin-left: 1.4rem; font-weight: 500; }
 header.site nav a:hover, header.site nav a[aria-current] { color: var(--signal); }
 
+/* Who we are: one line under the header, opens to the full paragraph */
+.about { background: var(--accent-soft); border-bottom: 1px solid var(--rule); font-size: .92rem; }
+.about > summary { cursor: pointer; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 1.4rem; padding-top: .55rem; padding-bottom: .55rem; list-style: none; }
+.about > summary::-webkit-details-marker { display: none; }
+.about .more { color: var(--accent); font-weight: 600; white-space: nowrap; }
+.about .more::after { content: " +"; }
+.about[open] .more::after { content: " \2212"; }
+.about p { max-width: 46rem; margin: 0; padding-bottom: 1rem; }
+
 /* Hero */
 .hero { background: var(--ink); color: var(--on-ink); padding: 3.5rem 0 4.5rem; border-bottom: 4px solid var(--signal); }
 .hero h1 { color: #fff; font-size: clamp(2.1rem, 5vw, 3.4rem); max-width: 18ch; margin: .3rem 0 1rem; }
-.hero .lede { font-size: 1.2rem; max-width: 40rem; color: var(--on-ink); }
+.hero .lede { font-size: 1.08rem; max-width: 46rem; color: var(--on-ink); }
 .eyebrow { color: var(--signal); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; margin: 0; }
 .eyebrow a { color: inherit; }
 .cta { margin-top: 2rem; display: flex; gap: .8rem; flex-wrap: wrap; }
@@ -60,7 +69,7 @@ header.site nav a:hover, header.site nav a[aria-current] { color: var(--signal);
 /* Verify */
 .verify { margin-top: 3.5rem; }
 .checks { display: grid; grid-template-columns: 1fr; gap: 1.2rem; }
-.checks > div { background: var(--accent-soft); border-radius: 12px; padding: 1.2rem 1.3rem; }
+.checks > div { min-width: 0; background: var(--accent-soft); border-radius: 12px; padding: 1.2rem 1.3rem; }
 .checks h3 { margin: 0 0 .3rem; font-size: 1.05rem; }
 .checks pre { margin-bottom: 0; }
 

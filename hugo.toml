@@ -40,9 +40,8 @@ buildExpired = false
 
 [params]
   tagline = "Security and evidence for AI coding agents"
-  description = "AIAIOWE is building security and compliance tooling for small regulated firms that use AI coding agents, in the open."
+  description = "AIAIOWE is building security and compliance tooling for anyone who uses AI coding agents, in the open."
   headline = "Let your team use AI coding agents. Keep the evidence."
-  lede = "AIAIOWE watches what coding agents do, stops the dangerous parts, and keeps a record your auditor can trust. Your prompts and code never leave your machines."
 
 [[menus.main]]
   name = "Build log"
