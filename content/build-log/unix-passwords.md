@@ -18,27 +18,27 @@ itself.
 ## A lock for each user
 
 MIT's Compatible Time-Sharing System, CTSS, let many people share one very
-expensive computer. Each had private files, so each needed a lock. Fernando
-Corbató, who led the project, later called a password
-["a very straightforward solution"](https://gizmodo.com/the-world-s-first-computer-password-it-was-useless-too-5879856).
-It is often called the first computer password. Corbató himself wondered
-whether IBM's Sabre airline system got there earlier, and IBM wasn't sure.
+expensive computer. Each had private files, so each needed a lock: a password.
+It is often called the first computer password.
 
-The passwords sat in a file, as typed. In 1962, by
-[his own later account](https://gizmodo.com/the-world-s-first-computer-password-it-was-useless-too-5879856),
-a researcher named Allan Scherr wanted more than his four hours a week on the
-machine. He put in a punched card asking for the password file to be printed,
-and collected it the next morning.
+The passwords sat in a file called `UACCNT.SECRET`, and it did not stay
+secret. A PhD student named Allan Scherr had been given about four hours of
+machine time a semester, and his simulations needed far more. In 1962, by
+[his own later account](https://history.computer.org/pubs/2011-06-ctss.pdf)
+(page 36), he put in a punched card one Friday night asking for the password
+file to be printed. Early on Saturday he took the listing out of the filing
+cabinet.
 
-Then came the famous one. The CTSS editor used the same temporary file name
-for everyone, on the assumption that only one person would be editing in a
-directory at a time. Two people did. The files were swapped, and the password
+Then came the famous one. CTSS allowed one person at a time to work in a
+directory. Fernando Corbató, who led the project, let his system programmers
+talk him into an exception for the system directory. They promised to be
+careful. But the text editor still used the same temporary file name for
+everyone. Two of them edited at once, the files were swapped, and the password
 file became the message of the day.
-[Corbató told the story](https://fermatslibrary.com/s/on-building-systems-that-will-fail) in his Turing
-Award lecture as an example of an old assumption that everyone had forgotten.
-A user called Bill Mathews saw the passwords coming out and
-[crashed the machine on purpose](https://history.computer.org/pubs/2011-06-ctss.pdf)
-to stop it.
+[Corbató told the story](https://fermatslibrary.com/s/on-building-systems-that-will-fail)
+in his Turing Award lecture as an example of an early assumption being
+forgotten. Robert Morris, who comes into this story shortly, was logged in at
+the time.
 
 ## Unix starts with a locked box
 
@@ -62,9 +62,10 @@ That idea was not born at Bell Labs. Morris and Thompson credit a 1968 book by
 Maurice Wilkes of Cambridge. Doug McIlroy, their Bell Labs colleague,
 [wrote](https://mcilroy.cs.dartmouth.edu/reader.pdf) that "from Cambridge,
 England, came the idea of password encryption that went into v3", the third
-edition of Unix, from 1973. The Computer
-Conservation Society's history of Titan, the Cambridge machine,
-[credits Roger Needham](http://www.cs.man.ac.uk/CCS/res/res44.htm).
+edition of Unix, from 1973. The IEEE
+Computer Society's history pages
+[credit Roger Needham](https://history.computer.org/pioneers/needham.html),
+who worked on Cambridge's Titan computer.
 
 ## A war machine, then a slower one
 
@@ -113,13 +114,15 @@ are checked:
    beside the result. Two people with the same password no longer look the
    same, and a dictionary scrambled in advance has to be made 4,096 times over.
    Salt does not make one person's weak password any stronger, and the paper
-   says so.
+   says so. (The random number came from the clock. We have
+   [views on that](/build-log/timestamp-lottery/), but salt is not a secret, so
+   it does no harm here.)
 3. **Say no at the same speed.** Early on, login only did the slow work if the
    user name was real, so a wrong name was refused about half a second sooner.
    That told a stranger which names existed. The fix was to do the work every
    time.
 
-They also published the whole design and invited people to attack it.
+They also made the whole design public and invited people to attack it.
 
 ## Back in the box
 
@@ -134,8 +137,10 @@ on the machines it reached and guessed its way through it, with a list of 432
 favourite passwords and a scrambling routine nine times faster than the
 standard one. Its author was the son of Robert Morris.
 
-By then the hashes were already going back behind a lock.
-[Notes posted that same month](https://groups.google.com/group/alt.sources/msg/cd6b178f686ad221)
+Morris and Thompson had seen this coming. Their 1979 paper says it is "worth
+some effort to conceal even the encrypted passwords", and by 1988 the hashes
+were going back behind a lock.
+[Notes posted in the month of the worm](https://groups.google.com/group/alt.sources/msg/cd6b178f686ad221)
 describe a separate file in AT&T's System V Release 3.2, `/etc/shadow`,
 readable only by root. After 17 years the file was, naturally, inaccessible to
 anyone but the super-user. This time it was scrambled as well.
@@ -144,8 +149,7 @@ anyone but the super-user. This time it was scrambled as well.
 
 In 2014 a developer found an old password file in a dump of the BSD source,
 with [the hashes of many of the Unix pioneers in it](https://leahneukirchen.org/blog/archive/2019/10/ken-thompson-s-unix-password.html).
-[Twenty were cracked. Five held out](https://www.theregister.com/2019/10/09/ken_thompsons_old_unix_password_cracked/),
-Ken Thompson's among them. In 2019 somebody finally got it,
+Many were weak and fell quickly. Ken Thompson's did not. In 2019 somebody finally got it,
 after [more than four days](https://www.tuhs.org/pipermail/tuhs/2019-October/018917.html)
 on a graphics card trying around 930 million guesses a second.
 
@@ -160,7 +164,8 @@ characters are the salt. The rest is a chess opening, pawn to queen four, from
 a man who also built champion chess computers. (Some newer systems have
 dropped this old scheme, so you may get nothing back.)
 
-He offered his congratulations.
+Thompson's whole reply was one word:
+["congrats."](https://www.tuhs.org/pipermail/tuhs/2019-October/018921.html)
 Not everyone was amused: one old colleague called the exercise
 ["distasteful"](https://www.tuhs.org/pipermail/tuhs/2019-October/018930.html).
 
@@ -168,9 +173,10 @@ Not everyone was amused: one old colleague called the exercise
 
 | The question | What the record says |
 | --- | --- |
-| When did CTSS print everyone's password? | Morris and Thompson say the early 1960s. Corbató gives no date. Tom Van Vleck, who had to change the passwords afterwards, has written both [1965, at 4 PM](https://www.multicians.org/security.html), and [1966, at 5 PM](https://history.computer.org/pubs/2011-06-ctss.pdf). He is sure it was a Friday |
+| When did CTSS print everyone's password? | Morris and Thompson say "the early 60s". Corbató gives no date. Tom Van Vleck, who had to change the passwords afterwards, has written both [1965, at 4 PM](https://www.multicians.org/security.html), and [1966, at 5 PM](https://history.computer.org/pubs/2011-06-ctss.pdf). He is sure it was a Friday |
 | Who first thought of storing only the scrambled password? | Bell Labs credits Cambridge. Van Vleck says the CTSS accident was the source of the idea. Both could be true |
-| Was CTSS first with passwords? | Probably. Nobody has proved it |
+| How was it stopped? | Van Vleck says a user, Bill Mathews, saw the passwords coming out and crashed the machine on purpose. Corbató says it ran for 15 or 20 minutes until a user rang the administrator |
+| Was CTSS first with passwords? | It is often said. We found no proof |
 | Did Scherr really print the file? | We have only his word, given decades later |
 
 ## Where the road goes
