@@ -91,7 +91,8 @@ opinion on any of these:
 
 The sensor's own decision took a median of 88 microseconds across the first
 44 requests we sent, and 278 at worst. Today's version reads commands more
-closely and takes about 200, with 391 at worst. You will not notice it.
+closely: a median of under 200, and never over 400 on a quiet machine. You will
+not notice it.
 
 ## The alert
 
@@ -165,12 +166,12 @@ rights and files leaving your machine now go to a human first.
 
 Then we put it on our own machine, and within three hours it had
 [wrongly stopped our own agent twice](/build-log/our-own-guard-stopped-us/).
-We fixed those too. In version 0.7.1 the test suite holds 304 attacks that
+We fixed those too. In version 0.7.2 the test suite holds 304 attacks that
 must be caught and 167 everyday commands that must be left alone. We chose
 both lists, so treat that as a floor, not a score.
 
 Before publishing, we ran every command in this post again, against the
-released v0.7.1 Linux binary. Everything in the first two tables is still
+released v0.7.2 Linux binary. Everything in the first two tables is still
 caught, and everything in the list of commands it left alone still passes.
 One thing is kinder: when you say yes to a new host, it
 [remembers](https://github.com/aiaiowe/sensor/blob/main/docs/known-hosts.md),
@@ -229,14 +230,15 @@ before 0.7.1 had two faults:
   often let it pass without a question. A stray quote on the last line was
   enough to get a disguised `rm -rf ~` through.
 
-Both are fixed in
-[version 0.7.1](https://github.com/aiaiowe/sensor/releases/tag/v0.7.1). **If
-you run an older one, update now.** The details are in our
+Version 0.7.1 fixed both, and
+[version 0.7.2](https://github.com/aiaiowe/sensor/releases/tag/v0.7.2) sees
+through more disguises. **If you run anything older, update to 0.7.2 now.**
+The details of the two faults are in our
 [security advisory](https://github.com/aiaiowe/sensor/security/advisories/GHSA-vh3j-xhmc-w3vq).
 
-The same `curl` now names the website
-once, and a command the sensor can't read to the end is never waved through:
-it asks you, or blocks it. That means a few more questions than before.
+The same `curl` now names the website once. A command the sensor can't read to
+the end is never waved through: it asks you, or blocks it. That means a few
+more questions than before.
 
 It does not mean every disguise is caught. Other ways to disguise a command
 remain, and we keep closing them.
@@ -273,7 +275,7 @@ the gap is recorded when the sensor comes back.
 
 ## Try it yourself, safely
 
-With [sensor](https://github.com/aiaiowe/sensor) v0.7.1 or later installed,
+With [sensor](https://github.com/aiaiowe/sensor) v0.7.2 or later installed,
 one command asks for a verdict on `echo rm -rf ~`, shows the block and lists
 your most recent ones. It runs nothing:
 
