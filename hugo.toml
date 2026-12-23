@@ -46,6 +46,10 @@ buildExpired = false
   headline = "Let your team use AI coding agents. Keep the evidence."
 
 [[menus.main]]
+  name = "Guides"
+  pageRef = "/docs"
+  weight = 5
+[[menus.main]]
   name = "Build log"
   pageRef = "/build-log"
   weight = 10

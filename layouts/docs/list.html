@@ -1,0 +1,23 @@
+{{ define "main" }}
+<div class="wrap narrow">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  {{- $pages := .RegularPages.ByWeight }}
+  {{- range hugo.Data.docs.groups }}
+  <h2>{{ .title }}</h2>
+  <ol class="postcards">
+    {{- range where $pages "Params.group" .id }}
+    <li>
+      <a href="{{ .RelPermalink }}">
+        <strong>{{ .Title }}</strong>
+        <span>{{ .Description }}</span>
+        {{- if ne .Params.state "now" }}
+        <em class="state">{{ index hugo.Data.docs.states .Params.state }}</em>
+        {{- end }}
+      </a>
+    </li>
+    {{- end }}
+  </ol>
+  {{- end }}
+</div>
+{{ end }}
