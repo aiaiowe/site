@@ -109,6 +109,14 @@
         Not yet. An external penetration test and a cryptography review are
         gates we must pass before the first external customer, and before we
         describe the evidence vault as tamper-proof.
+    - q: What faults have you found in your own product?
+      a: >-
+        We list them, with the version that fixed each one, in the
+        [threat model](https://github.com/aiaiowe/sensor/blob/main/docs/threat-model.md#7-found-and-fixed):
+        gaps that let something through, and false alarms that stopped honest
+        work. The serious ones also have a
+        [security advisory](https://github.com/aiaiowe/sensor/security/advisories).
+        A gap with no fix yet may be missing until the fix is out.
     - q: What are your biggest known risks?
       a: >-
         They are ranked in public in the

@@ -2,8 +2,10 @@
 title: "Security and vulnerability disclosure"
 ---
 
-We publish our whole security design, including the risks we have not
-closed yet: the [threat model](https://github.com/aiaiowe/sensor/blob/main/docs/threat-model.md),
+We publish our whole security design, the risks we accept and
+[the faults we found and fixed](https://github.com/aiaiowe/sensor/blob/main/docs/threat-model.md#7-found-and-fixed).
+If we know of a gap with no fix yet, we may hold it back until the fix is
+out. Start with the [threat model](https://github.com/aiaiowe/sensor/blob/main/docs/threat-model.md),
 the [trust center](/trust/) and the [risk register](/trust/risks/). If you
 find a hole in any of it, we want to hear about it.
 
