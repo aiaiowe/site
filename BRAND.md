@@ -1,25 +1,34 @@
-# Interim brand
+# House style
 
-This is a placeholder until the designer's logo arrives. The look should stay calm, transparent and trustworthy: no padlocks, shields or neon.
+Solarized, light and dark, set in the Go fonts. The look should stay calm, transparent and trustworthy: no padlocks, shields or neon. Structure comes from type, space and thin rules, not from boxes and shadows.
 
 ## Mark
 
-`static/img/mark.svg` (also used as `static/favicon.svg`) shows three linked nodes forming an "A". They stand for a chain of evidence: each record is linked to the one before it. The mark reads at 16 px.
-
-**To swap in the final logo:** replace both SVG files and keep the same file names. If the new mark has its own background, remove the 32 px ink tile.
+`static/img/mark.svg` (also used as `static/favicon.svg`) shows three linked nodes forming an "A". They stand for a chain of evidence: each record is linked to the one before it. The mark reads at 16 px. It keeps its own ink (`#0f2a3d`) and teal (`#5fd3c3`).
 
 ## Colours
 
-| Role | Light | Dark | Use |
+[Solarized](https://ethanschoonover.com/solarized/), by Ethan Schoonover. The page follows the reader's system setting. Solarized's own text colours miss WCAG AA (4.5:1) on its own backgrounds: base00 on base3 is 4.1:1, and blue on base3 is 3.4:1. We keep its backgrounds and hues, and move the text colours along in lightness until they pass on both the page and the panel.
+
+| Role | Light | Dark | Lowest contrast (light, dark) |
 | --- | --- | --- | --- |
-| Ink | `#0f2a3d` | `#0f2a3d` | Header, hero, footer |
-| Signal teal | `#5fd3c3` | `#5fd3c3` | Accents on ink, primary button |
-| Accent | `#0f766e` | `#5fd3c3` | Links and card rules on paper (5.4:1 on white) |
-| Paper | `#fafaf7` | `#0b1620` | Page background |
+| Page | `#fdf6e3` base3 | `#002b36` base03 | |
+| Panel | `#eee8d5` base2 | `#073642` base02 | |
+| Headings | `#073642` base02 | `#eee8d5` base2 | 10.6, 10.6 |
+| Text | `#2f464e` | `#bcc6c4` | 8.1, 7.4 |
+| Muted text | `#4d626a` | `#a0adad` | 5.2, 5.6 |
+| Links and main button | `#1c6aa3` | `#5fb0e8` | 4.7, 5.5 |
+| Current page, status | `#17736c` | `#3fb8ae` | 4.6, 5.4 |
+
+Terminal blocks are Solarized dark in both themes. They use the sensor's real colour codes, shown as a terminal with a Solarized palette shows them, with red lightened to pass AA.
 
 ## Type
 
-Only system fonts are used (`system-ui`), because the CSP and the no-remote-resources rule mean no web fonts. The wordmark is set in HTML, at weight 800 with 0.14em letter-spacing.
+Text is Go and code is Go Mono, by Bigelow & Holmes for the Go project. We serve our own copies from `static/fonts`, with the licence beside them. `scripts/build-fonts.sh` rebuilds them from the versions pinned in `scripts/fonts.lock`.
+
+## Easter eggs
+
+They are welcome if they work without scripts, are never in the way, and never touch a security claim. Nothing that looks like sensor output may be made up.
 
 ## Rules the build enforces
 

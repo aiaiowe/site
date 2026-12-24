@@ -1,19 +1,37 @@
 {{ define "main" }}
-<section class="hero">
-  <div class="wrap">
+{{- /* The sample is cut from the published post, so there is one copy of it. */ -}}
+{{- $post := site.GetPage "/build-log/we-tried-to-delete-our-home-folder" -}}
+{{- $blocks := findRESubmatch "(?s)```term\n(\\\\e\\[1;37;41m BLOCKED .*?)\n```" $post.RawContent 1 -}}
+{{- if not $blocks }}{{ errorf "home page: no BLOCKED sample found in the demo post" }}{{ end -}}
+<section class="wrap hero">
+  <div>
     <p class="eyebrow"><a href="https://github.com/aiaiowe/sensor/releases/latest">Latest sensor release</a> · built in the open</p>
     <h1>{{ site.Params.headline }}</h1>
-    <p class="lede">{{ hugo.Data.about.paragraph }}</p>
+    <p class="lede">{{ hugo.Data.about.line }}</p>
     <p class="cta">
       <a class="btn primary" href="/build-log/">Read the build log</a>
       <a class="btn" href="https://github.com/aiaiowe/sensor">See the code</a>
     </p>
   </div>
+  <figure class="sample">
+    {{- /* Undo the sensor's own line wrapping, so that it wraps to this window. */}}
+    {{- $text := replaceRE `\n {9}(\S)` " $1" (index (index $blocks 0) 1) }}
+    {{- $lines := slice }}
+    {{- range split (partial "term.html" $text) "\n" }}
+    {{- $lines = $lines | append (replaceRE `^(<div.*<code>)?(.*?)(</code>.*)?$` `$1<span class="t-line">$2</span>$3` .) }}
+    {{- end }}
+    {{ delimit $lines "" | safeHTML }}
+    <figcaption>Real sensor output, from the post <a href="{{ $post.RelPermalink }}">{{ $post.Title }}</a>.</figcaption>
+  </figure>
+</section>
+
+<section class="who" aria-label="Who we are">
+  <div class="wrap"><p>{{ hugo.Data.about.paragraph }}</p></div>
 </section>
 
 <section class="wrap pillars" aria-label="What it does">
   {{- range hugo.Data.home.pillars }}
-  <div class="card">
+  <div>
     <h2>{{ .title }}</h2>
     <p>{{ .body }}</p>
   </div>

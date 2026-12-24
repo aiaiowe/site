@@ -1,0 +1,8 @@
+# The Go fonts, by Bigelow & Holmes, from the Go project's x/image module.
+# GOFONT_SUM is the module hash that the public Go checksum database
+# (sum.golang.org) records; the go command checks it as well.
+GOFONT_MODULE=golang.org/x/image
+GOFONT_VERSION=v0.49.0
+GOFONT_SUM=h1:Qtqdy1fMtVp/Lg1555q6Xv/m6KmImY62ehi5b+qsbxI=
+FONTTOOLS_VERSION=4.69.1
+BROTLI_VERSION=1.2.1
