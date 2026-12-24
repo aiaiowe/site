@@ -27,8 +27,8 @@ single party, can turn source code into an installable release on its own.
 ## The rule: humans sign, agents prepare
 
 Every change in this project is written on a branch, often by Claude, and
-checked by CI. None of it reaches `main` until our founder squash-merges it
-himself and signs the commit with a hardware key: PIN, then a touch. The
+checked by CI. None of it reaches `main` until a human squash-merges it
+by hand and signs the commit with a hardware key: PIN, then a touch. The
 agent's own signing key is allowed on branches and nowhere else.
 
 The same rule now covers releases. Here is what happened, in order.
@@ -82,7 +82,7 @@ make it installable.
 release/sign-release.sh v0.1.0 "$(git config user.signingkey)"
 ```
 
-On the founder's Mac, the script downloads the draft, checks the tag
+On our own Mac, the script downloads the draft, checks the tag
 signature again, and rebuilds the tagged commit in a clean worktree. It
 compares its own `SHA256SUMS` with CI's and stops if they differ by a
 single byte. Only then does it ask the hardware key to sign, with

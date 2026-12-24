@@ -9,10 +9,11 @@ Essentials Plus. **We hold no certificates.** Everything here is our own
 self-assessment: we say a control *maps to* a framework, never that we are
 compliant.
 
-We are a pre-release, one-founder company, so most controls are not in place
-yet. We show those gaps rather than hide them. Where a control is in place,
-it links to evidence you can open or run yourself, usually code, a CI job or
-a signature you can check from the [front page](/#verify).
+We are a pre-release company of one person working with AI agents, so most
+controls are not in place yet. We show those gaps rather than hide them.
+Where a control is in place, it links to evidence you can open or run
+yourself, usually code, a CI job or a signature you can check from the
+[front page](/#verify).
 
 ## Scope
 
@@ -24,7 +25,7 @@ This assessment covers how we build and ship AIAIOWE:
   [key registry](https://github.com/aiaiowe/trust);
 - the cloud services we use to do that (code hosting and CI, website hosting,
   and the AI coding service our agents run on);
-- the founder's devices and hardware signing keys.
+- our own devices and hardware signing keys.
 
 The SaaS that will receive customer signals is not built, so it is out of
 scope until it is.

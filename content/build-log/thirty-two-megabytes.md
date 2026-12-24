@@ -39,7 +39,7 @@ The sensor has real power over your agents. If a feed could say "allow",
 whoever controlled a single entry could borrow that power to wave through
 something your own policy blocks. Security people have a name for a program
 tricked into lending its authority: a confused deputy. It is one of our
-founder's favourite half-forgotten ideas, and nearly every attack on AI
+favourite half-forgotten ideas, and nearly every attack on AI
 agents is one. We wrote it up separately:
 [There are no new attacks, only new deputies](/build-log/no-new-attacks/).
 
@@ -101,7 +101,7 @@ it is.
 A feed you cannot verify is just another attack surface. So ours is signed
 in layers:
 
-1. **A hardware root.** A founder's YubiKey, needing a PIN and a touch,
+1. **A hardware root.** Our YubiKey, needing a PIN and a touch,
    signs a short delegation once a year. It names the keys allowed to sign
    feeds and timestamps, and nothing else.
 2. **Online keys that cannot leave their vault.** The feed key and the

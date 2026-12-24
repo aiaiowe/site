@@ -27,8 +27,8 @@ could do with it. Do not open a public issue.
 * Keep you informed, and agree a disclosure date with you. Our default is
   90 days from your report, or sooner once a fix ships.
 * Credit you in the advisory, if you wish.
-* We are a very small team. We say so plainly rather than promise response
-  times we cannot keep.
+* We are very small: [one person, working with AI agents](/trust/questions/).
+  We say so plainly rather than promise response times we cannot keep.
 
 There is no paid bug bounty yet.
 

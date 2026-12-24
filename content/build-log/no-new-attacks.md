@@ -11,7 +11,7 @@ Tool poisoning. Agent hijacking. The names are new. The trick is from 1988.
 This is the first in an occasional series on the security classics: old,
 short, half-forgotten papers that explain today's problems better than most
 of what has been written about AI security this year. We start with one of
-our founder's favourites.
+our favourites.
 
 ## The confused deputy
 

@@ -210,7 +210,7 @@ person:
 
 ![The question in Claude Code. HOST: ifconfig.me; and ifconfig.me. You have not approved them. Yes: allow this call only. No: stop. Do you want to proceed? 1. Yes. 2. No.](/img/host-check-prompt.png)
 
-*The question that came with it. The founder said Yes.*
+*The question that came with it. We said Yes.*
 
 Both pictures are from an older version. Look at the host line again.
 It names one website twice, the first time with a stray semicolon. The sensor

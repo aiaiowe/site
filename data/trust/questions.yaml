@@ -18,7 +18,7 @@
         external customer data is processed today.
     - q: Who is behind AIAIOWE, and how big is the team?
       a: >-
-        A single founder, building with AI coding agents. A one-person
+        One person, building with AI coding agents. A one-person
         company has concentration risk: one person can release, and one
         person's absence slows incident response. We record this as an
         accepted risk ([threat model](https://github.com/aiaiowe/sensor/blob/main/docs/threat-model.md),
