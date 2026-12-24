@@ -12,8 +12,7 @@ compliant.
 We are a pre-release company of one person working with AI agents, so most
 controls are not in place yet. We show those gaps rather than hide them.
 Where a control is in place, it links to evidence you can open or run
-yourself, usually code, a CI job or a signature you can check from the
-[front page](/#verify).
+yourself, usually code, a CI job or a signature [you can check](/check/).
 
 ## Scope
 

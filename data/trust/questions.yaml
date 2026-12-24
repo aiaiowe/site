@@ -83,7 +83,7 @@
       a: >-
         Only hardware-held keys that need a PIN and a touch can accept work
         onto main, and anyone can check every commit back to a pinned genesis
-        commit without trusting GitHub. See [Check us](/#verify).
+        commit without trusting GitHub. See [Check us](/check/).
     - q: How do you use AI agents in development?
       a: >-
         AI agents write code and drafts on branches and sign with their own

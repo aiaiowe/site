@@ -103,7 +103,8 @@ header.site nav a[aria-current] { color: var(--strong); border-color: var(--mark
 
 /* Home: the full description, then sections split by a rule */
 .who { background: var(--panel); }
-.who p { margin: 0; padding: 2.8rem 0; max-width: 52rem; font-size: 1.05rem; }
+.who h2 { font-size: 1.5rem; margin: 0; padding-top: 2.8rem; }
+.who p { margin: 0; padding: .9rem 0 2.8rem; max-width: 52rem; font-size: 1.05rem; }
 .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 2rem 3rem; padding-top: 4rem; padding-bottom: 4rem; }
 .pillars h2 { font-size: 1.2rem; margin: 0 0 .6rem; }
 .pillars p { margin: 0; }
@@ -111,7 +112,7 @@ header.site nav a[aria-current] { color: var(--strong); border-color: var(--mark
 .latest::before, .verify::before, .principles::before { content: ""; position: absolute; top: 0; left: 1.5rem; right: 1.5rem; border-top: 1px solid var(--rule); }
 .latest > .head h2, .verify > h2, .principles > h2 { font-size: 1.75rem; letter-spacing: -.02em; margin: 0; }
 .latest .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-.verify > p { max-width: 44rem; }
+.verify > p { max-width: 44rem; margin-bottom: 0; }
 
 /* Lists of posts and guides */
 .postcards { list-style: none; padding: 0; margin: 1.4rem 0 0; border-top: 1px solid var(--rule); }
@@ -124,15 +125,6 @@ header.site nav a[aria-current] { color: var(--strong); border-color: var(--mark
 .latest .postcards li:last-child { border-bottom: 0; }
 .latest .postcards a { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 2.5rem; }
 
-/* Home: checks */
-.checks > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0 2.5rem; padding: 1.6rem 0; border-top: 1px solid var(--rule); }
-.checks { margin-top: 2rem; }
-.checks > div:last-child { padding-bottom: 0; }
-.checks h3 { margin: 0 0 .4rem; }
-.checks p { margin: 0; }
-.checks .win { grid-column: 2; grid-row: 1 / span 2; margin: 0; align-self: start; }
-.checks > div { grid-template-rows: auto 1fr; }
-
 /* Home: principles */
 .principles ol { list-style: none; padding: 0; margin: 1.8rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 1.6rem 3rem; }
 .principles strong { display: block; font-weight: 700; }
@@ -141,6 +133,7 @@ header.site nav a[aria-current] { color: var(--strong); border-color: var(--mark
 .crumb { margin: 0 0 1rem; font-size: .92rem; }
 .crumb a { text-decoration: none; }
 .meta { color: var(--muted); font-size: .92rem; }
+.post li + li { margin-top: .45rem; }
 .post h1 + .meta { margin: -.3rem 0 2rem; }
 .pager { display: flex; justify-content: space-between; gap: 2rem; margin-top: 3.5rem; padding-top: 1.3rem; border-top: 1px solid var(--rule); font-size: .95rem; }
 .pager a { max-width: 48%; text-decoration: none; }
@@ -236,8 +229,6 @@ footer.site .lions, footer.site .lions a { color: var(--muted); }
 @media (max-width: 56rem) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: 2.6rem; padding-top: 3rem; padding-bottom: 3rem; }
   .latest .postcards a { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
-  .checks > div { display: block; }
-  .checks .win { margin-top: 1rem; }
   .cols { grid-template-columns: 1fr 1fr; }
   .cols .proof { grid-column: 1 / -1; }
 }
@@ -249,7 +240,8 @@ footer.site .lions, footer.site .lions a { color: var(--muted); }
   header.site nav { gap: 0 1.15rem; }
   .latest::before, .verify::before, .principles::before { left: 1.15rem; right: 1.15rem; }
   .pillars { padding-top: 2.8rem; padding-bottom: 2.8rem; }
-  .who p { padding: 2.2rem 0; }
+  .who h2 { padding-top: 2.2rem; }
+  .who p { padding-bottom: 2.2rem; }
   .win pre { padding: .8rem .9rem; }
   .cols { grid-template-columns: 1fr; gap: 1.2rem; }
   .controls thead, .post thead { display: none; }

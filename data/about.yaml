@@ -1,19 +1,23 @@
-# Who we are, in one line and in one paragraph. The only copy of this text:
-# the home page shows the paragraph, every other page shows the line and
-# opens to the paragraph. Keep every claim true today.
+# Who we are. The only copy of this text. `line` is the story, `what` says what
+# the product does, `paragraph` follows it. The home page opens with `what`,
+# then `line` and `paragraph`. Every other page shows `line` and opens to `what`
+# and `paragraph`. "Trip switch" is a plain phrase, not a name: keep it lower
+# case. Keep every claim true today.
 line: The deputy that doesn't get confused, keeping an eye on the ones that do.
+what: >-
+  AIAIOWE is a trip switch for AI coding agents. It stops the steps its rules
+  flag before they run, or asks you first, and keeps a record you can check.
 paragraph: >-
-  AIAIOWE is a security guard for AI coding agents, for anyone using tools
-  like Claude Code, from one developer to a large enterprise. An agent works
-  at machine speed, can use your keys and tends to believe what it reads, so
-  it can be tricked into doing real damage with your permissions. Our
-  open-source sensor works with Claude Code today. It runs on the developer's
-  own machine, checks each shell command, web request and outside tool call
-  before it runs, blocks or asks about the ones its rules flag, and keeps a
-  tamper-evident record. We never receive your prompts or code: the sensor
-  sends our hosted service only usage figures, coded results of each check and
-  fingerprints of the record. The hosted service isn't open to customers yet.
-  It will show what your agents cost and what they were stopped from doing,
-  and we're building it to give auditors evidence mapped to ISO 27001 and
-  NIST. We build in the open, sign every release with a hardware key and
-  publish our own mistakes.
+  AIAIOWE is for anyone using tools like Claude Code, from one developer to a
+  large enterprise. An agent works at machine speed, can use your keys and
+  tends to believe what it reads, so it can be tricked into doing real damage
+  with your permissions. Our open-source sensor works with Claude Code today.
+  It runs on the developer's own machine, checks each shell command, web
+  request and outside tool call before it runs, blocks or asks about the ones
+  its rules flag, and keeps a tamper-evident record. We never receive your
+  prompts or code: the sensor sends our hosted service only usage figures,
+  coded results of each check and fingerprints of the record. The hosted
+  service isn't open to customers yet. It will show what your agents cost and
+  what they were stopped from doing, and we're building it to give auditors
+  evidence mapped to ISO 27001 and NIST. We build in the open, sign every
+  release with a hardware key and publish our own mistakes.
