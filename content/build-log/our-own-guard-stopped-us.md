@@ -115,13 +115,13 @@ and why you should also use Claude Code's own
 
 The sensor was not the only thing we tripped over. Next came a job for a
 human: save our first organisation policy, the one set of
-rules every sensor in a company follows. The founder had a passkey for the
-site, saved in the keychain. It would not let them in.
+rules every sensor in a company follows. We had a passkey for the
+site, saved in the keychain. It would not let us in.
 
 Nothing was broken. In our dashboard a passkey approves a policy. It did
 not sign you in. For that you needed a one-time link, and the instructions
 we had written for ourselves said "sign in if asked" without saying how. If
-the person who runs the company cannot get in, a customer has no chance.
+we cannot get into our own dashboard, a customer has no chance.
 
 With a link, it worked:
 
@@ -130,7 +130,7 @@ With a link, it worked:
 *Our first policy, just saved as a draft. The account name is accurate: we
 are customer zero.*
 
-Minutes later the founder approved it with that same passkey, and the sensor
+Minutes later we approved it with that same passkey, and the sensor
 on our machine fetched it and checked the signatures.
 
 Passkey sign-in went live soon after. Signing in and approving a
@@ -168,11 +168,11 @@ way a guard gets on people's nerves: asking the same question twice.
 When an agent wants to reach a network host the sensor doesn't know, a human
 has to say yes. Until now it asked every time. Now it works the way SSH
 does: it asks on first contact and remembers a Yes. This is the question,
-on our own machine, after the founder asked the agent to fetch a web page:
+on our own machine, after we asked the agent to fetch a web page:
 
 ![A terminal. The sensor says: CHECK THIS, AIAIOWE wants you to decide on this tool call. Why: Network destination is not on the AIAIOWE egress allow-list. Rule: aiw.egress.unknown_host, severity 50 of 100. Host: First contact with a hidden host name. Yes: allow, and remember this host so later calls pass. No: stop.](/img/first-contact.png)
 
-*First contact. The founder said Yes, and the agent got its page. We hid the name of the site.*
+*First contact. We said Yes, and the agent got its page. We hid the name of the site.*
 
 A Yes covers that one host name and that one question. Sending a file or a
 secret there is still stopped or asked about, and so is turning off the

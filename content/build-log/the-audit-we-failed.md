@@ -26,7 +26,7 @@ evidence had a source history with no evidence in it.
 
 Other gaps sat next to it:
 
-- Git on the founder's laptop was already set up to use a hardware-backed SSH
+- Git on our laptop was already set up to use a hardware-backed SSH
   key, but signing was switched off.
 - GitHub did not enforce reviews or signatures on `main`. On a free plan with
   a private repository, branch protection is not available.
