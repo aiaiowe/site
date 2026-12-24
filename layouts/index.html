@@ -7,7 +7,7 @@
   <div>
     <p class="eyebrow"><a href="https://github.com/aiaiowe/sensor/releases/latest">Latest sensor release</a> · built in the open</p>
     <h1>{{ site.Params.headline }}</h1>
-    <p class="lede">{{ hugo.Data.about.line }}</p>
+    <p class="lede">{{ hugo.Data.about.what }}</p>
     <p class="cta">
       <a class="btn primary" href="/build-log/">Read the build log</a>
       <a class="btn" href="https://github.com/aiaiowe/sensor">See the code</a>
@@ -25,8 +25,8 @@
   </figure>
 </section>
 
-<section class="who" aria-label="Who we are">
-  <div class="wrap"><p>{{ hugo.Data.about.paragraph }}</p></div>
+<section class="who" aria-labelledby="who">
+  <div class="wrap"><h2 id="who">{{ hugo.Data.about.line }}</h2><p>{{ hugo.Data.about.paragraph }}</p></div>
 </section>
 
 <section class="wrap pillars" aria-label="What it does">
@@ -59,31 +59,7 @@
 
 <section class="wrap verify" aria-labelledby="verify">
   <h2 id="verify">Don't trust us. Check us.</h2>
-  <p>Every claim here should be checkable. These are the three checks you can run today. Take the genesis IDs from the footer of this page, not from the repositories you are checking.</p>
-  <p>For how our security maps to ISO 27001, NIST SP 800-53B and Cyber Essentials, gaps included, see the <a href="/trust/">trust center</a>.</p>
-  <div class="checks">
-    <div>
-      <h3>1. This website</h3>
-      <p>Every file you are reading is listed in a manifest signed by our build and logged in a public transparency log. Needs <a href="https://docs.sigstore.dev/cosign/system_config/installation/">cosign</a> v2 or later.</p>
-      {{ partial "cmd.html" `git clone https://github.com/aiaiowe/site
-site/scripts/verify-site.sh https://aiaiowe.uk` }}
-    </div>
-    <div>
-      <h3>2. Our signing keys</h3>
-      <p>The only keys that can accept our code are listed in <a href="https://github.com/aiaiowe/trust">one public repository</a>, as a signed key set. Check that our code uses exactly that set. Checks 2 and 3 need Go and OpenSSH.</p>
-      {{ partial "cmd.html" `git clone https://github.com/aiaiowe/trust
-git clone https://github.com/aiaiowe/sensor && cd sensor
-go run ./cmd/keyscheck -repo . -registry ../trust -tag keys-v1 \
-  -registry-genesis 7fd191bd8a3c237c9c1ef05b58317c47cda513bc72194501506ada07f676d78a \
-  -registry-commit 7fd191bd8a3c237c9c1ef05b58317c47cda513bc72194501506ada07f676d78a` }}
-    </div>
-    <div>
-      <h3>3. Our code history</h3>
-      <p>Every change since our genesis commit was accepted with one of those keys, held on hardware by a person.</p>
-      {{ partial "cmd.html" `go run ./cmd/trustcheck -repo . \
-  -genesis 6deded2f817e5968850f54907b37c6732c8414a16671069a221f1adcc998be45` }}
-    </div>
-  </div>
+  <p>This website, our signing keys, our code history and the program you install: you can <a href="/check/">check all four yourself</a>, and read about <a href="/crypto/">the cryptography we use</a>.</p>
 </section>
 
 <section class="wrap principles" aria-labelledby="principles">

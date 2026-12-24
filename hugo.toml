@@ -62,6 +62,6 @@ buildExpired = false
   url = "https://github.com/aiaiowe/sensor"
   weight = 20
 [[menus.main]]
-  name = "Privacy"
-  pageRef = "/privacy"
-  weight = 90
+  name = "Check us"
+  pageRef = "/check"
+  weight = 17
