@@ -10,9 +10,11 @@
     <p class="lede">{{ hugo.Data.about.what }}</p>
     <p class="slogan">{{ hugo.Data.about.slogan }}</p>
     <p class="cta">
-      <a class="btn primary" href="/build-log/">Read the build log</a>
-      <a class="btn" href="https://github.com/aiaiowe/sensor">See the code</a>
+      <a class="btn primary" href="https://feed.aiaiowe.uk/community/feed.json">Open our free threat feed</a>
+      <a class="btn" href="/build-log/">Build log</a>
+      <a class="btn" href="https://github.com/aiaiowe/sensor">Code</a>
     </p>
+    <p class="feed-note">{{ hugo.Data.home.feed_note | markdownify }}</p>
   </div>
   <figure class="sample">
     {{- /* Undo the sensor's own line wrapping, so that it wraps to this window. */}}
