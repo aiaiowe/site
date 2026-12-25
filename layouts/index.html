@@ -1,13 +1,15 @@
 {{ define "main" }}
-{{- /* The sample is cut from the published post, so there is one copy of it. */ -}}
-{{- $post := site.GetPage "/build-log/we-tried-to-delete-our-home-folder" -}}
-{{- $blocks := findRESubmatch "(?s)```term\n(\\\\e\\[1;37;41m BLOCKED .*?)\n```" $post.RawContent 1 -}}
-{{- if not $blocks }}{{ errorf "home page: no BLOCKED sample found in the demo post" }}{{ end -}}
 <section class="wrap hero">
   <div>
     <p class="eyebrow"><a href="https://github.com/aiaiowe/sensor/releases/latest">Latest sensor release</a> · built in the open</p>
     <h1>{{ site.Params.headline }}</h1>
     <p class="lede">{{ hugo.Data.about.what }}</p>
+  </div>
+  <figure class="demo">
+    {{ partial "demo.html" . }}
+    <figcaption>Our sensor at work, in 4 minutes 20, with captions. Turn the sound on for the modem. <a href="/demo/">Read the transcript</a>.</figcaption>
+  </figure>
+  <div class="act">
     <p class="slogan">{{ hugo.Data.about.slogan }}</p>
     <p class="cta">
       <a class="btn primary" href="https://feed.aiaiowe.uk/community/feed.json">Open our free threat feed</a>
@@ -16,16 +18,6 @@
     </p>
     <p class="feed-note">{{ hugo.Data.home.feed_note | markdownify }}</p>
   </div>
-  <figure class="sample">
-    {{- /* Undo the sensor's own line wrapping, so that it wraps to this window. */}}
-    {{- $text := replaceRE `\n {9}(\S)` " $1" (index (index $blocks 0) 1) }}
-    {{- $lines := slice }}
-    {{- range split (partial "term.html" $text) "\n" }}
-    {{- $lines = $lines | append (replaceRE `^(<div.*<code>)?(.*?)(</code>.*)?$` `$1<span class="t-line">$2</span>$3` .) }}
-    {{- end }}
-    {{ delimit $lines "" | safeHTML }}
-    <figcaption>Real sensor output, from the post <a href="{{ $post.RelPermalink }}">{{ $post.Title }}</a>.</figcaption>
-  </figure>
 </section>
 
 <section class="who" aria-labelledby="who">
