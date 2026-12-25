@@ -90,7 +90,8 @@ go run ./cmd/trustcheck -repo . \
 
 Do not take the genesis ID from the repository you are checking, since
 anything in that history could have been altered to pass. Take it from
-somewhere else: our first blog post, the site footer, or an independent copy.
+somewhere else: our first blog post, our [Check us](/check/#ids) page, or an
+independent copy.
 
 ## What this does not prove
 

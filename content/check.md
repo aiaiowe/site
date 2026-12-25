@@ -4,8 +4,21 @@ description: "Four checks you can run on us today, what each one proves, and wha
 ---
 
 Every claim here should be checkable. These are the four checks you can run
-today. Take the genesis IDs from the footer of this page, not from the
-repositories you are checking.
+today.
+
+## The two IDs to compare {#ids}
+
+Each is the first commit of a history that everything after it builds on. Take
+them from here, not from the repositories you are checking, and compare every
+character. The four characters in our footer are only a label: anyone can make a
+commit that starts with the same four.
+
+* **Trust root:**
+  `7fd191bd8a3c237c9c1ef05b58317c47cda513bc72194501506ada07f676d78a`
+* **Sensor:**
+  `6deded2f817e5968850f54907b37c6732c8414a16671069a221f1adcc998be45`
+
+The sensor's ID is also in [our first blog post](/build-log/security-begins-at-home/).
 
 For how our security maps to ISO 27001, NIST SP 800-53B and Cyber Essentials,
 gaps included, see the [trust center](/trust/). For the algorithms behind these

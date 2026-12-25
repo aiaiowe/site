@@ -1,68 +1,23 @@
 {{ define "main" }}
 <section class="wrap hero">
-  <div>
-    <p class="eyebrow"><a href="https://github.com/aiaiowe/sensor/releases/latest">Latest sensor release</a> · built in the open</p>
-    <h1>{{ site.Params.headline }}</h1>
-    <p class="lede">{{ hugo.Data.about.what }}</p>
-  </div>
+  <h1>{{ site.Params.headline }}</h1>
   <figure class="demo">
     {{ partial "demo.html" . }}
-    <figcaption>Our sensor at work, in 4 minutes 20, with captions. Turn the sound on for the modem. <a href="/demo/">Read the transcript</a>.</figcaption>
+    <figcaption>Our sensor at work. <a href="/demo/">Read the transcript</a>.</figcaption>
   </figure>
-  <div class="act">
-    <p class="slogan">{{ hugo.Data.about.slogan }}</p>
-    <p class="cta">
-      <a class="btn primary" href="https://feed.aiaiowe.uk/community/feed.json">Open our free threat feed</a>
-      <a class="btn" href="/build-log/">Build log</a>
-      <a class="btn" href="https://github.com/aiaiowe/sensor">Code</a>
-    </p>
-    <p class="feed-note">{{ hugo.Data.home.feed_note | markdownify }}</p>
-  </div>
+  <p class="lede">{{ hugo.Data.about.short }}</p>
+  <p class="slogan">{{ hugo.Data.about.slogan }}</p>
+  <p class="cta"><a class="btn primary" href="https://feed.aiaiowe.uk/community/feed.json">Open our free threat feed</a></p>
+  <p class="feed-note">{{ hugo.Data.home.feed_note | markdownify }}</p>
 </section>
 
-<section class="who" aria-labelledby="who">
-  <div class="wrap"><h2 id="who">{{ hugo.Data.about.line }}</h2><p>{{ hugo.Data.about.paragraph }}</p></div>
-</section>
-
-<section class="wrap pillars" aria-label="What it does">
-  {{- range hugo.Data.home.pillars }}
-  <div>
-    <h2>{{ .title }}</h2>
-    <p>{{ .body }}</p>
-  </div>
-  {{- end }}
-</section>
-
-<section class="wrap latest" aria-labelledby="latest">
-  <div class="head">
-    <h2 id="latest">From the build log</h2>
-    <a href="/build-log/">All posts →</a>
-  </div>
-  {{- with site.GetPage "/build-log" }}
-  <ol class="postcards">
-    {{- range first 3 .RegularPages.ByWeight.Reverse }}
-    <li>
-      <a href="{{ .RelPermalink }}">
-        <strong>{{ .Title }}</strong>
-        <span>{{ .Description }}</span>
-      </a>
-    </li>
-    {{- end }}
-  </ol>
-  {{- end }}
-</section>
-
-<section class="wrap verify" aria-labelledby="verify">
-  <h2 id="verify">Don't trust us. Check us.</h2>
-  <p>This website, our signing keys, our code history and the program you install: you can <a href="/check/">check all four yourself</a>, and read about <a href="/crypto/">the cryptography we use</a>.</p>
-</section>
-
-<section class="wrap principles" aria-labelledby="principles">
-  <h2 id="principles">The rules we build by</h2>
-  <ol>
-    {{- range hugo.Data.home.principles }}
-    <li><strong>{{ .title }}</strong> {{ .body | markdownify }}</li>
-    {{- end }}
-  </ol>
+<section class="wrap next" aria-label="Read more">
+  <ul class="postcards">
+    {{- with site.GetPage "/build-log" }}{{ range first 1 .RegularPages.ByWeight.Reverse }}
+    <li><a href="{{ .RelPermalink }}"><strong>From the build log</strong> <span>{{ .Title }}</span></a></li>
+    {{- end }}{{ end }}
+    <li id="verify"><a href="/check/"><strong>Don't trust us. Check us.</strong> <span>Four checks you can run yourself</span></a></li>
+    <li><a href="/about/"><strong>Who we are</strong> <span>{{ hugo.Data.about.line }}</span></a></li>
+  </ul>
 </section>
 {{ end }}

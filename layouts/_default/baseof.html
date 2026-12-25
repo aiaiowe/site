@@ -28,7 +28,7 @@
     </nav>
   </div>
 </header>
-{{ if not .IsHome }}{{ partial "about.html" . }}{{ end }}
+{{ if not (or .IsHome (eq .Layout "about")) }}{{ partial "about.html" . }}{{ end }}
 <main>
 {{ block "main" . }}{{ end }}
 </main>

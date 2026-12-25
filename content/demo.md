@@ -1,6 +1,6 @@
 ---
 title: "Watch it work"
-description: "Our demo video in 4 minutes 20, with the full transcript."
+description: "Our demo video, with the full transcript."
 layout: demo
 ---
 
