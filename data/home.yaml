@@ -1,9 +1,11 @@
-# No numbers here: the feed changes every hour.
+# No numbers here: the feed changes every hour. Once the feed licence is
+# published, link "not to republish" to it.
 feed_note: >-
-  The live community feed, the real file: tens of thousands of packages,
-  extensions and servers reported as malicious, newest servers first. It is
-  built from public sources ([credits](https://feed.aiaiowe.uk/community/NOTICE.txt)).
-  It is a big JSON file. **Don't visit the addresses in it.**
+  The live community feed: tens of thousands of packages, extensions and
+  servers reported as malicious, newest servers first, built from public
+  sources ([credits](https://feed.aiaiowe.uk/community/NOTICE.txt)). It is
+  free to read, but not to republish. It is a big JSON file. **Don't visit the
+  addresses in it.**
 pillars:
   - title: Decide before the agent acts
     body: >-
