@@ -97,11 +97,11 @@ deletes your metrics at once; encrypted backups age out within 35 days.
 
 ## 6. Threat-intel feed
 
-6.1 The community feed is licensed to you for use with the AIAIOWE sensor
-inside your organisation. Do not redistribute it.
+6.1 The [AIAIOWE Feed Licence](/legal/feed-licence/) covers the feed. Where it
+and these terms differ about the feed, the Feed Licence wins.
 
-6.2 Third-party records in the feed keep their own licences, listed in the
-feed's metadata.
+6.2 In short: use it with the AIAIOWE sensor to protect your organisation, and
+do not redistribute it. Third-party records keep their own licences.
 
 6.3 The feed flags destinations and packages that we believe are hostile.
 It will have false positives and false negatives. A sensor's "deny" or "ask"
