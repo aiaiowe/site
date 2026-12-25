@@ -2,7 +2,9 @@
 # the product does, `paragraph` follows it. The home page opens with `what`,
 # then `line` and `paragraph`. Every other page shows `line` and opens to `what`
 # and `paragraph`. "Trip switch" is a plain phrase, not a name: keep it lower
-# case. Keep every claim true today.
+# case. `slogan` sits right above the buttons on the home page: that is the
+# joke. Keep every claim true today.
+slogan: Good security is just pushing buttons.
 line: The deputy that doesn't get confused, keeping an eye on the ones that do.
 what: >-
   AIAIOWE is a trip switch for AI coding agents. It stops the steps its rules
