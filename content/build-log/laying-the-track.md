@@ -67,8 +67,20 @@ to do. If the agent itself decodes hidden text and runs it, there is
 and the answer is no.
 
 This agent wasn't going to run anything. It asked a human to. The sensor
-doesn't read what an agent says to you, so it had nothing to check. A person
+didn't read what an agent says to you, so it had nothing to check. A person
 caught this one, by reading before pasting.
+
+**Update:** now it does. From version 0.12.0, when Claude Code finishes a reply,
+the sensor looks at the commands and links in it. If you could not read one of
+them, the reply goes back to the agent once, to write out what it says and what
+it does. If the second try is no better, you get a warning.
+[How it works, and its limits](https://github.com/aiaiowe/sensor/blob/main/docs/replies.md).
+
+It would not have caught this one. That happened in a cloud chat, and the sensor
+only works where it is installed. In a terminal, you will also have seen the
+first reply by the time it is sent back. So keep reading before you paste. And
+when we tried it on a real agent,
+[something else went wrong](/build-log/explained-after-running/).
 
 ## The dog on the train
 
