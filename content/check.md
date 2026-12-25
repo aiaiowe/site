@@ -13,10 +13,10 @@ them from here, not from the repositories you are checking, and compare every
 character. The four characters in our footer are only a label: anyone can make a
 commit that starts with the same four.
 
-```text
-trust root  7fd191bd8a3c237c9c1ef05b58317c47cda513bc72194501506ada07f676d78a
-sensor      6deded2f817e5968850f54907b37c6732c8414a16671069a221f1adcc998be45
-```
+* **Trust root:**
+  `7fd191bd8a3c237c9c1ef05b58317c47cda513bc72194501506ada07f676d78a`
+* **Sensor:**
+  `6deded2f817e5968850f54907b37c6732c8414a16671069a221f1adcc998be45`
 
 The sensor's ID is also in [our first blog post](/build-log/security-begins-at-home/).
 
