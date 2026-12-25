@@ -36,6 +36,29 @@ The agent took it well:
 Then it gave us the email as plain text, to copy and send ourselves. It could
 have done that the first time.
 
+## A name we didn't expect
+
+This post was already out when one of us read the first lines of the mailto
+standard. We had no idea. One of its three authors is
+[Jamie Zawinski](https://en.wikipedia.org/wiki/Jamie_Zawinski), who worked on
+the early Netscape browser and its mail reader. The standard gives his
+address as the DNA Lounge, a San Francisco nightclub that he bought.
+
+He is also the Zawinski of
+[Zawinski's Law](https://jargon.dr0.ch/Z/Zawinskis-Law.html): "Every program
+attempts to expand until it can read mail." Our agent had got as far as
+writing it. There is a long interview with him in
+[Coders at Work](https://codersatwork.com/jamie-zawinski), and he keeps his
+opinions at [jwz.org](https://www.jwz.org/blog/). There are plenty.
+
+We also mixed him up with
+[Michał Zalewski](https://en.wikipedia.org/wiki/Micha%C5%82_Zalewski), a
+different person, who wrote
+[Silence on the Wire](https://nostarch.com/silence.htm) and
+[The Tangled Web](https://www.nostarch.com/tangledweb). The second is about how
+strangely browsers behave, and its second chapter is called "It Starts with a
+URL".
+
 ## Our sensor did not catch it
 
 [Our sensor](https://github.com/aiaiowe/sensor) checks what an agent is about
