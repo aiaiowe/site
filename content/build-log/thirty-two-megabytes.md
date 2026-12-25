@@ -122,6 +122,11 @@ them end to end, before letting anything flow through it.
 The community feed is free, and it runs 30 days behind. That is a long-
 standing model in this trade: the open feed teaches, the paid one protects.
 
+*Update: the wait is now 72 hours, not 30 days, and only for our own findings.
+Entries from public sources don't wait. The feed is no longer empty either:
+[open it](https://feed.aiaiowe.uk/community/feed.json), but don't visit
+the addresses in it.*
+
 The network feed is where the precision comes from. When firms running our
 sensor see the same thing, we want that indicator to reach the rest of the
 network the same day, not next month. The hard part is doing that
@@ -143,7 +148,8 @@ That one gets its own post.
 3. **Stale feeds only warn in the log today.** A SIEM alert for a stale feed
    is on the list.
 4. **The community feed is a month old by design.** If you need today's
-   attacks, you need the network.
+   attacks, you need the network. *(Update: it is 72 hours now, and only for
+   our own findings.)*
 
 Thirty-two megabytes, chosen with care, beats a terabyte nobody reads. We
 will show you the first real entries when they land.

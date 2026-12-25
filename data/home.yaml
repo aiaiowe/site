@@ -1,3 +1,10 @@
+# No numbers here: the feed changes every hour.
+feed_note: >-
+  The live community feed: tens of thousands of packages, extensions and
+  servers reported as malicious, newest servers first, built from public
+  sources ([credits](https://feed.aiaiowe.uk/community/NOTICE.txt)). It is
+  free to read, but [not to republish](/legal/feed-licence/). It is a big JSON
+  file. **Don't visit the addresses.**
 pillars:
   - title: Decide before the agent acts
     body: >-
