@@ -10,15 +10,15 @@
       <p><a href="/about/">Who we are</a> · <a href="https://github.com/aiaiowe/sensor/releases/latest">Latest sensor release</a> · <a href="https://github.com/aiaiowe/sensor">Sensor source</a> · <a href="https://github.com/aiaiowe/site">Site source</a> · <a href="/build-log/index.xml">RSS</a></p>
       <p><a href="/privacy/">Privacy</a> · <a href="/security/">Security</a> · <a href="/legal/feed-licence/">Feed licence</a> · <a href="/.well-known/security.txt">security.txt</a></p>
     </div>
-    {{- /* A real C program: copy it out and it compiles. The IDs show four characters as a label and link to the full ID, because four characters prove nothing: anyone can make a commit that starts the same. */}}
+    {{- /* A real C program: copy it out and it compiles. The two genesis IDs show as the four words that cmd/trustcheck -words prints, and link to the full IDs. The build shows four characters, which are only a label: anyone can make a commit that starts the same. */}}
     <div class="proof">
-<pre><code><a class="lions" href="https://www.nokia.com/bell-labs/about/dennis-m-ritchie/odd.html">/* You are not expected to understand this */</a>
+<pre><code><a class="lions" href="https://www.nokia.com/bell-labs/about/dennis-m-ritchie/odd.html#:~:text=You%20are%20not%20expected%20to%20understand%20this">/* You are not expected to understand this */</a>
 #include &lt;stdio.h&gt;
 
 {{ with getenv "HUGO_SITE_COMMIT" }}char this_page_was_built_from[] = "<a href="https://github.com/aiaiowe/site/commit/{{ . }}">{{ substr . 0 4 }}...</a>";
 {{ end }}char and_is_listed_in[] = "<a href="/.well-known/site-manifest.json">a signed manifest</a>";
-char trust_root_genesis[] = "<a href="/check/#ids">7fd1...</a>";
-char sensor_genesis[] = "<a href="/check/#ids">6ded...</a>";
+char trust_root[] = "<a href="/check/#ids">distant deceit unshipped compost</a>";
+char sensor_genesis[] = "<a href="/check/#ids">jiffy molar dyslexic shaking</a>";
 
 int main(void)
 {

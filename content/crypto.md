@@ -23,7 +23,7 @@ library has no scrypt, so we wrote that from its public specification.
 | HMAC-SHA-256 | Hiding names before they leave your machine; signing SIEM webhooks and sign-in sessions |
 | ML-KEM-768 with X25519 | Sealing a report to a contact, against today's computers and future quantum ones |
 | ChaCha20-Poly1305, HKDF-SHA-256 | Encrypting that report, through HPKE |
-| scrypt | The four words that prove a contact's card is theirs |
+| scrypt | The four words that prove a contact's card is theirs, and the four for each genesis ID |
 | TLS 1.2 or later | Connections to your SIEM, when you choose TLS or a webhook |
 
 ## Our code and releases

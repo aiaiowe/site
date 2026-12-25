@@ -9,14 +9,21 @@ today.
 ## The two IDs to compare {#ids}
 
 Each is the first commit of a history that everything after it builds on. Take
-them from here, not from the repositories you are checking, and compare every
-character. The four characters in our footer are only a label: anyone can make a
-commit that starts with the same four.
+them from here, not from the repositories you are checking.
 
-* **Trust root:**
+You don't have to compare 64 characters. Each ID has four words, and checks 2
+and 3 print the words for the ID you used. If they match these, you used ours.
+
+* **Trust root:** distant deceit unshipped compost
   `7fd191bd8a3c237c9c1ef05b58317c47cda513bc72194501506ada07f676d78a`
-* **Sensor:**
+* **Sensor:** jiffy molar dyslexic shaking
   `6deded2f817e5968850f54907b37c6732c8414a16671069a221f1adcc998be45`
+
+The words are slow to work out on purpose. Making a commit with the same four
+would take a graphics card about 260,000 years, by our estimate. But a tool in a
+tampered copy could print any words it likes, so
+[the recipe](https://github.com/aiaiowe/sensor/blob/main/docs/trust.md#four-words-instead-of-64-characters)
+is public and short enough to run without our code.
 
 The sensor's ID is also in [our first blog post](/build-log/security-begins-at-home/).
 
@@ -57,13 +64,14 @@ Check that our code uses exactly that set. Checks 2 and 3 need Go and OpenSSH.
 ```sh
 git clone https://github.com/aiaiowe/trust
 git clone https://github.com/aiaiowe/sensor && cd sensor
-go run ./cmd/keyscheck -repo . -registry ../trust -tag keys-v1 \
+go run ./cmd/keyscheck -words -repo . -registry ../trust -tag keys-v1 \
   -registry-genesis 7fd191bd8a3c237c9c1ef05b58317c47cda513bc72194501506ada07f676d78a \
   -registry-commit 7fd191bd8a3c237c9c1ef05b58317c47cda513bc72194501506ada07f676d78a
 ```
 
 ```term
 keyscheck: OK: keys match keys-v1
+genesis words: distant deceit unshipped compost
 ```
 
 **It proves** that the sensor trusts the keys we published, and no others. **It
@@ -76,12 +84,13 @@ Every change since our genesis commit was accepted with one of those keys, held
 on hardware by a person. Run this in the same folder:
 
 ```sh
-go run ./cmd/trustcheck -repo . \
+go run ./cmd/trustcheck -words -repo . \
   -genesis 6deded2f817e5968850f54907b37c6732c8414a16671069a221f1adcc998be45
 ```
 
 ```term
-trustcheck: OK: 60 commits verified
+trustcheck: OK: 67 commits verified
+genesis words: jiffy molar dyslexic shaking
 ```
 
 The number grows with every change. The tool hashes every object it
