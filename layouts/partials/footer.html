@@ -10,11 +10,23 @@
       <p><a href="/about/">Who we are</a> · <a href="https://github.com/aiaiowe/sensor/releases/latest">Latest sensor release</a> · <a href="https://github.com/aiaiowe/sensor">Sensor source</a> · <a href="https://github.com/aiaiowe/site">Site source</a> · <a href="/build-log/index.xml">RSS</a></p>
       <p><a href="/privacy/">Privacy</a> · <a href="/security/">Security</a> · <a href="/legal/feed-licence/">Feed licence</a> · <a href="/.well-known/security.txt">security.txt</a></p>
     </div>
+    {{- /* A real C program: copy it out and it compiles. Readers take the two genesis IDs from here, so keep each on one line and in full. */}}
     <div class="proof">
-      <p class="lions"><a href="https://www.nokia.com/bell-labs/about/dennis-m-ritchie/odd.html"><code>/* You are not expected to understand this */</code></a></p>
-      <p>{{ with getenv "HUGO_SITE_COMMIT" }}This page was built from <a href="https://github.com/aiaiowe/site/commit/{{ . }}"><code>{{ substr . 0 12 }}</code></a> and is listed in a {{ end }}<a href="/.well-known/site-manifest.json">signed manifest</a>.</p>
-      <p><a href="https://github.com/aiaiowe/trust">Trust root</a> genesis: <code>7fd191bd8a3c237c9c1ef05b58317c47cda513bc72194501506ada07f676d78a</code></p>
-      <p>Sensor genesis commit: <code>6deded2f817e5968850f54907b37c6732c8414a16671069a221f1adcc998be45</code></p>
+<pre><code><a class="lions" href="https://www.nokia.com/bell-labs/about/dennis-m-ritchie/odd.html">/* You are not expected to understand this */</a>
+#include &lt;stdio.h&gt;
+
+{{ with getenv "HUGO_SITE_COMMIT" }}char this_page_was_built_from[] = "<a href="https://github.com/aiaiowe/site/commit/{{ . }}">{{ substr . 0 12 }}</a>";
+{{ end }}char and_is_listed_in[] = "<a href="/.well-known/site-manifest.json">a signed manifest</a>";
+char <a href="https://github.com/aiaiowe/trust">trust_root</a>_genesis[] =
+"7fd191bd8a3c237c9c1ef05b58317c47cda513bc72194501506ada07f676d78a";
+char sensor_genesis_commit[] =
+"6deded2f817e5968850f54907b37c6732c8414a16671069a221f1adcc998be45";
+
+int main(void)
+{
+    puts("<a href="/check/">Don't trust us. Check us.</a>");
+    return 0;
+}</code></pre>
     </div>
   </div>
 </footer>
