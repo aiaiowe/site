@@ -85,17 +85,15 @@ header.site nav a[aria-current] { color: var(--strong); border-color: var(--mark
 .about[open] .more::after { content: " \2212"; }
 .about p { max-width: 46rem; margin: 0; padding: .3rem 0 1.2rem; color: var(--fg); }
 
-/* Home: opening */
-.hero { padding-top: 4.5rem; padding-bottom: 4rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 0 3rem; }
-/* In the source the film comes second, so on a phone it sits above the buttons. */
-.hero .demo { grid-column: 2; grid-row: 1 / 3; align-self: center; }
-.hero h1 { font-size: clamp(2.2rem, 4.2vw, 3rem); line-height: 1.1; letter-spacing: -.03em; margin: .7rem 0 1.2rem; }
-.hero .lede { font-size: 1.15rem; line-height: 1.55; margin: 0; max-width: 30rem; }
-.eyebrow { font-size: .9rem; color: var(--muted); margin: 0; }
-.feed-note { margin: 1rem 0 0; font-size: .95rem; max-width: 30rem; }
-.act { grid-column: 1; }
-.slogan { margin: 1.8rem 0 0; font-size: 1.15rem; font-weight: 700; }
-.cta { margin: .9rem 0 0; display: flex; gap: .8rem; flex-wrap: wrap; }
+/* Home: the film is the message. It takes the width it can while its controls
+   stay on the first screen. */
+.hero { padding-top: 2.4rem; padding-bottom: 4.5rem; text-align: center; }
+.hero h1 { font-size: clamp(1.9rem, 3.4vw, 2.5rem); line-height: 1.15; letter-spacing: -.03em; margin: 0 0 1.8rem; text-wrap: balance; }
+.hero .demo { width: min(100%, max(20rem, (100vh - 14rem) * 16 / 9)); margin: 0 auto; }
+.hero .lede { font-size: 1.25rem; margin: 2.6rem 0 0; }
+.slogan { margin: .3rem 0 0; font-size: 1.25rem; font-weight: 700; color: var(--strong); }
+.cta { margin: 1.4rem 0 0; }
+.feed-note { margin: .8rem 0 0; font-size: .88rem; color: var(--muted); }
 .btn { display: inline-block; padding: .62rem 1.15rem; border-radius: 5px; font-weight: 500; text-decoration: none; border: 1px solid var(--edge); color: var(--strong); }
 .btn:hover { border-color: var(--strong); }
 .btn.primary { background: var(--link); border-color: var(--link); color: var(--on-link); }
@@ -105,18 +103,10 @@ header.site nav a[aria-current] { color: var(--strong); border-color: var(--mark
 .demo figcaption { font-size: .88rem; color: var(--muted); margin-top: .7rem; }
 .post .line { margin: .35rem 0; }
 
-/* Home: the full description, then sections split by a rule */
-.who { background: var(--panel); }
-.who h2 { font-size: 1.5rem; margin: 0; padding-top: 2.8rem; }
-.who p { margin: 0; padding: .9rem 0 2.8rem; max-width: 52rem; font-size: 1.05rem; }
-.pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 2rem 3rem; padding-top: 4rem; padding-bottom: 4rem; }
-.pillars h2 { font-size: 1.2rem; margin: 0 0 .6rem; }
-.pillars p { margin: 0; }
-.latest, .verify, .principles { padding-top: 3.2rem; padding-bottom: 3.6rem; position: relative; }
-.latest::before, .verify::before, .principles::before { content: ""; position: absolute; top: 0; left: 1.5rem; right: 1.5rem; border-top: 1px solid var(--rule); }
-.latest > .head h2, .verify > h2, .principles > h2 { font-size: 1.75rem; letter-spacing: -.02em; margin: 0; }
-.latest .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-.verify > p { max-width: 44rem; margin-bottom: 0; }
+/* Home: three ways on */
+.next { padding-bottom: 4.5rem; }
+.next .postcards { margin: 0; }
+.next .postcards a { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2.5rem; align-items: baseline; }
 
 /* Lists of posts and guides */
 .postcards { list-style: none; padding: 0; margin: 1.4rem 0 0; border-top: 1px solid var(--rule); }
@@ -125,13 +115,11 @@ header.site nav a[aria-current] { color: var(--strong); border-color: var(--mark
 .postcards strong { font-size: 1.1rem; line-height: 1.35; font-weight: 500; color: var(--link); }
 .postcards a:hover strong { text-decoration: underline; text-underline-offset: .2em; }
 .postcards .state { color: var(--warn); font-size: .88rem; font-style: normal; }
-.latest .postcards { margin-bottom: -1.1rem; }
-.latest .postcards li:last-child { border-bottom: 0; }
-.latest .postcards a { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 2.5rem; }
 
-/* Home: principles */
-.principles ol { list-style: none; padding: 0; margin: 1.8rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 1.6rem 3rem; }
+/* Who we are: the rules */
+.principles { list-style: none; padding: 0; margin: 1.4rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.4rem 2.5rem; }
 .principles strong { display: block; font-weight: 700; }
+.post .principles li + li { margin-top: 0; }
 
 /* Posts and pages */
 .crumb { margin: 0 0 1rem; font-size: .92rem; }
@@ -231,9 +219,6 @@ footer.site .lions, footer.site .lions a { color: var(--muted); }
 .t-str { color: #a9bf14; }
 
 @media (max-width: 56rem) {
-  .hero { grid-template-columns: minmax(0, 1fr); padding-top: 3rem; padding-bottom: 3rem; }
-  .hero .demo { grid-column: 1; grid-row: auto; margin-top: 1.8rem; }
-  .latest .postcards a { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
   .cols { grid-template-columns: 1fr 1fr; }
   .cols .proof { grid-column: 1 / -1; }
 }
@@ -243,10 +228,13 @@ footer.site .lions, footer.site .lions a { color: var(--muted); }
   .narrow { padding-top: 2.2rem; padding-bottom: 3rem; }
   .bar { padding-top: .8rem; padding-bottom: .45rem; }
   header.site nav { gap: 0 1.15rem; }
-  .latest::before, .verify::before, .principles::before { left: 1.15rem; right: 1.15rem; }
-  .pillars { padding-top: 2.8rem; padding-bottom: 2.8rem; }
-  .who h2 { padding-top: 2.2rem; }
-  .who p { padding-bottom: 2.2rem; }
+  .hero { padding-top: 1.8rem; padding-bottom: 3rem; }
+  .hero h1 { margin-bottom: 1.3rem; }
+  .hero .lede { margin-top: 1.8rem; font-size: 1.05rem; }
+  .slogan { font-size: 1.05rem; }
+  .feed-note { text-wrap: balance; }
+  .next { padding-bottom: 2.8rem; }
+  .next .postcards a { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
   .win pre { padding: .8rem .9rem; }
   .cols { grid-template-columns: 1fr; gap: 1.2rem; }
   .controls thead, .post thead { display: none; }

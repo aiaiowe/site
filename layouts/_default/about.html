@@ -1,0 +1,19 @@
+{{ define "main" }}
+<article class="wrap narrow post">
+  <h1>{{ .Title }}</h1>
+  <p class="lead">{{ hugo.Data.about.line }}</p>
+  <p>{{ hugo.Data.about.what }}</p>
+  <p>{{ hugo.Data.about.paragraph }}</p>
+  <h2>What it does</h2>
+  {{- range hugo.Data.home.pillars }}
+  <h3>{{ .title }}</h3>
+  <p>{{ .body }}</p>
+  {{- end }}
+  <h2 id="principles">The rules we build by</h2>
+  <ol class="principles">
+    {{- range hugo.Data.home.principles }}
+    <li><strong>{{ .title }}</strong> {{ .body | markdownify }}</li>
+    {{- end }}
+  </ol>
+</article>
+{{ end }}

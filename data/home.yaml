@@ -1,10 +1,6 @@
-# No numbers here: the feed changes every hour.
-feed_note: >-
-  The live community feed: tens of thousands of packages, extensions and
-  servers reported as malicious, newest servers first, built from public
-  sources ([credits](https://feed.aiaiowe.uk/community/NOTICE.txt)). It is
-  free to read, but [not to republish](/legal/feed-licence/). It is a big JSON
-  file. **Don't visit the addresses.**
+# The video is the message on the home page, so it uses only `feed_note` from
+# here. /about/ shows the pillars and the principles. Keep the front page small.
+feed_note: Free to read, but [not to republish](/legal/feed-licence/). Don't visit the addresses in it.
 pillars:
   - title: Decide before the agent acts
     body: >-
