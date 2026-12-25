@@ -182,6 +182,13 @@ check that the site is who it says it is. You can see the list with
 [How it works](https://github.com/aiaiowe/sensor/blob/main/docs/known-hosts.md),
 and what it doesn't do.
 
+## The one it didn't see
+
+Later, one of our agents handed us a command that no human could read, and
+asked us to paste it into a terminal. The sensor had nothing to say, because
+the agent wasn't going to run it. We were. A human said no, and it says
+a lot about [how we work](/build-log/laying-the-track/).
+
 ## Why tell you this
 
 We could have waited for a customer to find these. Using our
