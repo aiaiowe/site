@@ -1,0 +1,219 @@
+1
+00:00:13,367 --> 00:00:16,809
+Your coding agent has your shell, your keys, and your trust.
+
+2
+00:00:16,929 --> 00:00:18,990
+One wrong command is all it takes.
+
+3
+00:00:19,790 --> 00:00:22,933
+Our sensor is a trip switch for AI coding agents.
+
+4
+00:00:23,053 --> 00:00:27,574
+It runs on your machine, and Claude Code checks with it before every tool call.
+
+5
+00:00:28,374 --> 00:00:30,321
+Everyday work goes straight through.
+
+6
+00:00:30,441 --> 00:00:33,035
+Each of these checks took less than a millisecond.
+
+7
+00:00:33,835 --> 00:00:35,932
+Deleting your home folder does not.
+
+8
+00:00:36,052 --> 00:00:39,686
+The sensor stops the command before it runs, and tells you why.
+
+9
+00:00:40,486 --> 00:00:43,534
+It stops a script piped straight from the web into your shell.
+
+10
+00:00:43,654 --> 00:00:46,433
+And it keeps the agent away from your private keys.
+
+11
+00:00:47,233 --> 00:00:51,262
+When it isn't sure, it asks. This is a site it hasn't seen before.
+
+12
+00:00:51,382 --> 00:00:53,479
+Say yes once, and it remembers.
+
+13
+00:00:55,679 --> 00:01:04,504
+Our threat intel covers the past twelve months: malicious packages, rogue editor extensions, and servers used by known bad actors.
+
+14
+00:01:04,624 --> 00:01:11,576
+We publish updates as often as every hour, and your sensor checks every fifteen minutes, unless you ask it not to.
+
+15
+00:01:11,696 --> 00:01:15,582
+The matching happens on your machine, so we never learn what you install.
+
+16
+00:01:16,382 --> 00:01:21,997
+Here, the agent tries to reach one of those servers. The sensor stops and asks you first.
+
+17
+00:01:22,117 --> 00:01:24,940
+Change one setting, and it blocks them outright.
+
+18
+00:01:25,740 --> 00:01:28,112
+Now the big one: the policy editor.
+
+19
+00:01:28,232 --> 00:01:31,304
+Write one set of rules for your whole organisation.
+
+20
+00:01:31,424 --> 00:01:37,204
+Which packages, which outside tools, which sites, and which branches nobody may overwrite.
+
+21
+00:01:38,004 --> 00:01:41,778
+Nothing goes live until your admins approve it with a passkey.
+
+22
+00:01:41,898 --> 00:01:45,618
+You can ask for two of them, so no one changes the rules alone.
+
+23
+00:01:47,318 --> 00:01:52,449
+Every sensor picks it up within about five minutes, and checks those approvals for itself.
+
+24
+00:01:52,569 --> 00:01:56,519
+This package was fine a moment ago. Now your policy says no.
+
+25
+00:01:57,319 --> 00:02:02,183
+On Linux, you can wear belt and braces: a second layer, inside the kernel.
+
+26
+00:02:02,303 --> 00:02:07,490
+The first layer reads what the agent says it will do. This one sees what it really does.
+
+27
+00:02:07,990 --> 00:02:13,804
+Spell a command any way you like. The kernel still sees the same key being touched, and refuses.
+
+28
+00:02:14,304 --> 00:02:20,466
+It can refuse three things: reading your keys, loading code into the kernel, and posing as our sensor.
+
+29
+00:02:20,586 --> 00:02:24,880
+It also reports shells and connections that the agent never mentioned.
+
+30
+00:02:25,000 --> 00:02:28,254
+Start by watching, and switch on blocking when you're ready.
+
+31
+00:02:28,754 --> 00:02:36,002
+Why not write our own kernel driver? CrowdStrike did. One bad update crashed eight and a half million Windows machines.
+
+32
+00:02:36,122 --> 00:02:40,968
+This is not our first rodeo, and we like our airports open. So we build on...
+
+33
+00:02:41,088 --> 00:02:43,388
+TETRAGOOOON!
+
+34
+00:02:43,488 --> 00:02:48,051
+It's open source, and Linux checks each of its programs before letting it in.
+
+35
+00:02:48,551 --> 00:02:53,154
+It works on Linux today, and it's built for Windows through WSL2.
+
+36
+00:02:53,274 --> 00:02:59,165
+On a Mac, it already reports, through Apple's Endpoint Security. Blocking there is in the works.
+
+37
+00:02:59,665 --> 00:03:02,443
+Every decision goes into a log on your machine.
+
+38
+00:03:02,563 --> 00:03:05,877
+Change a single word, and the log no longer checks out.
+
+39
+00:03:06,377 --> 00:03:10,642
+Connect a sensor to us, and this is all we get about that blocked command.
+
+40
+00:03:10,762 --> 00:03:15,011
+The rule, a score, the decision, a few fingerprints. Not the command.
+
+41
+00:03:15,131 --> 00:03:17,504
+We never receive your prompts or your code.
+
+42
+00:03:18,004 --> 00:03:21,833
+The dashboard adds it up: what your agents cost, and what was stopped.
+
+43
+00:03:22,333 --> 00:03:27,456
+The free feed and the paid feed carry the same public threat reports, just as fast.
+
+44
+00:03:27,576 --> 00:03:33,600
+Paying customers also get our own findings at once. The free feed gets them three days later.
+
+45
+00:03:33,720 --> 00:03:36,438
+Anything urgent goes to everyone straight away.
+
+46
+00:03:36,938 --> 00:03:38,731
+The community edition is free.
+
+47
+00:03:38,851 --> 00:03:44,171
+The paid plan is five pounds per user per month, and it has everything an enterprise gets.
+
+48
+00:03:44,291 --> 00:03:46,596
+No feature tiers, and no add-ons.
+
+49
+00:03:47,096 --> 00:03:50,464
+Here is what we plan to add, all included in that price.
+
+50
+00:03:50,584 --> 00:03:55,894
+Licence checks, a waiting period for new packages, and different rules for each team.
+
+51
+00:03:56,014 --> 00:04:02,353
+Approval requests from developers, evidence that nobody can open alone, and signed audit reports.
+
+52
+00:04:02,853 --> 00:04:04,713
+It's a trip switch, not a wall.
+
+53
+00:04:04,833 --> 00:04:08,658
+Rules can miss things, so keep your sandbox, and keep your backups.
+
+54
+00:04:09,158 --> 00:04:13,116
+All the code you run on your machine is open, and so is our design.
+
+55
+00:04:13,236 --> 00:04:15,646
+Good security is just pushing buttons.
