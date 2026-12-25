@@ -140,7 +140,7 @@ header.site nav a[aria-current] { color: var(--strong); border-color: var(--mark
 footer.site { background: var(--panel); font-size: .88rem; padding: 2.6rem 0 3rem; }
 footer.site p { margin: 0 0 .7rem; }
 footer.site code { overflow-wrap: anywhere; background: none; padding: 0; }
-.cols { display: grid; grid-template-columns: .8fr 1fr 2.1fr; gap: 2rem 3rem; }
+.cols { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 2rem 3rem; }
 .brand-sm { font-weight: 700; letter-spacing: .1em; color: var(--strong); }
 footer.site .proof pre { margin: 0; padding: 0; border: 0; background: none; color: inherit; font-size: .78rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 footer.site .proof pre a { overflow-wrap: anywhere; }

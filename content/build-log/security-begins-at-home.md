@@ -80,8 +80,8 @@ that needs a PIN and a physical touch to sign. The key's fingerprint is:
 SHA256:BOI+GZygGamZEA9TddhOYComOKoBThRXaueC65pvgBg
 ```
 
-We publish that ID in more than one place: this post and the footer of every
-page on this site, and we will lodge it with an independent third party. If
+We publish that ID in more than one place: this post and our
+[Check us](/check/#ids) page, and we will lodge it with an independent third party. If
 someone changed our history, the IDs would stop matching.
 
 From there, every merge into our main branch is signed with a hardware key
