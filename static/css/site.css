@@ -230,7 +230,7 @@ footer.site .lions, footer.site .lions a { color: var(--muted); }
   header.site nav { gap: 0 1.15rem; }
   .hero { padding-top: 1.8rem; padding-bottom: 3rem; }
   .hero h1 { margin-bottom: 1.3rem; }
-  .hero .lede { margin-top: 1.8rem; font-size: 1.05rem; }
+  .hero .lede { margin-top: 1.8rem; font-size: 1.05rem; text-wrap: balance; }
   .slogan { font-size: 1.05rem; }
   .feed-note { text-wrap: balance; }
   .next { padding-bottom: 2.8rem; }
