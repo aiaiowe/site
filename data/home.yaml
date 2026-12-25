@@ -5,7 +5,7 @@ feed_note: >-
   servers reported as malicious, newest servers first, built from public
   sources ([credits](https://feed.aiaiowe.uk/community/NOTICE.txt)). It is
   free to read, but not to republish. It is a big JSON file. **Don't visit the
-  addresses in it.**
+  addresses.**
 pillars:
   - title: Decide before the agent acts
     body: >-
