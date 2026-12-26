@@ -84,7 +84,8 @@ We treat that as a real limit, not a solved problem.
 
 No, and be careful with anyone who says theirs does. It reads what an agent is
 about to run. It can't see what a script does once it has started, or a value
-that is only known later. Use Claude Code's own sandbox as well, and keep
+that is only known later. Use Claude Code's own sandbox as well, from sensor
+version 0.13.1 (before that, the sandbox cuts the sensor off), and keep
 backups. [What it misses](https://github.com/aiaiowe/sensor/blob/main/docs/detection.md#what-it-does-not-catch).
 
 ### Does it work with the Claude desktop app?

@@ -142,5 +142,7 @@ nothing. **Never test a guard with a command you would regret.**
   the settings on yours. That includes new Cowork tasks on Pro, Max and Ultra.
 * **Every trick.** The sensor reads commands. It is a tripwire, not a sandbox.
   Use it together with Claude Code's own
-  [sandbox](https://code.claude.com/docs/en/sandboxing). We publish
+  [sandbox](https://code.claude.com/docs/en/sandboxing), from sensor version
+  0.13.1. With an older version, leave that sandbox off: it cuts the sensor
+  off, so files are read unchecked and every command is refused. We publish
   [what it catches and what it doesn't](https://github.com/aiaiowe/sensor/blob/main/docs/detection.md).
