@@ -3,10 +3,12 @@
 # follows it. The home page shows `short` and `line`. /about/ shows it all.
 # Every other page shows `line` and opens to `what` and `paragraph`. "Trip
 # switch" is a plain phrase, not a name: keep it lower case. `slogan` sits right
-# above the button on the home page: that is the joke. Keep every claim true
-# today.
+# above the button on the home page: that is the joke. `promise` heads the three
+# parts on /about/: the first part is the before, the second is the after. Keep
+# every claim true today.
 slogan: Good security is just pushing buttons.
 line: The deputy that doesn't get confused, keeping an eye on the ones that do.
+promise: Asked before. On the record after.
 short: AIAIOWE is a trip switch for AI coding agents.
 what: >-
   AIAIOWE is a trip switch for AI coding agents. It stops the steps its rules

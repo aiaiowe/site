@@ -5,10 +5,12 @@
   <p>{{ hugo.Data.about.what }}</p>
   <p>{{ hugo.Data.about.paragraph }}</p>
   <h2>What it does</h2>
+  <p class="slogan">{{ hugo.Data.about.promise }}</p>
   {{- range hugo.Data.home.pillars }}
   <h3>{{ .title }}</h3>
   <p>{{ .body }}</p>
   {{- end }}
+  <p>The record has limits too: <a href="/docs/your-record/">how to test it, and what it does not prove</a>.</p>
   <h2 id="principles">The rules we build by</h2>
   <ol class="principles">
     {{- range hugo.Data.home.principles }}
