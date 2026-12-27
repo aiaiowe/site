@@ -1,3 +1,5 @@
+<img src="static/img/mark.svg" width="72" alt="AIAIOWE logo">
+
 # aiaiowe.uk
 
 Source for [aiaiowe.uk](https://aiaiowe.uk): a static site with no JavaScript, no cookies and no third-party requests.

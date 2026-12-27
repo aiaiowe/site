@@ -6,6 +6,10 @@ Solarized, light and dark, set in the Go fonts. The look should stay calm, trans
 
 `static/img/mark.svg` (also used as `static/favicon.svg`) shows three linked nodes forming an "A". They stand for a chain of evidence: each record is linked to the one before it. The mark reads at 16 px. It keeps its own ink (`#0f2a3d`) and teal (`#5fd3c3`).
 
+### The sensor's mark
+
+`static/img/sensor-mark.svg` is the same three linked nodes turned on their side to make a terminal prompt, with a cursor in amber (`#f0b429`). Use it for the sensor and the ways to install it. Use the company mark for everything else. Amber belongs to the cursor and appears in no other mark. This file is the only copy: other repositories link to `https://aiaiowe.uk/img/sensor-mark.svg`.
+
 ## Colours
 
 [Solarized](https://ethanschoonover.com/solarized/), by Ethan Schoonover. The page follows the reader's system setting. Solarized's own text colours miss WCAG AA (4.5:1) on its own backgrounds: base00 on base3 is 4.1:1, and blue on base3 is 3.4:1. We keep its backgrounds and hues, and move the text colours along in lightness until they pass on both the page and the panel.
