@@ -5,6 +5,10 @@
 # this workflow's identity and logged in Rekor. Anyone can re-run the final
 # check with scripts/verify-site.sh.
 #
+# The site is built only from commits that our root keys signed: the `signed`
+# job runs aiaiowe/sensor's trustcheck, from a pinned commit, over the whole
+# history of this repository. A commit that GitHub or an agent signed fails.
+#
 # Repository variables (Settings > Secrets and variables > Actions > Variables;
 # none of them is secret): AWS_ROLE_ARN, AWS_REGION, S3_BUCKET,
 # CF_DISTRIBUTION_ID, SITE_URL. Until S3_BUCKET is set the deploy steps skip.
@@ -41,8 +45,36 @@ jobs:
           live=$(curl -sSf --proto '=https' "$SITE_URL/.well-known/grc-commit.txt" || echo none)
           echo "grc main $want, live $live"
           if [ "$want" = "$live" ]; then echo go=false; else echo go=true; fi >> "$GITHUB_OUTPUT"
-  deploy:
+  signed:
     needs: gate
+    if: needs.gate.outputs.go == 'true'
+    runs-on: ubuntu-24.04
+    env:
+      SITE_GENESIS: 8652063ef2fb53a019217895efb63e4839b42889299ee0528d51016ec26ce8e3
+      SENSOR_COMMIT: c519f20f6628a910202ce975a0c4c76855b576e6c62654f81f69855e5d73efff
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: get trustcheck at its pinned commit
+        run: |
+          set -eu
+          git init -q --object-format=sha256 "$RUNNER_TEMP/sensor"
+          cd "$RUNNER_TEMP/sensor"
+          git fetch -q --depth 1 https://github.com/aiaiowe/sensor.git "$SENSOR_COMMIT"
+          git checkout -q --detach "$SENSOR_COMMIT"
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: ${{ runner.temp }}/sensor/go.mod
+          cache: false
+      - name: verify signed history since genesis
+        run: |
+          set -eu
+          (cd "$RUNNER_TEMP/sensor" && go build -o "$RUNNER_TEMP/trustcheck" ./cmd/trustcheck)
+          "$RUNNER_TEMP/trustcheck" -repo . -genesis "$SITE_GENESIS" -head "$GITHUB_SHA"
+  deploy:
+    needs: [gate, signed]
     if: needs.gate.outputs.go == 'true'
     runs-on: ubuntu-24.04
     environment: production
