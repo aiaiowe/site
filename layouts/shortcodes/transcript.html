@@ -1,0 +1,6 @@
+{{- /* Made from the film's own caption file: drop each number and time line. */ -}}
+<h2 id="transcript">Transcript of the film</h2>
+{{- $srt := (resources.Get (printf "demo/%s.srt" (.Get 0))).Content | replaceRE `\r` "" }}
+{{- range split (strings.TrimSpace $srt) "\n\n" }}
+<p class="line">{{ replaceRE `(?s)^\d+\n(\d\d):(\d\d):(\d\d)[^\n]*\n(.*)$` "$4" . }}</p>
+{{- end }}
