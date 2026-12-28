@@ -1,0 +1,111 @@
+1
+00:00:01,600 --> 00:00:04,223
+It's early, and you haven't really woken up yet.
+
+2
+00:00:04,373 --> 00:00:08,917
+You unlock your machine, our sensor asks you something, and you just press yes.
+
+3
+00:00:09,067 --> 00:00:11,346
+And now you're wondering what you just did.
+
+4
+00:00:13,146 --> 00:00:15,142
+Introducing... the live view.
+
+5
+00:00:16,942 --> 00:00:22,273
+Type one command, and you see every Claude session that our sensor covers on this machine.
+
+6
+00:00:24,123 --> 00:00:28,648
+What we blocked comes first. This session just tried to delete the home folder.
+
+7
+00:00:28,798 --> 00:00:30,997
+Press enter to see why we stopped it.
+
+8
+00:00:34,447 --> 00:00:37,878
+This one is asking for permission to change live servers.
+
+9
+00:00:38,028 --> 00:00:41,306
+You answer in Claude, because this view only watches.
+
+10
+00:00:41,456 --> 00:00:43,995
+Say yes, and it shows the command running.
+
+11
+00:00:46,445 --> 00:00:49,047
+Here are the files that Claude reads and edits.
+
+12
+00:00:49,197 --> 00:00:52,782
+Open one, and watch the code change while Claude works on it.
+
+13
+00:00:56,832 --> 00:01:01,492
+And here are the programs that your Claude sessions started, with what each one uses.
+
+14
+00:01:01,642 --> 00:01:02,889
+Prompts stay hidden.
+
+15
+00:01:05,939 --> 00:01:07,626
+And what is all this costing you?
+
+16
+00:01:08,276 --> 00:01:11,193
+These are Claude Code's own estimates, not a bill.
+
+17
+00:01:11,343 --> 00:01:14,175
+This session used more than the other two together.
+
+18
+00:01:14,525 --> 00:01:18,479
+Most of that is Claude reading the same long conversation again.
+
+19
+00:01:18,629 --> 00:01:22,119
+Start a fresh session, and the next question should cost less.
+
+20
+00:01:23,569 --> 00:01:25,693
+And if you like to watch the money move...
+
+21
+00:01:29,843 --> 00:01:32,152
+We hid that one. You'll have to find it.
+
+22
+00:01:39,202 --> 00:01:40,720
+There's a light mode, too.
+
+23
+00:01:41,270 --> 00:01:42,802
+But nobody wants that.
+
+24
+00:01:44,152 --> 00:01:46,529
+So, what did you say yes to this morning?
+
+25
+00:01:46,679 --> 00:01:52,038
+Here it is. Claude wanted to fetch exchange rates from a site that our sensor hadn't seen before.
+
+26
+00:01:52,188 --> 00:01:53,935
+No harm done, this time.
+
+27
+00:01:55,785 --> 00:02:01,735
+It's part of our sensor, on Mac and Linux. It only watches, and the view itself sends nothing.
+
+28
+00:02:01,885 --> 00:02:04,295
+Good security is just pushing buttons.

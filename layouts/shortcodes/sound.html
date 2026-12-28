@@ -1,0 +1,7 @@
+{{- /* A short piece of music in a post: sound "name" "what it is". It never
+       starts by itself, and nothing loads until the visitor presses play. */ -}}
+{{- $n := .Get 0 -}}
+<figure>
+<audio controls preload="none" src="/audio/{{ $n }}.mp3" aria-label="{{ .Get 1 }}"></audio>
+<figcaption>{{ .Get 1 }} <a href="/audio/{{ $n }}.mp3">Download it.</a></figcaption>
+</figure>
