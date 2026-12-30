@@ -131,6 +131,7 @@ header.site nav a[aria-current] { color: var(--strong); border-color: var(--mark
 .pager a { max-width: 48%; text-decoration: none; }
 .pager .next { margin-left: auto; text-align: right; }
 .post .prose img, .post p > img { display: block; max-width: 100%; height: auto; border-radius: 6px; }
+.post p > img[src$="overnight-question.png"] { width: 30rem; }
 .post table { width: 100%; border-collapse: collapse; margin: 1.4rem 0; font-size: .92rem; }
 .post th, .post td { text-align: left; vertical-align: top; padding: .6rem 1rem .6rem 0; border-bottom: 1px solid var(--rule); }
 .post table code { font-size: .84em; }

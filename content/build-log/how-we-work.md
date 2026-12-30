@@ -130,9 +130,15 @@ to stop. The short version:
 
 Everything else they decide themselves, and tell us what they did.
 
-A good question fits on one screen. It says what we would be agreeing to, what
-each answer costs, and which one the agent would pick. That morning's question
-asked us to accept the known gaps in the new version, which
+Here is a morning from the version after this one. One of our own rules had
+refused a test command, so the agent stopped and asked. The grey blocks are ours,
+over private details.
+
+![A message from the agents, with parts covered. It says: One job finished overnight. The next sensor version, v0.20.0, is still paused until you answer the card below. The card asks: Run the refused test command for v0.20.0? It lists what the yes would cover, and offers three answers, each with a gain and a cost. A, yes, for v0.20.0 only, is recommended. B is yes, without the newer git. C is no, keep it stopped.](/img/overnight-question.png)
+
+A good question can be answered in a minute. It says what we would be agreeing
+to, what each answer costs, and which one the agent would pick. The question about
+0.19.0 asked us to accept the known gaps in the new version, which
 [the guides](https://github.com/aiaiowe/sensor/tree/main/docs) name. The choices
 were to approve it, to approve only a part, or to hold the release and close more
 gaps first. Under the details was this line:
@@ -208,8 +214,8 @@ If you want to hold your own setup against ours, this is the list:
 ## What isn't good yet
 
 - **We are the slow part.** The agents worked for about five hours that night.
-  Then the finished version waited seven for somebody to wake up. Another time,
-  our own rules refused a command that an agent needed for testing. It was fairly
+  Then the finished version waited seven for somebody to wake up. Another time, in
+  the picture above, our own rules refused a command that an agent needed for testing. It was fairly
   sure that this was a false alarm. It stopped anyway, as it should, and waited more than
   fourteen hours for a yes.
 - **The Mac came last.** The tests should have met a Mac, or at least a Mac's
