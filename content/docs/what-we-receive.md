@@ -106,13 +106,14 @@ you.
 | Your organisation's policy | Only if you write one | **Readable by us**: the packages, MCP servers and hosts you list, and any notes. See [team policy](/docs/team-policy/) |
 | Your account | Only if you open one | The organisation's name, a keyed fingerprint of your email address, and your passkeys' names and public keys |
 | A download of the threat list | Every 15 minutes, unless you turn it off | Nothing about you or your work. Everyone downloads the same file, and the comparing happens on your machine |
+| A count of installs | Once a week, if you said yes to the installer's list | The sensor's version, macOS or Linux, the kind of processor, and roughly how long it has been installed. No name and no ID. We keep weekly totals only. See [exactly what is sent](https://github.com/aiaiowe/sensor/blob/main/docs/count.md) |
 
 As with any connection on the internet, our servers see the address you connect
 from.
 
-Without an account, only the last row applies. Install with `-no-feed` and that
-stops too. The sensor still connects to Anthropic's own addresses every 15
-minutes, to [check that they are really Anthropic's](https://github.com/aiaiowe/sensor/blob/main/docs/endpoints.md).
+Without an account, only the last two rows apply. Install with `-no-feed` and
+`-no-count`, and both stop. The sensor still connects to Anthropic's own
+addresses every 15 minutes, to [check that they are really Anthropic's](https://github.com/aiaiowe/sensor/blob/main/docs/endpoints.md).
 
 ## What this still gives away
 
