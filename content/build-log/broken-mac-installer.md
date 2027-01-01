@@ -120,6 +120,12 @@ fails when it gets there. For that you have to run the whole installer on a Mac.
 We did it for this release. Nothing in our signing step refuses to go on without
 it, so it depends on us following our own page.
 
+**Update:** now something does. Since
+[version 0.22.0](https://github.com/aiaiowe/sensor/releases/tag/v0.22.0), the
+script that we sign with stops before the first signature unless the whole
+installer has passed on a Mac, on exactly the code being signed. You can't check
+that one from outside: the script is private, and so was the Mac run for 0.22.0.
+
 ## Check it yourself
 
 1. Download the broken installer. This only saves the file:
@@ -156,7 +162,10 @@ it, so it depends on us following our own page.
 2. Then run the whole thing there, because reading isn't running.
 3. Put `{` on a line at the start and `}` on a line at the end. The shell then has
    to read all of it before it runs any of it, so a line that it can't read stops
-   the script before it has touched anything. Ours doesn't do this.
+   the script before it has touched anything. Ours didn't do this. *(Update: since
+   0.22.0 it does, and
+   [a test](https://github.com/aiaiowe/sensor/blob/v0.22.0/release/release_test.go)
+   called `TestInstallerReadFirst` keeps it that way.)*
 4. If a step matters, make the release fail without it. A sentence in a document
    is a wish.
 
