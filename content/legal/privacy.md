@@ -9,7 +9,8 @@ draft: true
 > (PECR regulation 6) or needs consent.
 
 This notice covers the AIAIOWE community edition service at
-`metrics.aiaiowe.uk`. For this website, see [Privacy](/privacy/).
+`metrics.aiaiowe.uk`. For this website and the
+sensor's weekly count of installs, see [Privacy](/privacy/).
 
 ## The short version
 
