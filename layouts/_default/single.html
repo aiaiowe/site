@@ -1,12 +1,16 @@
 {{ define "main" }}
 <article class="wrap narrow post">
   {{- if eq .Section "build-log" }}<p class="crumb"><a href="/build-log/">← Build log</a></p>{{ end }}
+  {{- if eq .Section "bulletin" }}<p class="crumb"><a href="/bulletin/">← Bulletin, and how to follow it</a></p>{{ end }}
   <h1>{{ .Title }}</h1>
   {{- if eq .Section "build-log" }}
   <p class="meta">{{ .ReadingTime }} min read · Describes things as they were when we wrote it</p>
   {{- end }}
   {{ .Content }}
   {{- if eq .Section "build-log" }}
+  <p class="meta"><a href="/bulletin/">Follow our bulletin</a> by RSS or on GitHub. We don't ask for your email address.</p>
+  {{- end }}
+  {{- if and (in (slice "build-log" "bulletin") .Section) (or .NextInSection .PrevInSection) }}
   <nav class="pager" aria-label="More posts">
     {{- with .NextInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
     {{- with .PrevInSection }}<a class="next" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}

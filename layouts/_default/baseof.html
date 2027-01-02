@@ -10,9 +10,9 @@
 <link rel="canonical" href="{{ .Permalink }}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/site.css">
-{{- with site.GetPage "/build-log" }}{{ with .OutputFormats.Get "rss" }}
-<link rel="alternate" type="application/rss+xml" title="{{ site.Title }} build log" href="{{ .Permalink }}">
-{{- end }}{{ end }}
+{{- range slice "build-log" "bulletin" }}{{ with site.GetPage (print "/" .) }}{{ $title := .Title }}{{ with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }} {{ lower $title }}" href="{{ .Permalink }}">
+{{- end }}{{ end }}{{ end }}
 </head>
 <body{{ if .IsHome }} class="home"{{ end }}>
 <header class="site">
